@@ -22,15 +22,19 @@ public class IngredientRestAPI extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
-        String info = req.getPathInfo();
-        if (info != null) {
-            String[] parts = info.split("/");
-            if (parts.length > 1) {
-                Integer id = Integer.parseInt(parts[1]);
-                sendAsJson(resp, db.findById(id));
-            } else
-                sendAsJson(resp, db.findAll());
+        String[] info = verifyParams(req.getPathInfo());
+        if (info == null) {
+            resp.sendError(400);
+            return;
         }
+
+        if (info != null) {
+            if (info.length > 1) {
+                Integer id = Integer.parseInt(info[1]);
+                sendAsJson(resp, db.findById(id));
+            }
+        }
+        sendAsJson(resp, db.findAll());
     }
 
     @Override
@@ -60,5 +64,29 @@ public class IngredientRestAPI extends HttpServlet {
             resp.sendError(409);
         db.save(obj);
         sendAsJson(resp, db.findById(obj.getId()));
+    }
+
+    private String[] verifyParams(String path) {
+        if (path == null)
+            path = "/";
+        String[] parts = path.split("/");
+        if (parts.length >= 3)
+            return null;
+        if (parts.length > 1) {
+            try {
+                Integer.parseInt(parts[1]);
+            } catch (NumberFormatException e) {
+                return null;
+            }
+            if (parts.length > 2) {
+                String ig = parts[0];
+                for (int idx = 0; idx < ig.length(); idx++) {
+                    if ((ig.charAt(idx) >= 'z' && ig.charAt(idx) <= 'a')
+                            || (ig.charAt(idx) >= 'Z' && ig.charAt(idx) <= 'A') || ig.charAt(idx) != ' ')
+                        return null;
+                }
+            }
+        }
+        return parts;
     }
 }
