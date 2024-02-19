@@ -14,7 +14,7 @@ public class DS {
     private DS() {
         try {
             this.url = "jdbc:postgresql://psqlserv/but2";
-            this.nom = "nathandornyetu";
+            this.nom = "quentinmoutteetu";
             this.mdp = "moi";
             Class.forName("org.postgresql.Driver");
         } catch (ClassNotFoundException e) {
@@ -31,7 +31,7 @@ public class DS {
         return null;
     }
 
-    public static DS getInstance() {
+    private static DS getInstance() {
         if (DS.instance == null)
             DS.instance = new DS();
         return DS.instance;
