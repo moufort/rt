@@ -1,8 +1,8 @@
-package src.dao;
+package dao;
 
 import java.util.List;
 
-import src.dto.IngredientDTO;
+import dto.IngredientDTO;
 
 public interface DAOIngredient {
     public List<IngredientDTO> findAll();

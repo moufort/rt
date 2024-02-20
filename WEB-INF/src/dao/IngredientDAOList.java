@@ -1,10 +1,10 @@
-package src.dao;
+package dao;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import src.dto.IngredientDTO;
+import dto.IngredientDTO;
 
 public class IngredientDAOList implements DAOIngredient {
     private List<IngredientDTO> data;

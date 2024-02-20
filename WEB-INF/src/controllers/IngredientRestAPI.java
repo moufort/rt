@@ -1,4 +1,4 @@
-package src.controllers;
+package controllers;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -11,13 +11,21 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import src.dao.DAOIngredient;
-import src.dao.IngredientDAODatabase;
-import src.dto.IngredientDTO;
+import service.DS;
+import dao.DAOIngredient;
+import dao.IngredientDAODatabase;
+import dto.IngredientDTO;
 
 @WebServlet("/ingredients/*")
 public class IngredientRestAPI extends HttpServlet {
+
     private DAOIngredient db = new IngredientDAODatabase();
+
+    @Override
+    public void init() throws ServletException {
+        DS.context = this.getServletContext();
+        super.init();
+    }
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)

@@ -1,8 +1,14 @@
-package src.service;
+package service;
 
+import java.io.InputStream;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
+import java.util.Properties;
+
+import jakarta.servlet.ServletContext;
+
+import java.io.IOException;
 
 public class DS {
 
@@ -10,14 +16,30 @@ public class DS {
     private String nom;
     private String mdp;
     private static DS instance;
+    public static ServletContext context;
+    private static final String PSQL_PROPERTIES = "psql.properties";
 
     private DS() {
         try {
-            this.url = "jdbc:postgresql://psqlserv/but2";
-            this.nom = "quentinmoutteetu";
-            this.mdp = "moi";
             Class.forName("org.postgresql.Driver");
+            loadProperties();
         } catch (ClassNotFoundException e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void loadProperties() {
+        Properties p = new Properties();
+        try (InputStream inputStream = DS.context.getResourceAsStream("WEB-INF/res/" + PSQL_PROPERTIES);) {
+            if (inputStream != null) {
+                p.load(inputStream);
+                this.url = p.getProperty("url");
+                this.nom = p.getProperty("user");
+                this.mdp = p.getProperty("pass");
+            } else {
+                System.err.println("Le fichier psql.properties n'a pas été trouvé.");
+            }
+        } catch (IOException e) {
             e.printStackTrace();
         }
     }

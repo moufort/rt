@@ -1,10 +1,10 @@
-package src.dao;
+package dao;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import src.dto.IngredientDTO;
-import src.service.DS;
+import dto.IngredientDTO;
+import service.DS;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -20,7 +20,7 @@ public class IngredientDAODatabase implements DAOIngredient {
             PreparedStatement ps = con.prepareStatement("SELECT * FROM ingredients");
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {
-                list.add(new IngredientDTO(rs.getInt("id"), rs.getString("name")));
+                list.add(new IngredientDTO(rs.getInt("ing_id"), rs.getString("ing_nom")));
             }
             return list;
         } catch (SQLException e) {
@@ -32,11 +32,11 @@ public class IngredientDAODatabase implements DAOIngredient {
     @Override
     public IngredientDTO findById(Integer id) {
         try (Connection con = DS.getConnection()) {
-            PreparedStatement ps = con.prepareStatement("SELECT * FROM ingredients WHERE id = ?");
+            PreparedStatement ps = con.prepareStatement("SELECT * FROM ingredients WHERE ing_id = ?");
             ps.setInt(1, id);
             ResultSet rs = ps.executeQuery();
             if (rs.next()) {
-                return new IngredientDTO(rs.getInt("id"), rs.getString("name"));
+                return new IngredientDTO(rs.getInt("ing_id"), rs.getString("ing_nom"));
             }
         } catch (SQLException e) {
             e.printStackTrace();
@@ -48,7 +48,7 @@ public class IngredientDAODatabase implements DAOIngredient {
     public Boolean save(IngredientDTO item) {
         try (Connection con = DS.getConnection()) {
             PreparedStatement ps = con
-                    .prepareStatement("INSERT INTO ingredients (id, name) VALUES (?, ?)");
+                    .prepareStatement("INSERT INTO ingredients (ing_id, ing_nom) VALUES (?, ?)");
             ps.setInt(1, item.getId());
             ps.setString(2, item.getName());
             return ps.executeUpdate() == 1;
