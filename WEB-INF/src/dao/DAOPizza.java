@@ -1,8 +1,8 @@
-package src.dao;
+package dao;
 
 import java.util.List;
 
-import src.dto.PizzaDTO;
+import dto.PizzaDTO;
 
 public interface DAOPizza {
 

@@ -1,4 +1,4 @@
-package src.dao;
+package dao;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -7,8 +7,8 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-import src.dto.CommandeDTO;
-import src.service.DS;
+import dto.CommandeDTO;
+import service.DS;
 
 public class CommandeDAODatabase implements DAOCommande{
 

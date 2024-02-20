@@ -1,4 +1,4 @@
-package src.dao;
+package dao;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -7,9 +7,8 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-import src.dto.IngredientDTO;
-import src.dto.PizzaDTO;
-import src.service.DS;
+import dto.PizzaDTO;
+import service.DS;
 
 public class PizzaDAODatabase implements DAOPizza{
 
@@ -19,8 +18,6 @@ public class PizzaDAODatabase implements DAOPizza{
         try (Connection con = DS.getConnection()) {
             PreparedStatement ps = con.prepareStatement("SELECT * FROM pizza");
             ResultSet rs = ps.executeQuery();
-
-            // Crée une liste avec tous les ingredients de la pizza
 
             while (rs.next()) {
                 list.add(new PizzaDTO(rs.getString("pizza_name"), rs.getString("pizza-pates"), rs.getInt("pizza_prix"), null));

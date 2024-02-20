@@ -1,9 +1,8 @@
-package src.dao;
+package dao;
 
 import java.util.List;
 
-import src.dto.CommandeDTO;
-import src.dto.CommandeDTO;
+import dto.CommandeDTO;
 
 public interface DAOCommande {
 
