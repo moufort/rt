@@ -20,7 +20,7 @@ public class IngredientDAODatabase implements GenericDAO<IngredientDTO> {
             PreparedStatement ps = con.prepareStatement("SELECT * FROM ingredients");
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {
-                list.add(new IngredientDTO(rs.getInt("ing_id"), rs.getString("ing_nom")));
+                list.add(new IngredientDTO(rs.getInt("ing_id"), rs.getString("ing_nom"), rs.getInt("ing_prix")));
             }
             return list;
         } catch (SQLException e) {
@@ -36,7 +36,7 @@ public class IngredientDAODatabase implements GenericDAO<IngredientDTO> {
             ps.setInt(1, id);
             ResultSet rs = ps.executeQuery();
             if (rs.next()) {
-                return new IngredientDTO(rs.getInt("ing_id"), rs.getString("ing_nom"));
+                return new IngredientDTO(rs.getInt("ing_id"), rs.getString("ing_nom"), rs.getInt("ing_prix"));
             }
         } catch (SQLException e) {
             e.printStackTrace();
@@ -48,9 +48,9 @@ public class IngredientDAODatabase implements GenericDAO<IngredientDTO> {
     public Boolean save(IngredientDTO item) {
         try (Connection con = DS.getConnection()) {
             PreparedStatement ps = con
-                    .prepareStatement("INSERT INTO ingredients (ing_id, ing_nom) VALUES (?, ?)");
-            ps.setInt(1, item.getId());
-            ps.setString(2, item.getName());
+                    .prepareStatement("INSERT INTO ingredients (ing_nom, ing_prix) VALUES (?, ?)");
+            ps.setString(1, item.getName());
+            ps.setInt(2, item.getPrix());
             return ps.executeUpdate() == 1;
         } catch (SQLException e) {
             e.printStackTrace();

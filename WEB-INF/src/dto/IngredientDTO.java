@@ -18,12 +18,6 @@ public class IngredientDTO {
         this.prix = prix;
     }
 
-    public IngredientDTO(int id, String name) {
-        this.id = id;
-        this.name = name;
-        this.prix = null;
-    }
-
     public Integer getId() {
         return id;
     }
