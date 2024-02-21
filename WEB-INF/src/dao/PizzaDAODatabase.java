@@ -7,17 +7,18 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
+import annotations.TableName;
 import dto.IngredientDTO;
 import dto.PizzaDTO;
 import service.DS;
-
-public class PizzaDAODatabase implements DAOPizza {
+@TableName("pizza")
+public class PizzaDAODatabase extends GenericDAO<PizzaDTO> implements DAOPizza {
 
     @Override
     public List<PizzaDTO> findAll() {
         List<PizzaDTO> list = new ArrayList<PizzaDTO>();
         try (Connection con = DS.getConnection()) {
-            PreparedStatement ps = con.prepareStatement("SELECT piz_id FROM pizza");
+            PreparedStatement ps = con.prepareStatement("SELECT piz_id FROM " + super.getTableName());
             ResultSet rs = ps.executeQuery();
 
             while (rs.next()) {
@@ -35,7 +36,7 @@ public class PizzaDAODatabase implements DAOPizza {
     public PizzaDTO findByID(Integer id) {
         System.out.println("entry pizza");
         try (Connection con = DS.getConnection()) {
-            PreparedStatement ps = con.prepareStatement("SELECT * FROM pizza WHERE piz_id = ?");
+            PreparedStatement ps = con.prepareStatement("SELECT * FROM " + super.getTableName() + " WHERE piz_id = ?");
             ps.setInt(1, id);
             ResultSet rs = ps.executeQuery();
 
@@ -56,7 +57,7 @@ public class PizzaDAODatabase implements DAOPizza {
 
             if (rs.next()) {
                 System.out.println(rs.getString("piz_name"));
-                return new PizzaDTO(rs.getInt("piz_id"), rs.getString("piz_name"), rs.getString("piz_crust"), rs.getInt("pizza_price"), listIngredient);
+                return new PizzaDTO(rs.getInt("piz_id"), rs.getString("piz_name"), rs.getString("piz_crust"), rs.getInt("piz_price"), listIngredient);
             }
         } catch (SQLException e) {
             e.printStackTrace();
@@ -78,7 +79,7 @@ public class PizzaDAODatabase implements DAOPizza {
             }
 
             PreparedStatement ps2 = con
-                    .prepareStatement("INSERT INTO pizza (name, pates, prix) VALUES (?, ?, ?)");
+                    .prepareStatement("INSERT INTO " + super.getTableName() +"(name, pates, prix) VALUES (?, ?, ?)");
             ps2.setString(1, item.getNom());
             ps2.setString(2, item.getPates());
             ps2.setInt(3, item.getPrix());
