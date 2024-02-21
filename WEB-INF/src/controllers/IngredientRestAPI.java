@@ -14,7 +14,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import service.DS;
 import utils.APIPathRequest;
 import utils.JsonBuilder;
-import dao.GenericDAO;
+import dao.IGenericDAO;
 import dao.IngredientDAODatabase;
 import dto.IngredientDTO;
 import exceptions.APITPathResquestParseException;
@@ -22,7 +22,7 @@ import exceptions.APITPathResquestParseException;
 @WebServlet("/ingredients/*")
 public class IngredientRestAPI extends HttpServlet {
 
-    private GenericDAO<IngredientDTO> db = new IngredientDAODatabase();
+    private IGenericDAO<IngredientDTO> db = new IngredientDAODatabase();
     private APIPathRequest apiPathRequest;
 
     private static final String ENTITY = "ingredients";
@@ -56,9 +56,9 @@ public class IngredientRestAPI extends HttpServlet {
             if (obj == null)
                 resp.sendError(404);
 
-            if (filter != null) {
+            if (filter != null) 
                 new JsonBuilder(obj, resp).filter(filter).send();
-            } else 
+            else 
                 new JsonBuilder(obj, resp).send();
         } catch (APITPathResquestParseException e) {
             resp.sendError(400);

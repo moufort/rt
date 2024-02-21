@@ -1,11 +1,19 @@
 package dao;
 
-import java.util.List;
+import annotations.TableName;
+public abstract class GenericDAO<T> {
+    private String tableName;
 
-public interface GenericDAO<T> {
-    public List<T> findAll();
+    public GenericDAO() {
+        TableName tableNameAnnotation = this.getClass().getAnnotation(TableName.class);
+        if (tableNameAnnotation != null) {
+            this.tableName = tableNameAnnotation.value();
+        } else {
+            throw new IllegalArgumentException("No @TableName annotation found on class " + this.getClass().getName());
+        }
+    }
 
-    public T findByID(Integer id);
-
-    public Boolean save(T item);
+    public String getTableName() {
+        return tableName;
+    }
 }

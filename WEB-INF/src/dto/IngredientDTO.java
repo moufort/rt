@@ -8,11 +8,11 @@ public class IngredientDTO {
     @JsonProperty("name")
     private String name;
     @JsonProperty("prix")
-    private Integer prix;
+    private Double prix;
 
     public IngredientDTO() {}
 
-    public IngredientDTO(Integer id, String name, Integer prix) {
+    public IngredientDTO(Integer id, String name, Double prix) {
         this.id = id;
         this.name = name;
         this.prix = prix;
@@ -34,11 +34,11 @@ public class IngredientDTO {
         this.name = name;
     }
 
-    public Integer getPrix() {
+    public Double getPrix() {
         return prix;
     }
 
-    public void setPrix(Integer prix) {
+    public void setPrix(Double prix) {
         this.prix = prix;
     }
 

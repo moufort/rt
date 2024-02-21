@@ -10,7 +10,7 @@ import java.util.List;
 import dto.CommandeDTO;
 import service.DS;
 
-public class CommandeDAODatabase implements GenericDAO<CommandeDTO>{
+public class CommandeDAODatabase implements IGenericDAO<CommandeDTO>{
 
     @Override
     public List<CommandeDTO> findAll() {

@@ -3,25 +3,24 @@ package dao;
 import java.util.ArrayList;
 import java.util.List;
 
+import annotations.TableName;
 import dto.IngredientDTO;
 import service.DS;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-
-public class IngredientDAODatabase implements GenericDAO<IngredientDTO> {
-
-    private static final String databaseName = "ingredients";
+@TableName("ingredients")
+public class IngredientDAODatabase extends GenericDAO<IngredientDTO> implements IGenericDAO<IngredientDTO> {
 
     @Override
     public List<IngredientDTO> findAll() {
         List<IngredientDTO> list = new ArrayList<IngredientDTO>();
         try (Connection con = DS.getConnection()) {
-            PreparedStatement ps = con.prepareStatement("SELECT * FROM " + databaseName);
+            PreparedStatement ps = con.prepareStatement("SELECT * FROM " + super.getTableName());
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {
-                list.add(new IngredientDTO(rs.getInt("ing_id"), rs.getString("ing_nom"), rs.getInt("ing_prix")));
+                list.add(new IngredientDTO(rs.getInt("ing_id"), rs.getString("ing_name"), rs.getDouble("ing_price")));
             }
             return list;
         } catch (SQLException e) {
@@ -33,11 +32,11 @@ public class IngredientDAODatabase implements GenericDAO<IngredientDTO> {
     @Override
     public IngredientDTO findByID(Integer id) {
         try (Connection con = DS.getConnection()) {
-            PreparedStatement ps = con.prepareStatement("SELECT * FROM " + databaseName + " WHERE ing_id = ?");
+            PreparedStatement ps = con.prepareStatement("SELECT * FROM " + super.getTableName() + " WHERE ing_id = ?");
             ps.setInt(1, id);
             ResultSet rs = ps.executeQuery();
             if (rs.next()) {
-                return new IngredientDTO(rs.getInt("ing_id"), rs.getString("ing_nom"), rs.getInt("ing_prix"));
+                return new IngredientDTO(rs.getInt("ing_id"), rs.getString("ing_name"), rs.getDouble("ing_price"));
             }
         } catch (SQLException e) {
             e.printStackTrace();
@@ -49,18 +48,14 @@ public class IngredientDAODatabase implements GenericDAO<IngredientDTO> {
     public Boolean save(IngredientDTO item) {
         try (Connection con = DS.getConnection()) {
             PreparedStatement ps = con
-                    .prepareStatement("INSERT INTO ingredients (ing_nom, ing_prix) VALUES (?, ?)");
+                    .prepareStatement("INSERT INTO " + super.getTableName() +" (ing_name, ing_price) VALUES (?, ?)");
             ps.setString(1, item.getName());
-            ps.setInt(2, item.getPrix());
+            ps.setDouble(2, item.getPrix());
             return ps.executeUpdate() == 1;
         } catch (SQLException e) {
             e.printStackTrace();
         }
         return false;
-    }
-
-    public static String getDatabaseName() {
-        return databaseName;
     }
 
 }
