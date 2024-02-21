@@ -27,3 +27,6 @@ INSERT INTO Utilise VALUES (6, 1);
 
 INSERT INTO Pizza VALUES (2,'Ananas', 'fines', 3);
 INSERT INTO Utilise VALUES (7, 2);
+
+INSERT INTO Commande VALUES (1, 'Quentin', '2004-12-21', 56);
+INSERT INTO Utilise VALUES (1, 2);

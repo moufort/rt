@@ -21,7 +21,6 @@ public class PizzaDAODatabase implements DAOPizza {
             ResultSet rs = ps.executeQuery();
 
             while (rs.next()) {
-                // list.add(new PizzaDTO(rs.getString("pizza_name"), rs.getString("pizza-pates"), rs.getInt("pizza_prix"), null));
                 list.add(findByID(rs.getInt("pizza_id")));
             }
             return list;
@@ -33,7 +32,7 @@ public class PizzaDAODatabase implements DAOPizza {
 
     @Override
     public PizzaDTO findByID(Integer id) {
-        System.out.println("entry pizzza");
+        GenericDAO<IngredientDTO> db = new IngredientDAODatabase();
         try (Connection con = DS.getConnection()) {
             PreparedStatement ps = con.prepareStatement("SELECT * FROM pizza WHERE pizza_id = ?");
             ps.setInt(1, id);
@@ -46,16 +45,10 @@ public class PizzaDAODatabase implements DAOPizza {
             ps2.setInt(1, id);
             ResultSet rs2 = ps2.executeQuery();
             while(rs2.next()){
-                PreparedStatement ps3 = con.prepareStatement("SELECT * FROM ingredients WHERE ing_id = ?");
-                ps3.setInt(1, rs2.getInt("ing_id"));
-                ResultSet rs3 = ps3.executeQuery();
-                if (rs3.next()) {
-                    listIngredient.add(new IngredientDTO(rs3.getInt("ing_id"), rs3.getString("ing_nom"), rs3.getInt("ing_prix")));
-                }
+                listIngredient.add(db.findByID(rs2.getInt("ing_id")));
             }
 
             if (rs.next()) {
-                System.out.println(rs.getString("pizza_nom"));
                 return new PizzaDTO(rs.getInt("pizza_id"), rs.getString("pizza_nom"), rs.getString("pizza_pates"), rs.getInt("pizza_prix"), listIngredient);
             }
         } catch (SQLException e) {
