@@ -10,7 +10,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-public class IngredientDAODatabase implements DAOIngredient {
+public class IngredientDAODatabase implements GenericDAO<IngredientDTO> {
 
 
     @Override
@@ -30,7 +30,7 @@ public class IngredientDAODatabase implements DAOIngredient {
     }
 
     @Override
-    public IngredientDTO findById(Integer id) {
+    public IngredientDTO findByID(Integer id) {
         try (Connection con = DS.getConnection()) {
             PreparedStatement ps = con.prepareStatement("SELECT * FROM ingredients WHERE ing_id = ?");
             ps.setInt(1, id);

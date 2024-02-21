@@ -6,7 +6,7 @@ import java.util.List;
 
 import dto.IngredientDTO;
 
-public class IngredientDAOList implements DAOIngredient {
+public class IngredientDAOList implements GenericDAO<IngredientDTO> {
     private List<IngredientDTO> data;
 
     public IngredientDAOList() {
@@ -20,7 +20,7 @@ public class IngredientDAOList implements DAOIngredient {
     }
 
     @Override
-    public IngredientDTO findById(Integer id) {
+    public IngredientDTO findByID(Integer id) {
         for (IngredientDTO obj : this.data)
             if (obj.getId() == id)
                 return obj;
@@ -34,5 +34,4 @@ public class IngredientDAOList implements DAOIngredient {
         this.data = list;
         return result;
     }
-
 }

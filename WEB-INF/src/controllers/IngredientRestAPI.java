@@ -12,14 +12,14 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import service.DS;
-import dao.DAOIngredient;
+import dao.GenericDAO;
 import dao.IngredientDAODatabase;
 import dto.IngredientDTO;
 
 @WebServlet("/ingredients/*")
 public class IngredientRestAPI extends HttpServlet {
 
-    private DAOIngredient db = new IngredientDAODatabase();
+    private GenericDAO<IngredientDTO> db = new IngredientDAODatabase();
 
     @Override
     public void init() throws ServletException {
@@ -39,7 +39,7 @@ public class IngredientRestAPI extends HttpServlet {
         if (info != null) {
             if (info.length > 1) {
                 Integer id = Integer.parseInt(info[1]);
-                sendAsJson(resp, db.findById(id));
+                sendAsJson(resp, db.findByID(id));
             }
         }
         sendAsJson(resp, db.findAll());
@@ -68,10 +68,10 @@ public class IngredientRestAPI extends HttpServlet {
     }
 
     private void publish(HttpServletResponse resp, IngredientDTO obj) throws IOException {
-        if (db.findById(obj.getId()) != null)
+        if (db.findByID(obj.getId()) != null)
             resp.sendError(409);
         db.save(obj);
-        sendAsJson(resp, db.findById(obj.getId()));
+        sendAsJson(resp, db.findByID(obj.getId()));
     }
 
     private String[] verifyParams(String path) {

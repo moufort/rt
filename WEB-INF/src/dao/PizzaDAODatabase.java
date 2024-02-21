@@ -10,7 +10,7 @@ import java.util.List;
 import dto.PizzaDTO;
 import service.DS;
 
-public class PizzaDAODatabase implements DAOPizza{
+public class PizzaDAODatabase implements DAOPizza {
 
     @Override
     public List<PizzaDTO> findAll() {

@@ -10,7 +10,7 @@ import java.util.List;
 import dto.CommandeDTO;
 import service.DS;
 
-public class CommandeDAODatabase implements DAOCommande{
+public class CommandeDAODatabase implements GenericDAO<CommandeDTO>{
 
     @Override
     public List<CommandeDTO> findAll() {
@@ -29,7 +29,7 @@ public class CommandeDAODatabase implements DAOCommande{
     }
 
     @Override
-    public CommandeDTO findById(Integer id) {
+    public CommandeDTO findByID(Integer id) {
         try (Connection con = DS.getConnection()) {
             PreparedStatement ps = con.prepareStatement("SELECT * FROM commande WHERE id = ?");
             ps.setInt(1, id);
@@ -56,5 +56,4 @@ public class CommandeDAODatabase implements DAOCommande{
         }
         return false;
     }
-    
 }
