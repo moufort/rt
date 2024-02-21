@@ -4,7 +4,6 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 
-import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import jakarta.servlet.ServletException;
@@ -13,6 +12,8 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import service.DS;
+import utils.APIPathRequest;
+import utils.JsonBuilder;
 import dao.GenericDAO;
 import dao.IngredientDAODatabase;
 import dto.IngredientDTO;
@@ -38,13 +39,26 @@ public class IngredientRestAPI extends HttpServlet {
         
         try {
             this.apiPathRequest.parse();
-            if (this.apiPathRequest.haveAllParams()) 
-                sendAsJsonWithKey(resp, db.findByID(this.apiPathRequest.getID()), this.apiPathRequest.getColumnInfo());
+            Object obj = null;
+            String filter = null;
+            if (this.apiPathRequest.haveAllParams()) {
+                obj = db.findByID(this.apiPathRequest.getID());
+                System.out.println(this.apiPathRequest.getColumnInfo());
+                filter = this.apiPathRequest.getColumnInfo();      
+            }
             if (this.apiPathRequest.haveOnlyIDAndEntity()) 
-                sendAsJson(resp, db.findByID(this.apiPathRequest.getID()));
+                obj = db.findByID(this.apiPathRequest.getID());
+            
             if (this.apiPathRequest.haveOnlyEntity()) 
-                sendAsJson(resp, db.findAll());
+                obj = db.findAll();
+            
+            if (obj == null)
+                resp.sendError(404);
 
+            if (filter != null) {
+                new JsonBuilder(obj, resp).filter(filter).send();
+            } else 
+                new JsonBuilder(obj, resp).send();
         } catch (APITPathResquestParseException e) {
             resp.sendError(400);
             return;
@@ -70,18 +84,6 @@ public class IngredientRestAPI extends HttpServlet {
         resp.setCharacterEncoding("UTF-8");
         ObjectMapper mapper = new ObjectMapper();
         mapper.writeValue(resp.getOutputStream(), obj);
-    }
-
-    private void sendAsJsonWithKey(HttpServletResponse resp, Object obj, String key) throws IOException {
-        if (obj == null)
-            resp.sendError(404);
-        resp.setContentType("application/json");
-        resp.setCharacterEncoding("UTF-8");
-        ObjectMapper mapper = new ObjectMapper();
-
-        String jsonString = mapper.writeValueAsString(obj);
-        JsonNode rootNode = mapper.readTree(jsonString);
-        mapper.writeValue(resp.getOutputStream(), rootNode.get(key));
     }
 
     private void publish(HttpServletResponse resp, IngredientDTO obj) throws IOException {

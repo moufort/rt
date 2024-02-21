@@ -3,26 +3,17 @@ package dto;
 import java.util.Date;
 import java.util.List;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
-
 public class CommandeDTO {
     
-    @JsonProperty("commande_id")
     private int id;
-    @JsonProperty("commande_UserNom")
-    private String UserNom;
-    @JsonProperty("commande_date")
+    private String nom;
     private Date date;
-    @JsonProperty("commande_finalPrix")
-    private int finalPrix;
-    @JsonProperty("commande_pizza")
     private List<PizzaDTO> commandePizza;
 
-    public CommandeDTO(int id, String UserNom, Date date, int finalPrix, List<PizzaDTO> commandePizza) {
+    public CommandeDTO(int id, String nom, Date date, List<PizzaDTO> commandePizza) {
         this.id = id;
-        this.UserNom = UserNom;
+        this.nom = nom;
         this.date = date;
-        this.finalPrix = finalPrix;
         this.commandePizza = commandePizza;
     }
 
@@ -36,12 +27,12 @@ public class CommandeDTO {
         this.id = id;
     }
 
-    public String getUserNom() {
-        return UserNom;
+    public String getNom() {
+        return nom;
     }
 
-    public void setUserNom(String UserNom) {
-        this.UserNom = UserNom;
+    public void setNom(String nom) {
+        this.nom = nom;
     }
 
     public Date getDate() {
@@ -58,13 +49,5 @@ public class CommandeDTO {
 
     public void setCommandePizza(List<PizzaDTO> commandePizza) {
         this.commandePizza = commandePizza;
-    }
-
-    public int getFinalPrix() {
-        return finalPrix;
-    }
-
-    public void setFinalPrix(int finalPrix) {
-        this.finalPrix = finalPrix;
     }
 }

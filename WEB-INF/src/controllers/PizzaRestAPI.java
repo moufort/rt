@@ -13,7 +13,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import service.DS;
 
-@WebServlet("/pizzas/*")
+@WebServlet("/pizza/*")
 public class PizzaRestAPI extends HttpServlet {
 
     private DAOPizza db = new PizzaDAODatabase();

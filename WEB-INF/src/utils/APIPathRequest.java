@@ -1,4 +1,4 @@
-package controllers;
+package utils;
 
 import exceptions.APITPathResquestParseException;
 
@@ -17,7 +17,7 @@ public class APIPathRequest {
             this.pathArray = path.split("/");
     }
 
-    public Boolean parse() {
+    public Boolean parse() throws APITPathResquestParseException {
         Boolean result = true;
         if (pathArray == null) 
             return true;
@@ -53,7 +53,7 @@ public class APIPathRequest {
     }
 
     public Boolean haveOnlyEntity() {
-        return this.entity != null;
+        return this.entity != null && this.id == null && this.columnInfo == null;
     }
 
     public Integer getID() {
@@ -61,7 +61,7 @@ public class APIPathRequest {
     }
 
     public Boolean haveOnlyIDAndEntity() {
-        return this.haveOnlyEntity() && this.id != null;
+        return this.entity != null && this.id != null && this.columnInfo == null;
     }
 
     public String getColumnInfo() {
@@ -69,6 +69,6 @@ public class APIPathRequest {
     }
 
     public Boolean haveAllParams() {
-        return this.haveOnlyIDAndEntity() && this.columnInfo != null;
+        return this.entity != null && this.id != null && this.columnInfo != null;
     }
 }

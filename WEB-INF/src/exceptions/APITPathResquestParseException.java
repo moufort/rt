@@ -1,6 +1,6 @@
 package exceptions;
 
-public class APITPathResquestParseException extends RuntimeException {
+public class APITPathResquestParseException extends Exception {
 
     public APITPathResquestParseException(String message) {
         super(message);
