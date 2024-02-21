@@ -6,6 +6,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class PizzaDTO {
 
+    @JsonProperty("pizza_id")
+    private int id;
     @JsonProperty("pizza_nom")
     private String nom;
     @JsonProperty("pizza_pates")
@@ -15,7 +17,8 @@ public class PizzaDTO {
     @JsonProperty("pizza_Ingredients")
     private List<IngredientDTO> ingredients;
     
-    public PizzaDTO(String nom, String pates, int prix, List<IngredientDTO> ingredients) {
+    public PizzaDTO(int id, String nom, String pates, int prix, List<IngredientDTO> ingredients) {
+        this.id = id;
         this.nom = nom;
         this.pates = pates;
         this.prix = prix;
@@ -54,5 +57,13 @@ public class PizzaDTO {
 
     public void setIngredients(List<IngredientDTO> ingredients) {
         this.ingredients = ingredients;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 }

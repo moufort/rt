@@ -8,7 +8,7 @@ public interface DAOPizza {
 
     public List<PizzaDTO> findAll();
 
-    public PizzaDTO findByName(String name);
+    public PizzaDTO findByID(Integer id);
 
     public Boolean save(PizzaDTO item);
     

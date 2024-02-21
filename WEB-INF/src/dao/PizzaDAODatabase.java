@@ -17,12 +17,12 @@ public class PizzaDAODatabase implements DAOPizza {
     public List<PizzaDTO> findAll() {
         List<PizzaDTO> list = new ArrayList<PizzaDTO>();
         try (Connection con = DS.getConnection()) {
-            PreparedStatement ps = con.prepareStatement("SELECT pizza_name FROM pizza");
+            PreparedStatement ps = con.prepareStatement("SELECT pizza_id FROM pizza");
             ResultSet rs = ps.executeQuery();
 
             while (rs.next()) {
                 // list.add(new PizzaDTO(rs.getString("pizza_name"), rs.getString("pizza-pates"), rs.getInt("pizza_prix"), null));
-                list.add(findByName(rs.getString("pizza_name")));
+                list.add(findByID(rs.getInt("pizza_id")));
             }
             return list;
         } catch (SQLException e) {
@@ -32,23 +32,31 @@ public class PizzaDAODatabase implements DAOPizza {
     }
 
     @Override
-    public PizzaDTO findByName(String name) {
+    public PizzaDTO findByID(Integer id) {
+        System.out.println("entry pizzza");
         try (Connection con = DS.getConnection()) {
-            PreparedStatement ps = con.prepareStatement("SELECT * FROM pizza WHERE pizza_name = '?'");
-            ps.setString(1, name);
+            PreparedStatement ps = con.prepareStatement("SELECT * FROM pizza WHERE pizza_id = ?");
+            ps.setInt(1, id);
             ResultSet rs = ps.executeQuery();
 
             // Crée une liste avec tous les ingredients de la pizza
             List<IngredientDTO> listIngredient = new ArrayList<IngredientDTO>();
-            PreparedStatement ps2 = con.prepareStatement("SELECT * FROM utilise WHERE pizza_name = '?'");
-            ps.setString(1, name);
+
+            PreparedStatement ps2 = con.prepareStatement("SELECT * FROM utilise WHERE pizza_id = ?");
+            ps2.setInt(1, id);
             ResultSet rs2 = ps2.executeQuery();
             while(rs2.next()){
-                listIngredient.add(new IngredientDTO(rs2.getInt("ing_id"), rs2.getString("ing_nom"), rs2.getInt("ing_prix")));
+                PreparedStatement ps3 = con.prepareStatement("SELECT * FROM ingredients WHERE ing_id = ?");
+                ps3.setInt(1, rs2.getInt("ing_id"));
+                ResultSet rs3 = ps3.executeQuery();
+                if (rs3.next()) {
+                    listIngredient.add(new IngredientDTO(rs3.getInt("ing_id"), rs3.getString("ing_nom"), rs3.getInt("ing_prix")));
+                }
             }
 
             if (rs.next()) {
-                return new PizzaDTO(rs.getString("pizza_name"), rs.getString("pizza-pates"), rs.getInt("pizza_prix"), listIngredient);
+                System.out.println(rs.getString("pizza_nom"));
+                return new PizzaDTO(rs.getInt("pizza_id"), rs.getString("pizza_nom"), rs.getString("pizza_pates"), rs.getInt("pizza_prix"), listIngredient);
             }
         } catch (SQLException e) {
             e.printStackTrace();
@@ -63,10 +71,10 @@ public class PizzaDAODatabase implements DAOPizza {
             // Ajouter une liste avec tous les ingredients de la pizza
             List<IngredientDTO> listIngredient = item.getIngredients();
             PreparedStatement ps = con
-                    .prepareStatement("INSERT INTO ingredients (ing_nom, ing_prix) VALUES (?, ?)");
+                    .prepareStatement("INSERT INTO utilise VALUES (?, ?)");
             for (IngredientDTO ingredientDTO : listIngredient) {
-                    ps.setString(1, ingredientDTO.getName());
-                    ps.setInt(2, ingredientDTO.getPrix());
+                    ps.setInt(1, ingredientDTO.getId());
+                    ps.setInt(2, item.getId());
             }
 
             PreparedStatement ps2 = con
@@ -79,7 +87,5 @@ public class PizzaDAODatabase implements DAOPizza {
             e.printStackTrace();
         }
         return false;
-    }
-
-    
+    }   
 }
