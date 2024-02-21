@@ -43,7 +43,6 @@ public class IngredientRestAPI extends HttpServlet {
             String filter = null;
             if (this.apiPathRequest.haveAllParams()) {
                 obj = db.findByID(this.apiPathRequest.getID());
-                System.out.println(this.apiPathRequest.getColumnInfo());
                 filter = this.apiPathRequest.getColumnInfo();      
             }
             if (this.apiPathRequest.haveOnlyIDAndEntity()) 
