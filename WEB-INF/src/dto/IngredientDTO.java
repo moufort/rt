@@ -10,8 +10,7 @@ public class IngredientDTO {
     @JsonProperty("prix")
     private Integer prix;
 
-    public IngredientDTO() {
-    }
+    public IngredientDTO() {}
 
     public IngredientDTO(Integer id, String name, Integer prix) {
         this.id = id;

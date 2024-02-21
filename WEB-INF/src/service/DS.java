@@ -15,8 +15,10 @@ public class DS {
     private String url;
     private String nom;
     private String mdp;
+
     private static DS instance;
-    public static ServletContext context;
+    private static ServletContext context;
+    
     private static final String PSQL_PROPERTIES = "psql.properties";
 
     private DS() {
@@ -61,5 +63,9 @@ public class DS {
 
     public static Connection getConnection() {
         return getInstance().connexion();
+    }
+
+    public static void attachContext(ServletContext context) {
+        DS.context = context;
     }
 }

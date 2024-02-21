@@ -23,7 +23,7 @@ public class IngredientRestAPI extends HttpServlet {
 
     @Override
     public void init() throws ServletException {
-        DS.context = this.getServletContext();
+        DS.attachContext(this.getServletContext());
         super.init();
     }
 
