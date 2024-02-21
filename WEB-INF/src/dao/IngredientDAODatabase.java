@@ -49,15 +49,9 @@ public class IngredientDAODatabase implements GenericDAO<IngredientDTO> {
     public Boolean save(IngredientDTO item) {
         try (Connection con = DS.getConnection()) {
             PreparedStatement ps = con
-<<<<<<< HEAD
                     .prepareStatement("INSERT INTO ingredients (ing_nom, ing_prix) VALUES (?, ?)");
             ps.setString(1, item.getName());
             ps.setInt(2, item.getPrix());
-=======
-                    .prepareStatement("INSERT INTO " + databaseName + " (ing_id, ing_nom) VALUES (?, ?)");
-            ps.setInt(1, item.getId());
-            ps.setString(2, item.getName());
->>>>>>> de6ed16 (IMPL : name and selectorColumn)
             return ps.executeUpdate() == 1;
         } catch (SQLException e) {
             e.printStackTrace();

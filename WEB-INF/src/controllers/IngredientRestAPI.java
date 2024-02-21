@@ -25,6 +25,8 @@ public class IngredientRestAPI extends HttpServlet {
     private GenericDAO<IngredientDTO> db = new IngredientDAODatabase();
     private APIPathRequest apiPathRequest;
 
+    private static final String ENTITY = "ingredients";
+
     @Override
     public void init() throws ServletException {
         DS.attachContext(this.getServletContext());
@@ -35,7 +37,7 @@ public class IngredientRestAPI extends HttpServlet {
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
                 System.out.println("path : " + req.getPathInfo());
-        this.apiPathRequest = new APIPathRequest("ingredients" ,req.getPathInfo());
+        this.apiPathRequest = new APIPathRequest(ENTITY ,req.getPathInfo());
         
         try {
             this.apiPathRequest.parse();
@@ -76,20 +78,11 @@ public class IngredientRestAPI extends HttpServlet {
         publish(resp, obj);
     }
 
-    private void sendAsJson(HttpServletResponse resp, Object obj) throws IOException {
-        if (obj == null)
-            resp.sendError(404);
-        resp.setContentType("application/json");
-        resp.setCharacterEncoding("UTF-8");
-        ObjectMapper mapper = new ObjectMapper();
-        mapper.writeValue(resp.getOutputStream(), obj);
-    }
-
     private void publish(HttpServletResponse resp, IngredientDTO obj) throws IOException {
         if (db.findByID(obj.getId()) != null)
             resp.sendError(409);
         db.save(obj);
-        sendAsJson(resp, db.findByID(obj.getId()));
+        new JsonBuilder(obj, resp);
     }
 
     // private String[] verifyParams(String path) {
