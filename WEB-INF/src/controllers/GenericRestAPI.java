@@ -64,8 +64,10 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
             if (this.apiPathRequest.haveOnlyEntity()) 
                 obj = db.findAll();
             
-            if (obj == null)
+            if (obj == null){
                 resp.sendError(404);
+                return;
+            }
 
             if (filter != null) 
                 new JsonBuilder(obj, resp).filter(filter).send();
@@ -93,6 +95,7 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
                 resp.setStatus(201);
             } else {
                 resp.sendError(400);
+                return;
             }
             new JsonBuilder(obj, resp).send();
         } catch (APITPathResquestParseException e) {
@@ -113,7 +116,8 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
             if (db.delete(this.apiPathRequest.getID())) {
                 resp.setStatus(200);
             } else {
-                resp.sendError(400);
+                resp.sendError(405);
+                return;
             }
             new JsonBuilder(obj, resp).send();
         } catch (APITPathResquestParseException e) {

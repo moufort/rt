@@ -62,7 +62,7 @@ public class PizzaDAODatabase extends GenericDAO<PizzaDTO> implements IGenericDA
         try (Connection con = DS.getConnection()) {
 
             PreparedStatement ps2 = con
-                    .prepareStatement("INSERT INTO " + super.getTableName() +"(name, pates, prix) VALUES (?, ?, ?)");
+                    .prepareStatement("INSERT INTO " + super.getTableName() +"(piz_name, piz_crust, piz_price) VALUES (?, ?, ?)");
             ps2.setString(1, item.getNom());
             ps2.setString(2, item.getPates());
             ps2.setInt(3, item.getPrix());
@@ -90,6 +90,7 @@ public class PizzaDAODatabase extends GenericDAO<PizzaDTO> implements IGenericDA
     @Override
     public Boolean delete(Integer id) {
         try (Connection con = DS.getConnection()) {
+
             PreparedStatement ps = con
                     .prepareStatement("DELETE FROM pizza WHERE piz_id = ?");
             ps.setInt(1, id);

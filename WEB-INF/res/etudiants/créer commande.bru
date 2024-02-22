@@ -1,0 +1,21 @@
+meta {
+  name: créer commande
+  type: http
+  seq: 15
+}
+
+post {
+  url: http://localhost:8080/sae_rest_h_dorny_moutte/commandes
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "userNom": "Quentin",
+    "commande_UserNom": "Quentin",
+    "commande_date": 1103583600000,
+    "commande_finalPrix": 56,
+    "commande_pizza": []
+  }
+}
