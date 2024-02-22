@@ -7,5 +7,5 @@ public interface IGenericDAO<T> {
 
     public T findByID(Integer id);
 
-    public Boolean save(T item);
+    public Boolean save(T obj);
 }

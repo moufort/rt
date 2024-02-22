@@ -1,110 +1,31 @@
 package controllers;
 
-import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.InputStreamReader;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
-import service.DS;
-import utils.APIPathRequest;
-import utils.JsonBuilder;
-import dao.IGenericDAO;
 import dao.IngredientDAODatabase;
 import dto.IngredientDTO;
-import exceptions.APITPathResquestParseException;
 
 @WebServlet("/ingredients/*")
-public class IngredientRestAPI extends HttpServlet {
-
-    private IGenericDAO<IngredientDTO> db = new IngredientDAODatabase();
-    private APIPathRequest apiPathRequest;
-
-    private static final String ENTITY = "ingredients";
+public class IngredientRestAPI extends GenericRestAPI<IngredientDTO> {
 
     @Override
     public void init() throws ServletException {
-        DS.attachContext(this.getServletContext());
+        super.db = new IngredientDAODatabase();
         super.init();
     }
 
     @Override
-    protected void doGet(HttpServletRequest req, HttpServletResponse resp)
-            throws ServletException, IOException {
-                System.out.println("path : " + req.getPathInfo());
-        this.apiPathRequest = new APIPathRequest(ENTITY ,req.getPathInfo());
-        
-        try {
-            this.apiPathRequest.parse();
-            Object obj = null;
-            String filter = null;
-            if (this.apiPathRequest.haveAllParams()) {
-                obj = db.findByID(this.apiPathRequest.getID());
-                filter = this.apiPathRequest.getColumnInfo();      
-            }
-            if (this.apiPathRequest.haveOnlyIDAndEntity()) 
-                obj = db.findByID(this.apiPathRequest.getID());
-            
-            if (this.apiPathRequest.haveOnlyEntity()) 
-                obj = db.findAll();
-            
-            if (obj == null)
-                resp.sendError(404);
-
-            if (filter != null) 
-                new JsonBuilder(obj, resp).filter(filter).send();
-            else 
-                new JsonBuilder(obj, resp).send();
-        } catch (APITPathResquestParseException e) {
-            resp.sendError(400);
-            return;
-        }
-    }
-
-    @Override
-    protected void doPost(HttpServletRequest req, HttpServletResponse resp)
-            throws ServletException, IOException {
+    protected IngredientDTO parseData(String data) {
         ObjectMapper mapper = new ObjectMapper();
-        String data;
-        try (BufferedReader reader = new BufferedReader(new InputStreamReader(req.getInputStream()))) {
-            data = reader.readLine();
+        try {
+            return mapper.readValue(data, IngredientDTO.class);
+        } catch (IOException e) {
+            e.printStackTrace();
         }
-        IngredientDTO obj = mapper.readValue(data, IngredientDTO.class);
-        publish(resp, obj);
+        return null;
     }
-
-    private void publish(HttpServletResponse resp, IngredientDTO obj) throws IOException {
-        if (db.findByID(obj.getId()) != null)
-            resp.sendError(409);
-        db.save(obj);
-        new JsonBuilder(obj, resp);
-    }
-
-    // private String[] verifyParams(String path) {
-    //     if (path == null) 
-    //         path = "/";
-    //     String[] parts = path.split("/");
-    //     for (String e : parts) {
-    //         System.out.print("path : " + e);
-    //         System.out.println();
-    //     }
-    //     System.out.println(" " + parts.length);
-    //     if (parts.length > 3) 
-    //         return null;
-    //     if (parts.length > 1) {
-    //         try {
-    //             Integer.parseInt(parts[1]);
-    //         } catch (NumberFormatException e) {
-    //             return null;
-    //         }
-    //     }
-    //     if (parts.length > 2) if (!(parts[2] + "").equals("name")) return null;
-    //     return parts; 
-    // }
-
 }

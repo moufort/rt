@@ -12,7 +12,7 @@ import dto.IngredientDTO;
 import dto.PizzaDTO;
 import service.DS;
 @TableName("pizza")
-public class PizzaDAODatabase extends GenericDAO<PizzaDTO> implements DAOPizza {
+public class PizzaDAODatabase extends GenericDAO<PizzaDTO> implements IGenericDAO<PizzaDTO> {
 
     @Override
     public List<PizzaDTO> findAll() {

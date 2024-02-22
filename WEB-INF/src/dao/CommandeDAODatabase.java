@@ -17,11 +17,11 @@ public class CommandeDAODatabase implements IGenericDAO<CommandeDTO>{
     public List<CommandeDTO> findAll() {
         List<CommandeDTO> list = new ArrayList<CommandeDTO>();
         try (Connection con = DS.getConnection()) {
-            PreparedStatement ps = con.prepareStatement("SELECT commande_id FROM commande");
+            PreparedStatement ps = con.prepareStatement("SELECT com_id FROM commande");
             ResultSet rs = ps.executeQuery();
 
             while (rs.next()) {
-                list.add(findByID(rs.getInt("commande_id")));
+                list.add(findByID(rs.getInt("com_id")));
             }
             return list;
         } catch (SQLException e) {
@@ -32,24 +32,24 @@ public class CommandeDAODatabase implements IGenericDAO<CommandeDTO>{
 
     @Override
     public CommandeDTO findByID(Integer id) {
-        DAOPizza db = new PizzaDAODatabase();
+        IGenericDAO<PizzaDTO> db = new PizzaDAODatabase();
         try (Connection con = DS.getConnection()) {
-            PreparedStatement ps = con.prepareStatement("SELECT * FROM commande WHERE id = ?");
+            PreparedStatement ps = con.prepareStatement("SELECT * FROM commande WHERE com_id = ?");
             ps.setInt(1, id);
             ResultSet rs = ps.executeQuery();
 
             // Crée une liste avec tous les ingredients de la pizza
             List<PizzaDTO> listPizza = new ArrayList<PizzaDTO>();
 
-            PreparedStatement ps2 = con.prepareStatement("SELECT * FROM contient WHERE commande_id = ?");
+            PreparedStatement ps2 = con.prepareStatement("SELECT * FROM contient WHERE com_id = ?");
             ps2.setInt(1, id);
             ResultSet rs2 = ps2.executeQuery();
             while(rs2.next()){
-                listPizza.add(db.findByID(rs2.getInt("pizza_id")));
+                listPizza.add(db.findByID(rs2.getInt("piz_id")));
             }
 
             if (rs.next()) {
-                return new CommandeDTO(rs.getInt("commande_id"), rs.getString("commande_user"), rs.getDate("commande_date"), rs.getInt("prix_final"), listPizza);
+                return new CommandeDTO(rs.getInt("com_id"), rs.getString("com_user"), rs.getDate("com_date"), rs.getDouble("com_price"), listPizza);
             }
         } catch (SQLException e) {
             e.printStackTrace();
@@ -71,10 +71,10 @@ public class CommandeDAODatabase implements IGenericDAO<CommandeDTO>{
             }
 
             PreparedStatement ps2 = con
-                    .prepareStatement("INSERT INTO commande (commande_user, commande_date, prix_final) VALUES (?, ?, ?)");
+                    .prepareStatement("INSERT INTO commande (com_user, com_date, com_price) VALUES (?, ?, ?)");
             ps2.setString(1, item.getUserNom());
             ps2.setDate(2, (java.sql.Date) item.getDate());
-            ps2.setInt(3, item.getFinalPrix());
+            ps2.setDouble(3, item.getFinalPrix());
             return ps.executeUpdate() == 1 && ps2.executeUpdate() == 1;
         } catch (SQLException e) {
             e.printStackTrace();

@@ -14,11 +14,11 @@ public class CommandeDTO {
     @JsonProperty("commande_date")
     private Date date;
     @JsonProperty("commande_finalPrix")
-    private int finalPrix;
+    private Double finalPrix;
     @JsonProperty("commande_pizza")
     private List<PizzaDTO> commandePizza;
 
-    public CommandeDTO(int id, String UserNom, Date date, int finalPrix, List<PizzaDTO> commandePizza) {
+    public CommandeDTO(int id, String UserNom, Date date, Double finalPrix, List<PizzaDTO> commandePizza) {
         this.id = id;
         this.UserNom = UserNom;
         this.date = date;
@@ -60,11 +60,11 @@ public class CommandeDTO {
         this.commandePizza = commandePizza;
     }
 
-    public int getFinalPrix() {
+    public Double getFinalPrix() {
         return finalPrix;
     }
 
-    public void setFinalPrix(int finalPrix) {
+    public void setFinalPrix(Double finalPrix) {
         this.finalPrix = finalPrix;
     }
 }
