@@ -8,7 +8,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import dto.CommandeDTO;
-import dto.IngredientDTO;
 import dto.PizzaDTO;
 import service.DS;
 

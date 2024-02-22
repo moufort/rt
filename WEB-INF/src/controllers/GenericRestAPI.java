@@ -28,6 +28,23 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
     }
 
     @Override
+    protected void service(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+        String method = req.getMethod();
+        if (method.equals("GET")) {
+            doGet(req, resp);
+        } else if (method.equals("POST")) {
+            doPost(req, resp);
+        } else if (method.equals("DELETE")) {
+            doDelete(req, resp);
+        } else if (method.equals("PATCH")) {
+            doPatch(req, resp);
+        } else {
+            resp.sendError(405);
+        }
+    }
+
+    @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
                 System.out.println("path : " + req.getPathInfo());
@@ -63,17 +80,70 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
-        String data;
-        try (BufferedReader reader = new BufferedReader(new InputStreamReader(req.getInputStream()))) {
-            data = reader.readLine();
-        }
-        T obj = parseData(data);
-        if (db.save(obj)) {
-            resp.setStatus(201);
-        } else {
+                System.out.println(req.getPathInfo());
+        this.apiPathRequest = new APIPathRequest(this.entity ,req.getPathInfo());
+
+        try {
+            this.apiPathRequest.parse();
+            String data;
+            try (BufferedReader reader = new BufferedReader(new InputStreamReader(req.getInputStream()))) {
+                data = reader.readLine();
+            }
+            T obj = parseData(data);
+            if (db.save(obj)) {
+                resp.setStatus(201);
+            } else {
+                resp.sendError(400);
+            }
+            new JsonBuilder(db.findByID(this.apiPathRequest.getID()), resp).send();
+        } catch (APITPathResquestParseException e) {
             resp.sendError(400);
+            return;
         }
-        new JsonBuilder(obj, resp).send();
+    }
+
+    @Override
+    protected void doDelete(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+                System.out.println(req.getPathInfo());
+        this.apiPathRequest = new APIPathRequest(this.entity ,req.getPathInfo());
+
+        try {
+            this.apiPathRequest.parse();
+            T obj = db.findByID(this.apiPathRequest.getID());
+            if (db.delete(obj)) {
+                resp.setStatus(200);
+            } else {
+                resp.sendError(400);
+            }
+        } catch (APITPathResquestParseException e) {
+            resp.sendError(400);
+            return;
+        }
+    }
+
+    protected void doPatch(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+                System.out.println(req.getPathInfo());
+        this.apiPathRequest = new APIPathRequest(this.entity ,req.getPathInfo());
+
+        try {
+            this.apiPathRequest.parse();
+            String data;
+            try (BufferedReader reader = new BufferedReader(new InputStreamReader(req.getInputStream()))) {
+                data = reader.readLine();
+            }
+            T obj = parseData(data);
+            if (db.update(obj)) {
+                resp.setStatus(200);
+            } else {
+                resp.sendError(400);
+            }
+            new JsonBuilder(db.findByID(this.apiPathRequest.getID()), resp).send();
+        } catch (APITPathResquestParseException e) {
+            resp.sendError(400);
+            return;
+        }
     }
 
     public String getEntity() {
