@@ -80,7 +80,6 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
-                System.out.println(req.getPathInfo());
         this.apiPathRequest = new APIPathRequest(this.entity ,req.getPathInfo());
 
         try {
@@ -95,7 +94,7 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
             } else {
                 resp.sendError(400);
             }
-            new JsonBuilder(db.findByID(this.apiPathRequest.getID()), resp).send();
+            new JsonBuilder(obj, resp).send();
         } catch (APITPathResquestParseException e) {
             resp.sendError(400);
             return;
@@ -111,7 +110,7 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
         try {
             this.apiPathRequest.parse();
             T obj = db.findByID(this.apiPathRequest.getID());
-            if (db.delete(obj)) {
+            if (db.delete(this.apiPathRequest.getID())) {
                 resp.setStatus(200);
             } else {
                 resp.sendError(400);
