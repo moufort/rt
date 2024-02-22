@@ -1,0 +1,18 @@
+meta {
+  name: modifier mes infos2
+  type: http
+  seq: 4
+}
+
+put {
+  url: http://localhost:8080/tp331/etudiants/36
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "dnaiss": "2004-12-22",
+    "ville": "Villeneuve"
+  }
+}

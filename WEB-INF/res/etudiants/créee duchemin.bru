@@ -1,0 +1,20 @@
+meta {
+  name: créee duchemin
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:8080/tp331/etudiants
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "prenom": "Paul",
+    "nom": "Duchemin",
+    "login": "paul.duchemin.etu",
+    "groupe": "K"
+  }
+}

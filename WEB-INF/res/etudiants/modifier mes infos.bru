@@ -1,0 +1,18 @@
+meta {
+  name: modifier mes infos
+  type: http
+  seq: 3
+}
+
+patch {
+  url: http://localhost:8080/tp331/etudiants/36
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "ville": "Lille",
+    "dnaiss": "2004-12-21"
+  }
+}
