@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import dto.CommandeDTO;
+import dto.IngredientDTO;
 import dto.PizzaDTO;
 import service.DS;
 
@@ -76,6 +77,37 @@ public class CommandeDAODatabase implements IGenericDAO<CommandeDTO>{
             ps2.setDate(2, (java.sql.Date) item.getDate());
             ps2.setDouble(3, item.getFinalPrix());
             return ps.executeUpdate() == 1 && ps2.executeUpdate() == 1;
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
+
+    @Override
+    public Boolean delete(CommandeDTO item) {
+        try (Connection con = DS.getConnection()) {
+            PreparedStatement ps = con
+                    .prepareStatement("DELETE FROM commande WHERE com_id = ?");
+            ps.setInt(1, item.getId());
+            return ps.executeUpdate() == 1;
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
+
+    @Override
+    public Boolean update(CommandeDTO item) {
+        try (Connection con = DS.getConnection()) {
+            PreparedStatement ps = con
+                    .prepareStatement("UPDATE commande SET com_name = ? , com_date = ? ,com_price = ? WHERE com_id = ?");
+            ps.setString(1, item.getUserNom());
+            ps.setDate(2, (java.sql.Date) item.getDate());
+            ps.setDouble(3, item.getFinalPrix());
+            ps.setInt(4, item.getId());
+
+            // PAS FINI MANQUE MODIFICATION DE LISTE DES PIZZAS
+            return ps.executeUpdate() == 1;
         } catch (SQLException e) {
             e.printStackTrace();
         }

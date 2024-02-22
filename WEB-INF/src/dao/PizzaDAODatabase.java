@@ -88,5 +88,36 @@ public class PizzaDAODatabase extends GenericDAO<PizzaDTO> implements IGenericDA
             e.printStackTrace();
         }
         return false;
+    }
+
+    @Override
+    public Boolean delete(PizzaDTO item) {
+        try (Connection con = DS.getConnection()) {
+            PreparedStatement ps = con
+                    .prepareStatement("DELETE FROM pizza WHERE piz_id = ?");
+            ps.setInt(1, item.getId());
+            return ps.executeUpdate() == 1;
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
+
+    @Override
+    public Boolean update(PizzaDTO item) {
+        try (Connection con = DS.getConnection()) {
+            PreparedStatement ps = con
+                    .prepareStatement("UPDATE pizza SET piz_name = ? , piz_crust = ? ,piz_price = ? WHERE piz_id = ?");
+            ps.setString(1, item.getUserNom());
+            ps.setString(2, (java.sql.Date) item.getDate());
+            ps.setDouble(3, item.getFinalPrix());
+            ps.setInt(4, item.getId());
+
+            // PAS FINI MANQUE MODIFICATION DE LISTE DES INGREDIENTS
+            return ps.executeUpdate() == 1;
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return false;
     }   
 }

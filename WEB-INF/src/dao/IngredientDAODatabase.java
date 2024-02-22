@@ -58,4 +58,32 @@ public class IngredientDAODatabase extends GenericDAO<IngredientDTO> implements 
         return false;
     }
 
+    @Override
+    public Boolean delete(IngredientDTO item) {
+        try (Connection con = DS.getConnection()) {
+            PreparedStatement ps = con
+                    .prepareStatement("DELETE FROM ingredients WHERE ing_id = ?");
+            ps.setInt(1, item.getId());
+            return ps.executeUpdate() == 1;
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
+
+    @Override
+    public Boolean update(IngredientDTO item) {
+        try (Connection con = DS.getConnection()) {
+            PreparedStatement ps = con
+                    .prepareStatement("UPDATE ingredients SET ing_name = ? ,ing_price = ? WHERE ing_id = ?");
+            ps.setString(1, item.getName());
+            ps.setInt(2, item.getId());
+            ps.setInt(3, item.getId());
+            return ps.executeUpdate() == 1;
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
+
 }
