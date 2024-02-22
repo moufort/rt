@@ -59,11 +59,11 @@ public class IngredientDAODatabase extends GenericDAO<IngredientDTO> implements 
     }
 
     @Override
-    public Boolean delete(IngredientDTO item) {
+    public Boolean delete(Integer id) {
         try (Connection con = DS.getConnection()) {
             PreparedStatement ps = con
                     .prepareStatement("DELETE FROM ingredients WHERE ing_id = ?");
-            ps.setInt(1, item.getId());
+            ps.setInt(1, id);
             return ps.executeUpdate() == 1;
         } catch (SQLException e) {
             e.printStackTrace();

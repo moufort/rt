@@ -91,11 +91,11 @@ public class PizzaDAODatabase extends GenericDAO<PizzaDTO> implements IGenericDA
     }
 
     @Override
-    public Boolean delete(PizzaDTO item) {
+    public Boolean delete(Integer id) {
         try (Connection con = DS.getConnection()) {
             PreparedStatement ps = con
                     .prepareStatement("DELETE FROM pizza WHERE piz_id = ?");
-            ps.setInt(1, item.getId());
+            ps.setInt(1, id);
             return ps.executeUpdate() == 1;
         } catch (SQLException e) {
             e.printStackTrace();

@@ -9,7 +9,7 @@ public interface IGenericDAO<T> {
 
     public Boolean save(T obj);
 
-    public Boolean delete(T obj);
+    public Boolean delete(Integer id);
 
     public Boolean update(T obj);
 }

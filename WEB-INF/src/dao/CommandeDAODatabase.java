@@ -83,11 +83,11 @@ public class CommandeDAODatabase implements IGenericDAO<CommandeDTO>{
     }
 
     @Override
-    public Boolean delete(CommandeDTO item) {
+    public Boolean delete(Integer id) {
         try (Connection con = DS.getConnection()) {
             PreparedStatement ps = con
                     .prepareStatement("DELETE FROM commande WHERE com_id = ?");
-            ps.setInt(1, item.getId());
+            ps.setInt(1, id);
             return ps.executeUpdate() == 1;
         } catch (SQLException e) {
             e.printStackTrace();
