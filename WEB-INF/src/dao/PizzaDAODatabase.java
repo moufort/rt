@@ -108,12 +108,14 @@ public class PizzaDAODatabase extends GenericDAO<PizzaDTO> implements IGenericDA
         try (Connection con = DS.getConnection()) {
             PreparedStatement ps = con
                     .prepareStatement("UPDATE pizza SET piz_name = ? , piz_crust = ? ,piz_price = ? WHERE piz_id = ?");
-            ps.setString(1, item.getUserNom());
-            ps.setString(2, (java.sql.Date) item.getDate());
-            ps.setDouble(3, item.getFinalPrix());
+            ps.setString(1, item.getNom());
+            ps.setString(2, item.getPates());
+            ps.setDouble(3, item.getPrix());
             ps.setInt(4, item.getId());
 
             // PAS FINI MANQUE MODIFICATION DE LISTE DES INGREDIENTS
+
+            
             return ps.executeUpdate() == 1;
         } catch (SQLException e) {
             e.printStackTrace();
