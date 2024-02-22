@@ -1,12 +1,6 @@
 package dao;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.SQLException;
-
 import annotations.TableName;
-import dto.IngredientDTO;
-import service.DS;
 public abstract class GenericDAO<T> {
     private String tableName;
 

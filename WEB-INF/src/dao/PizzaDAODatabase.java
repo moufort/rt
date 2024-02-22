@@ -122,7 +122,6 @@ public class PizzaDAODatabase extends GenericDAO<PizzaDTO> implements IGenericDA
     }
 
     private PizzaDTO findByName(String name) {
-        IGenericDAO<IngredientDTO> db = new IngredientDAODatabase();
         try (Connection con = DS.getConnection()) {
             PreparedStatement ps = con.prepareStatement("SELECT * FROM " + super.getTableName() + " WHERE piz_name = ?");
             ps.setString(1, name);
