@@ -9,7 +9,7 @@ import dto.PizzaDTO;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 
-@WebServlet("/pizza/*")
+@WebServlet("/pizzas/*")
 public class PizzaRestAPI extends GenericRestAPI<PizzaDTO> {
 
     @Override

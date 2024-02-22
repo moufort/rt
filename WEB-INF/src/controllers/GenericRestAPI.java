@@ -115,6 +115,7 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
             } else {
                 resp.sendError(400);
             }
+            new JsonBuilder(obj, resp).send();
         } catch (APITPathResquestParseException e) {
             resp.sendError(400);
             return;

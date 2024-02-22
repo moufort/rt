@@ -1,0 +1,31 @@
+meta {
+  name: créer pizza
+  type: http
+  seq: 11
+}
+
+post {
+  url: http://localhost:8080/sae_rest_h_dorny_moutte/pizzas/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nom": "test",
+    "pâte": "fines",
+    "prixfinal": 11,
+    "ingredients": [
+      {
+        "id": 5,
+        "name": "Chèvre",
+        "prix": 4
+      },
+      {
+        "id": 6,
+        "name": "Miel",
+        "prix": 5
+      }
+    ]
+  }
+}
