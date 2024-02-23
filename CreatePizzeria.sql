@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS ingredients (
 CREATE TABLE IF NOT EXISTS pizza (
     piz_id SERIAL PRIMARY KEY,
     piz_name VARCHAR(64) NOT NULL,
-    piz_crust VARCHAR(64), -- Renommé de piz_pates à piz_crust pour plus de clarté
+    piz_crust VARCHAR(64),
     piz_price DECIMAL(5,2)
 );
 

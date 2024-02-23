@@ -41,11 +41,4 @@ public class IngredientDTO {
     public void setPrix(Double prix) {
         this.prix = prix;
     }
-
-    /*
-     * public static void main(String[] args) {
-     * List<String> list2 = Arrays.asList(new String[] { "lardons", "lardons" });
-     * list2.add("chorizo");
-     * }
-     */
 }
