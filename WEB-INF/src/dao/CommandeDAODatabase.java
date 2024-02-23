@@ -55,7 +55,7 @@ public class CommandeDAODatabase extends GenericDAO<CommandeDTO>{
 
             PreparedStatement ps2 = con.prepareStatement("INSERT INTO commande (com_user, com_date, com_price) VALUES (?, ?, ?)");
             ps2.setString(1, item.getUserNom());
-            ps2.setDate(2, (java.sql.Date) item.getDate());
+            ps2.setDate(2, new java.sql.Date(item.getDate().getTime()));
             ps2.setDouble(3, item.getFinalPrix());
             return ps.executeUpdate() == 1 && ps2.executeUpdate() == 1;
         } catch (SQLException e) {
