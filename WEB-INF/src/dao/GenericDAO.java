@@ -12,6 +12,10 @@ import service.DS;
 public abstract class GenericDAO<T> implements IGenericDAO<T> {
     private String tableName;
 
+
+    /**
+     * Constructeur de GenericDAO, crée une annotation TableName
+     */
     public GenericDAO() {
         TableName tableNameAnnotation = this.getClass().getAnnotation(TableName.class);
         if (tableNameAnnotation != null) {
@@ -21,10 +25,18 @@ public abstract class GenericDAO<T> implements IGenericDAO<T> {
         }
     }
 
+    /**
+     * Donne le nom de la table
+     * @return String le nom de la table
+     */
     public String getTableName() {
         return tableName;
     }
 
+    /**
+     * Donne la liste de tous les objets contenu dans la table T
+     * @return List<T> Liste des objets T
+     */
     public List<T> findAll(){
         List<T> list = new ArrayList<T>();
         try (Connection con = DS.getConnection()) {
@@ -41,10 +53,25 @@ public abstract class GenericDAO<T> implements IGenericDAO<T> {
         return null;
     }
 
+    /**
+     * Donne l'objet de la table T ayant pour identifiant le paramétre id
+     * @param id l'identifiant de l'objet
+     * @return T l'objet
+     */
     public abstract T findByID(Integer id);
 
+    /**
+     * Sauvegarde dans la base de donné l'objet T
+     * @param obj L'objet T
+     * @return un boolean indiquant la réussite de l'opération
+     */
     public abstract Boolean save(T obj);
 
+    /**
+     * Supprime de la base de donné l'objet T en paramétre
+     * @param id l'identifiant de l'objet
+     * @return un boolean indiquant la réussite de l'opération
+     */
     @Override
     public Boolean delete(Integer id) {
         try (Connection con = DS.getConnection()) {
@@ -57,5 +84,10 @@ public abstract class GenericDAO<T> implements IGenericDAO<T> {
         return false;
     }
 
+    /**
+     * Modifie un objet T dans la base de donnée
+     * @param obj L'objet T
+     * @return un boolean indiquant la réussite de l'opération
+     */
     public abstract Boolean update(T obj);
 }
