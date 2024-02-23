@@ -12,7 +12,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import service.DS;
 import utils.APIPathRequest;
-import utils.JsonBuilder;
+import utils.JsonServletAnalyser;
 
 public abstract class GenericRestAPI<T> extends HttpServlet {
     protected IGenericDAO<T> db;
@@ -70,9 +70,9 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
             }
 
             if (filter != null) 
-                new JsonBuilder(obj, resp).filter(filter).send();
+                new JsonServletAnalyser(obj, resp).filter(filter).send();
             else 
-                new JsonBuilder(obj, resp).send();
+                new JsonServletAnalyser(obj, resp).send();
         } catch (APITPathResquestParseException e) {
             resp.sendError(400);
             return;
@@ -84,20 +84,19 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
             throws ServletException, IOException {
         this.apiPathRequest = new APIPathRequest(this.entity ,req.getPathInfo());
 
-        try {
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(req.getInputStream()))) {
             this.apiPathRequest.parse();
-            String data;
-            try (BufferedReader reader = new BufferedReader(new InputStreamReader(req.getInputStream()))) {
-                data = reader.readLine();
-            }
+            String data = reader.readLine();
             T obj = parseData(data);
+            
             if (db.save(obj)) {
                 resp.setStatus(201);
             } else {
                 resp.sendError(400);
                 return;
             }
-            new JsonBuilder(obj, resp).send();
+
+            new JsonServletAnalyser(obj, resp).send();
         } catch (APITPathResquestParseException e) {
             resp.sendError(400);
             return;
@@ -119,7 +118,7 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
                 resp.sendError(405);
                 return;
             }
-            new JsonBuilder(obj, resp).send();
+            new JsonServletAnalyser(obj, resp).send();
         } catch (APITPathResquestParseException e) {
             resp.sendError(400);
             return;
@@ -143,7 +142,7 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
             } else {
                 resp.sendError(400);
             }
-            new JsonBuilder(db.findByID(this.apiPathRequest.getID()), resp).send();
+            new JsonServletAnalyser(db.findByID(this.apiPathRequest.getID()), resp).send();
         } catch (APITPathResquestParseException e) {
             resp.sendError(400);
             return;

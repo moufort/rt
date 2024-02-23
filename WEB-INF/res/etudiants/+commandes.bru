@@ -1,7 +1,7 @@
 meta {
-  name: créer commande
+  name: +commandes
   type: http
-  seq: 15
+  seq: 16
 }
 
 post {
@@ -12,11 +12,10 @@ post {
 
 body:json {
   {
-    "userNom": "Mathis",
-    "commande_UserNom": "Mathis",
-    "commande_date": 1103583600050,
-    "commande_finalPrix": 47,
-    "commande_pizza": [
+    "nom": "Mathis",
+    "date": 1103583600050,
+    "prix_final": 47,
+    "pizza": [
         {
           "id": 2,
           "nom": "Ananas",

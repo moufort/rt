@@ -1,0 +1,18 @@
+meta {
+  name: +pizzas+{id}
+  type: http
+  seq: 12
+}
+
+post {
+  url: http://localhost:8080/sae_rest_h_dorny_moutte/pizzas/2
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "test50",
+    "prix": "1"
+  }
+}

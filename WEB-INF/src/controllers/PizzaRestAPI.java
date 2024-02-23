@@ -19,6 +19,14 @@ public class PizzaRestAPI extends GenericRestAPI<PizzaDTO> {
     }
 
     @Override
+    protected void doPost(jakarta.servlet.http.HttpServletRequest req, jakarta.servlet.http.HttpServletResponse resp)
+            throws ServletException, IOException {
+                
+        super.doPost(req, resp);
+
+    }
+
+    @Override
     protected PizzaDTO parseData(String data) {
         ObjectMapper mapper = new ObjectMapper();
         try {

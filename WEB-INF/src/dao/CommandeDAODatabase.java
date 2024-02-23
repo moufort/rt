@@ -4,6 +4,8 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -44,36 +46,54 @@ public class CommandeDAODatabase extends GenericDAO<CommandeDTO>{
     @Override
     public Boolean save(CommandeDTO item) {
         try (Connection con = DS.getConnection()) {
+            con.setAutoCommit(false);
 
-            // Ajouter une liste avec tous les ingredients de la pizza
-            List<PizzaDTO> listIngredient = item.getCommandePizza();
-            PreparedStatement ps = con.prepareStatement("INSERT INTO contient VALUES (?, ?)");
-            for (PizzaDTO pizzaDTO : listIngredient) {
-                    ps.setInt(1, item.getId());
-                    ps.setInt(2, pizzaDTO.getId());
-            }
-
-            PreparedStatement ps2 = con.prepareStatement("INSERT INTO commande (com_user, com_date, com_price) VALUES (?, ?, ?)");
+            PreparedStatement ps2 = con.prepareStatement("INSERT INTO commande (com_user, com_date, com_price) VALUES (?, ?, ?)", Statement.RETURN_GENERATED_KEYS);
             ps2.setString(1, item.getUserNom());
             ps2.setDate(2, new java.sql.Date(item.getDate().getTime()));
             ps2.setDouble(3, item.getFinalPrix());
-            return ps.executeUpdate() == 1 && ps2.executeUpdate() == 1;
+            
+            int affectedRows = ps2.executeUpdate();
+            if (affectedRows == 0) {
+                con.rollback();
+                return false;
+            }
+
+            try (ResultSet generatedKeys = ps2.getGeneratedKeys()) {
+                if (generatedKeys.next()) {
+                    int comId = generatedKeys.getInt(1); 
+                    List<PizzaDTO> listIngredient = item.getCommandePizza();
+                    PreparedStatement ps = con.prepareStatement("INSERT INTO contient VALUES (?, ?)");
+                    for (PizzaDTO pizzaDTO : listIngredient) {
+                        ps.setInt(1, comId); 
+                        ps.setInt(2, pizzaDTO.getId());
+                        ps.addBatch();
+                    }
+                    ps.executeBatch();
+                    con.commit();
+                    return true;
+                } else {
+                    con.rollback();
+                    return false;
+                }
+            }
         } catch (SQLException e) {
             e.printStackTrace();
+            return false;
         }
-        return false;
     }
+
 
     @Override
     public Boolean update(CommandeDTO item) {
         try (Connection con = DS.getConnection()) {
             PreparedStatement ps = con.prepareStatement("UPDATE commande SET com_name = ? , com_date = ? ,com_price = ? WHERE com_id = ?");
             ps.setString(1, item.getUserNom());
-            ps.setDate(2, (java.sql.Date) item.getDate());
+            ps.setDate(2, new java.sql.Date(item.getDate().getTime()));
             ps.setDouble(3, item.getFinalPrix());
             ps.setInt(4, item.getId());
 
-            // PAS FINI MANQUE MODIFICATION DE LISTE DES PIZZAS
+            // TODO:  PAS FINI MANQUE MODIFICATION DE LISTE DES PIZZAS
             return ps.executeUpdate() == 1;
         } catch (SQLException e) {
             e.printStackTrace();

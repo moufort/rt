@@ -92,7 +92,7 @@ public class PizzaDAODatabase extends GenericDAO<PizzaDTO>{
             ps.setDouble(3, item.getPrix());
             ps.setInt(4, item.getId());
 
-            // PAS FINI MANQUE MODIFICATION DE LISTE DES INGREDIENTS
+            // TODO: PAS FINI MANQUE MODIFICATION DE LISTE DES INGREDIENTS
 
             
             return ps.executeUpdate() == 1;

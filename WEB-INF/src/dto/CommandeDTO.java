@@ -7,15 +7,15 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class CommandeDTO {
     
-    @JsonProperty("commande_id")
+    @JsonProperty("id")
     private int id;
-    @JsonProperty("commande_UserNom")
+    @JsonProperty("nom")
     private String UserNom;
-    @JsonProperty("commande_date")
+    @JsonProperty("date")
     private Date date;
-    @JsonProperty("commande_finalPrix")
+    @JsonProperty("prix_final")
     private Double finalPrix;
-    @JsonProperty("commande_pizza")
+    @JsonProperty("pizza")
     private List<PizzaDTO> commandePizza;
 
     public CommandeDTO(int id, String UserNom, Date date, Double finalPrix, List<PizzaDTO> commandePizza) {

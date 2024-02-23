@@ -12,14 +12,14 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 
 import jakarta.servlet.http.HttpServletResponse;
 
-public class JsonBuilder {
+public class JsonServletAnalyser {
 
     private ObjectMapper mapper;
     private JsonNode rootNode;
 
     private HttpServletResponse resp;
 
-    public JsonBuilder(Object obj, HttpServletResponse resp) {
+    public JsonServletAnalyser(Object obj, HttpServletResponse resp) {
         this.mapper = new ObjectMapper();
         this.resp = resp;
         try {
@@ -44,7 +44,7 @@ public class JsonBuilder {
         }
     }
 
-    public JsonBuilder filter(String... keysToKeep) {
+    public JsonServletAnalyser filter(String... keysToKeep) {
             if (rootNode != null && keysToKeep != null && keysToKeep.length > 0) {
                 filterNode(rootNode, keysToKeep);
             }

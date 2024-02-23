@@ -1,0 +1,17 @@
+meta {
+  name: #pizzas#{id}
+  type: http
+  seq: 11
+}
+
+patch {
+  url: http://localhost:8080/sae_rest_h_dorny_moutte/pizzas/2
+  body: json
+  auth: none
+}
+
+body:json {
+  {    
+    "pâte": "épaisse"
+  }
+}
