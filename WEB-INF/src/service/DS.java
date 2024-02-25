@@ -72,35 +72,4 @@ public class DS {
     public static void attachContext(ServletContext context) {
         DS.context = context;
     }
-
-    public static void main(String[] args) {
-        // DS.getInstance().getConnection();
-        try {
-            Class.forName("org.postgresql.Driver");
-        } catch (ClassNotFoundException e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-        }
-        String url = "jdbc:postgresql://localhost:5432/but2";
-        String nom = "postgres";
-        String mdp = "Quentinm2004*2112";
-        Connection con = null;
-        try {
-            con =DriverManager.getConnection(url, nom, mdp);
-
-            PreparedStatement ps = con.prepareStatement("SELECT * FROM ingredients");
-            ResultSet rs = ps.executeQuery();
-
-            System.out.println(rs.next()); 
-        } catch (SQLException e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-        }
-        try {
-            con.close();
-        } catch (SQLException e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-        }
-    }
 }
