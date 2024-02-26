@@ -66,13 +66,4 @@ public class PizzaDTO {
     public void setId(int id) {
         this.id = id;
     }
-
-    private double calculerPrix(){
-        double price = 0;
-        for (IngredientDTO ingredientDTO : ingredients) {
-            price += ingredientDTO.getPrix();
-        }
-        this.prix = (int) price;
-        return price;
-    }
 }

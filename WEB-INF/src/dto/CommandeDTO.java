@@ -69,13 +69,4 @@ public class CommandeDTO {
     public void setFinalPrix(Double finalPrix) {
         this.finalPrix = finalPrix;
     }
-
-    private double calculerPrix(){
-        double price = 0;
-        for (PizzaDTO pizzaDTO : commandePizza) {
-            price += pizzaDTO.getPrix();
-        }
-        this.finalPrix = price;
-        return price;
-    }
 }

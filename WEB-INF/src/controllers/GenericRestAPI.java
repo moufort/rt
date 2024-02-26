@@ -39,6 +39,8 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
             doDelete(req, resp);
         } else if (method.equals("PATCH")) {
             doPatch(req, resp);
+        } else if (method.equals("PUT")) {
+            doPut(req, resp);
         } else {
             resp.sendError(405);
         }

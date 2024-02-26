@@ -11,6 +11,7 @@ import java.util.List;
 
 import annotations.TableName;
 import dto.CommandeDTO;
+import dto.IngredientDTO;
 import dto.PizzaDTO;
 import service.DS;
 
@@ -85,8 +86,15 @@ public class CommandeDAODatabase extends GenericDAO<CommandeDTO>{
 
 
     @Override
-    public Boolean update(CommandeDTO item) {
+    public Boolean update(CommandeDTO item, Integer id) {
         try (Connection con = DS.getConnection()) {
+
+            item.setId(id);
+            CommandeDTO oldItem = findByID(item.getId());
+
+            // if(item.getName().equals(null)) item.setName(oldItem.getName());
+            // if(item.getPrix() == null) item.setPrix(oldItem.getPrix());
+
             PreparedStatement ps = con.prepareStatement("UPDATE commande SET com_name = ? , com_date = ? ,com_price = ? WHERE com_id = ?");
             ps.setString(1, item.getUserNom());
             ps.setDate(2, new java.sql.Date(item.getDate().getTime()));
@@ -95,6 +103,38 @@ public class CommandeDAODatabase extends GenericDAO<CommandeDTO>{
 
             // TODO:  PAS FINI MANQUE MODIFICATION DE LISTE DES PIZZAS
             return ps.executeUpdate() == 1;
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
+
+    private double calculerPrixCommande(List<PizzaDTO> listPizza){
+        double price = 0;
+        for (PizzaDTO pizzaDTO : listPizza) {
+            price += pizzaDTO.getPrix();
+        }
+        return price;
+    }
+
+    private boolean deletePizza(List<PizzaDTO> listPizza, Integer commandeId){
+        try (Connection con = DS.getConnection()) {
+            PreparedStatement ps = con
+                    .prepareStatement("DELETE FROM contient WHERE piz_id = ? AND com_id = ?");
+
+            for (PizzaDTO pizzaDTO : listPizza) {
+                ps.setInt(1, pizzaDTO.getId());
+                ps.setInt(2, commandeId);
+                ps.addBatch();
+            }
+
+            boolean isGood = true;
+            for (Integer reussite : ps.executeBatch();) {
+                if(reussite != 1) isGood = false;
+            }
+            con.commit();
+            if(!isGood) con.rollback();
+            return isGood;
         } catch (SQLException e) {
             e.printStackTrace();
         }

@@ -83,13 +83,22 @@ public class PizzaDAODatabase extends GenericDAO<PizzaDTO>{
     }
 
     @Override
-    public Boolean update(PizzaDTO item) {
+    public Boolean update(PizzaDTO item, Integer id) {
         try (Connection con = DS.getConnection()) {
+
+            item.setId(id);
+            PizzaDTO oldItem = findByID(item.getId());
+
+            if(item.getNom().equals(null)) item.setNom(oldItem.getNom());
+            if(item.getPates().equals(null)) item.setPates(oldItem.getPates());
+            if(item.getIngredients().equals(null)) item.setIngredients(oldItem.getIngredients());
+            
+
             PreparedStatement ps = con
                     .prepareStatement("UPDATE" + super.getTableName() + " SET piz_name = ? , piz_crust = ? ,piz_price = ? WHERE piz_id = ?");
             ps.setString(1, item.getNom());
             ps.setString(2, item.getPates());
-            ps.setDouble(3, item.getPrix());
+            ps.setDouble(3, calculerPrixPizza(item.getIngredients()));
             ps.setInt(4, item.getId());
 
             // TODO: PAS FINI MANQUE MODIFICATION DE LISTE DES INGREDIENTS
@@ -115,5 +124,37 @@ public class PizzaDAODatabase extends GenericDAO<PizzaDTO>{
             e.printStackTrace();
         }
         return null;
+    }
+
+    private double calculerPrixPizza(List<IngredientDTO> listIngredient){
+        double price = 0;
+        for (IngredientDTO ingredientDTO : listIngredient) {
+            price += ingredientDTO.getPrix();
+        }
+        return price;
+    }
+
+    private boolean deleteIngredient(List<IngredientDTO> listIngredient, Integer pizzaId){
+        try (Connection con = DS.getConnection()) {
+            PreparedStatement ps = con
+                    .prepareStatement("DELETE FROM utilise WHERE ing_id = ? AND piz_id = ?");
+
+            for (IngredientDTO ingredientDTO : listIngredient) {
+                ps.setInt(1, ingredientDTO.getId());
+                ps.setInt(2, pizzaId);
+                ps.addBatch();
+            }
+
+            boolean isGood = true;
+            for (Integer reussite : ps.executeBatch();) {
+                if(reussite != 1) isGood = false;
+            }
+            con.commit();
+            if(!isGood) con.rollback();
+            return isGood;
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return false;
     }
 }
