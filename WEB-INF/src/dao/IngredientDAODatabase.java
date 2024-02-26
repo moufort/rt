@@ -10,6 +10,11 @@ import java.sql.SQLException;
 @TableName("ingredients")
 public class IngredientDAODatabase extends GenericDAO<IngredientDTO>{
 
+    /**
+     * Permet de retrouver un ingredient de la base de donnée grâce à son identifiant
+     * @param id l'identifiant de l'ingredient recherché
+     * @return L'ingredient recherché, ou null si l'ingredient est introuvable ou inexistant
+     */
     @Override
     public IngredientDTO findByID(Integer id) {
         try (Connection con = DS.getConnection()) {
@@ -25,6 +30,11 @@ public class IngredientDAODatabase extends GenericDAO<IngredientDTO>{
         return null;
     }
 
+    /**
+     * Permet d'ajouter un ingredient à la base de donné
+     * @param item l'ingredient à ajouter
+     * @return un boolean indiquant la réussite de l'opération
+     */
     @Override
     public Boolean save(IngredientDTO item) {
         try (Connection con = DS.getConnection()) {
@@ -38,6 +48,12 @@ public class IngredientDAODatabase extends GenericDAO<IngredientDTO>{
         return false;
     }
 
+    /**
+     * Permet de modifieé un ingredient de la base de donné grâce a son id
+     * @param item l'ingredient modifié
+     * @param id l'identifiant de l'ingredient à modifié
+     * @return un boolean indiquant la réussite de l'opération
+     */
     @Override
     public Boolean update(IngredientDTO item, Integer id) {
         try (Connection con = DS.getConnection()) {
@@ -46,7 +62,6 @@ public class IngredientDAODatabase extends GenericDAO<IngredientDTO>{
 
             if(item.getName().equals(null)) item.setName(oldItem.getName());
             if(item.getPrix() == null) item.setPrix(oldItem.getPrix());
-
 
             PreparedStatement ps = con.prepareStatement("UPDATE " + super.getTableName() +" SET ing_name = ? ,ing_price = ? WHERE ing_id = ?");
             ps.setString(1, item.getName());

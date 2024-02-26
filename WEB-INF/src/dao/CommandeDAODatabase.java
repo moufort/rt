@@ -11,13 +11,17 @@ import java.util.List;
 
 import annotations.TableName;
 import dto.CommandeDTO;
-import dto.IngredientDTO;
 import dto.PizzaDTO;
 import service.DS;
 
 @TableName("commande")
 public class CommandeDAODatabase extends GenericDAO<CommandeDTO>{
 
+    /**
+     * Permet de recuperer une commande grâce à son identifiant
+     * @param id l'identifiant de la commande
+     * @return La commande recherché, ou null si la commande est introuvable ou inexistant
+     */
     @Override
     public CommandeDTO findByID(Integer id) {
         IGenericDAO<PizzaDTO> db = new PizzaDAODatabase();
@@ -44,6 +48,11 @@ public class CommandeDAODatabase extends GenericDAO<CommandeDTO>{
         return null;
     }
 
+    /**
+     * Permet d'ajouter une commande à la base de donnée
+     * @param item la commande à ajouter
+     * @return un boolean indiquant la réussite de l'opération
+     */
     @Override
     public Boolean save(CommandeDTO item) {
         try (Connection con = DS.getConnection()) {
@@ -85,6 +94,12 @@ public class CommandeDAODatabase extends GenericDAO<CommandeDTO>{
     }
 
 
+    /**
+     * Permet de modifié une commande de la base de donné
+     * @param item la commande modifié
+     * @param id l'identifiant de la commande à modifié
+     * @return un boolean indiquant la réussite de l'opération
+     */
     @Override
     public Boolean update(CommandeDTO item, Integer id) {
         try (Connection con = DS.getConnection()) {
@@ -92,16 +107,29 @@ public class CommandeDAODatabase extends GenericDAO<CommandeDTO>{
             item.setId(id);
             CommandeDTO oldItem = findByID(item.getId());
 
-            // if(item.getName().equals(null)) item.setName(oldItem.getName());
-            // if(item.getPrix() == null) item.setPrix(oldItem.getPrix());
+            if(item.getUserNom().equals(null)) item.setUserNom(oldItem.getUserNom());
+            if(item.getFinalPrix() == null) item.setFinalPrix(oldItem.getFinalPrix());
+            if(item.getDate() == null) item.setDate(oldItem.getDate());
+            if(item.getCommandePizza().equals(null)) item.setCommandePizza(oldItem.getCommandePizza());
+
 
             PreparedStatement ps = con.prepareStatement("UPDATE commande SET com_name = ? , com_date = ? ,com_price = ? WHERE com_id = ?");
             ps.setString(1, item.getUserNom());
             ps.setDate(2, new java.sql.Date(item.getDate().getTime()));
-            ps.setDouble(3, item.getFinalPrix());
+            ps.setDouble(3, calculerPrixCommande(item.getCommandePizza()));
             ps.setInt(4, item.getId());
 
-            // TODO:  PAS FINI MANQUE MODIFICATION DE LISTE DES PIZZAS
+            deletePizza(item.getCommandePizza(), id);
+
+            PreparedStatement ps2 = con.prepareStatement("INSERT INTO contient VALUES (?, ?)");
+            for (PizzaDTO pizzaDTO : item.getCommandePizza()) {
+                    ps2.setInt(1, pizzaDTO.getId());
+                    ps2.setInt(2, item.getId());
+                    ps2.addBatch();
+            }
+            ps2.executeBatch();
+
+
             return ps.executeUpdate() == 1;
         } catch (SQLException e) {
             e.printStackTrace();
@@ -109,6 +137,11 @@ public class CommandeDAODatabase extends GenericDAO<CommandeDTO>{
         return false;
     }
 
+    /**
+     * Permet de calculer le prix d'une commande par rapport au prix des pizzas qui la composent
+     * @param listPizza la liste de pizza de la commande
+     * @return Le prix total de la commande
+     */
     private double calculerPrixCommande(List<PizzaDTO> listPizza){
         double price = 0;
         for (PizzaDTO pizzaDTO : listPizza) {
@@ -117,6 +150,12 @@ public class CommandeDAODatabase extends GenericDAO<CommandeDTO>{
         return price;
     }
 
+    /**
+     * Permet de supprimmer toutes les pizzas d'une commande
+     * @param listPizza la liste de pizza de la commande
+     * @param commandeId l'identifiant de la commande
+     * @return un boolean indiquant la réussite de l'opération
+     */
     private boolean deletePizza(List<PizzaDTO> listPizza, Integer commandeId){
         try (Connection con = DS.getConnection()) {
             PreparedStatement ps = con
@@ -129,7 +168,7 @@ public class CommandeDAODatabase extends GenericDAO<CommandeDTO>{
             }
 
             boolean isGood = true;
-            for (Integer reussite : ps.executeBatch();) {
+            for (Integer reussite : ps.executeBatch()) {
                 if(reussite != 1) isGood = false;
             }
             con.commit();

@@ -14,6 +14,11 @@ import service.DS;
 @TableName("pizza")
 public class PizzaDAODatabase extends GenericDAO<PizzaDTO>{
 
+    /**
+     * Permet de recuperer une pizza grâce à son identifiant
+     * @param id l'identifiant de la pizza
+     * @return La pizza recherché, ou null si la pizza est introuvable ou inexistant
+     */
     @Override
     public PizzaDTO findByID(Integer id) {
         IGenericDAO<IngredientDTO> db = new IngredientDAODatabase();
@@ -40,6 +45,11 @@ public class PizzaDAODatabase extends GenericDAO<PizzaDTO>{
         return null;
     }
     
+    /**
+     * Permet d'ajouter une pizza à la base de donnée
+     * @param item la pizza à ajouter
+     * @return un boolean indiquant la réussite de l'opération
+     */
     @Override
     public Boolean save(PizzaDTO item) {
         try (Connection con = DS.getConnection()) {
@@ -55,12 +65,13 @@ public class PizzaDAODatabase extends GenericDAO<PizzaDTO>{
             PizzaDTO newItem = findByName(item.getNom());
 
             // Ajouter une liste avec tous les ingredients de la pizza
-            List<IngredientDTO> listIngredient = item.getIngredients();
             PreparedStatement ps2 = con.prepareStatement("INSERT INTO utilise VALUES (?, ?)");
-            for (IngredientDTO ingredientDTO : listIngredient) {
+            for (IngredientDTO ingredientDTO : item.getIngredients()) {
                     ps2.setInt(1, ingredientDTO.getId());
                     ps2.setInt(2, newItem.getId());
+                    ps2.addBatch();
             }
+            ps2.executeBatch();
 
             return ps2.executeUpdate() == 1;
         } catch (SQLException e) {
@@ -69,19 +80,12 @@ public class PizzaDAODatabase extends GenericDAO<PizzaDTO>{
         return false;
     }
 
-    public Boolean delete(Integer id, IngredientDTO ingredient) {
-        try (Connection con = DS.getConnection()) {
-            PreparedStatement ps = con
-                    .prepareStatement("DELETE FROM utilise WHERE ing_id = ? AND piz_id = ?");
-            ps.setInt(1, ingredient.getId());
-            ps.setInt(2, id);
-            return ps.executeUpdate() == 1;
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-        return false;
-    }
-
+    /**
+     * Permet de modifié une pizza de la base de donné
+     * @param item la pizza modifié
+     * @param id l'identifiant de la pizza à modifié
+     * @return un boolean indiquant la réussite de l'opération
+     */
     @Override
     public Boolean update(PizzaDTO item, Integer id) {
         try (Connection con = DS.getConnection()) {
@@ -101,8 +105,15 @@ public class PizzaDAODatabase extends GenericDAO<PizzaDTO>{
             ps.setDouble(3, calculerPrixPizza(item.getIngredients()));
             ps.setInt(4, item.getId());
 
-            // TODO: PAS FINI MANQUE MODIFICATION DE LISTE DES INGREDIENTS
+            deleteIngredient(item.getIngredients(), id);
 
+            PreparedStatement ps2 = con.prepareStatement("INSERT INTO utilise VALUES (?, ?)");
+            for (IngredientDTO ingredientDTO : item.getIngredients()) {
+                    ps2.setInt(1, ingredientDTO.getId());
+                    ps2.setInt(2, item.getId());
+                    ps2.addBatch();
+            }
+            ps2.executeBatch();
             
             return ps.executeUpdate() == 1;
         } catch (SQLException e) {
@@ -111,6 +122,11 @@ public class PizzaDAODatabase extends GenericDAO<PizzaDTO>{
         return false;
     }
 
+    /**
+     * Permet de recuperer une pizza grâce à son nom
+     * @param name le nom de la pizza
+     * @return La pizza recherché, ou null si la pizza est introuvable ou inexistant
+     */
     private PizzaDTO findByName(String name) {
         try (Connection con = DS.getConnection()) {
             PreparedStatement ps = con.prepareStatement("SELECT * FROM " + super.getTableName() + " WHERE piz_name = ?");
@@ -126,6 +142,11 @@ public class PizzaDAODatabase extends GenericDAO<PizzaDTO>{
         return null;
     }
 
+    /**
+     * Permet de calculer le prix d'une pizza par rapport au prix des ingredients qui la composent
+     * @param listIngredient la liste d'ingredient de la pizza
+     * @return Le prix total de la pizza
+     */
     private double calculerPrixPizza(List<IngredientDTO> listIngredient){
         double price = 0;
         for (IngredientDTO ingredientDTO : listIngredient) {
@@ -134,6 +155,12 @@ public class PizzaDAODatabase extends GenericDAO<PizzaDTO>{
         return price;
     }
 
+    /**
+     * Permet de supprimmer tous les ingredients d'une pizza
+     * @param listIngredient la liste d'ingredient de la pizza
+     * @param pizzaId l'identifiant de la pizza
+     * @return un boolean indiquant la réussite de l'opération
+     */
     private boolean deleteIngredient(List<IngredientDTO> listIngredient, Integer pizzaId){
         try (Connection con = DS.getConnection()) {
             PreparedStatement ps = con
@@ -146,7 +173,7 @@ public class PizzaDAODatabase extends GenericDAO<PizzaDTO>{
             }
 
             boolean isGood = true;
-            for (Integer reussite : ps.executeBatch();) {
+            for (Integer reussite : ps.executeBatch()) {
                 if(reussite != 1) isGood = false;
             }
             con.commit();
