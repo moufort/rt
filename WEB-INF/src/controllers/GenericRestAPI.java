@@ -125,6 +125,29 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
         }
     }
 
+    @Override
+    protected void doPut(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        this.apiPathRequest = new APIPathRequest(this.entity ,req.getPathInfo());
+
+        try {
+            this.apiPathRequest.parse();
+            String data;
+            try (BufferedReader reader = new BufferedReader(new InputStreamReader(req.getInputStream()))) {
+                data = reader.readLine();
+            }
+            T obj = parseData(data);
+            if (db.update(obj, this.apiPathRequest.getID())) {
+                resp.setStatus(200);
+            } else {
+                resp.sendError(400);
+            }
+            new JsonServletAnalyser(db.findByID(this.apiPathRequest.getID()), resp).send();
+        } catch (APITPathResquestParseException e) {
+            resp.sendError(400);
+            return;
+        }
+    }
+
     protected void doPatch(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
                 System.out.println(req.getPathInfo());
@@ -137,7 +160,7 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
                 data = reader.readLine();
             }
             T obj = parseData(data);
-            if (db.update(obj)) {
+            if (db.update(obj, this.apiPathRequest.getID())) {
                 resp.setStatus(200);
             } else {
                 resp.sendError(400);

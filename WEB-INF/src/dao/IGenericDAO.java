@@ -11,5 +11,5 @@ public interface IGenericDAO<T> {
 
     public Boolean delete(Integer id);
 
-    public Boolean update(T obj);
+    public Boolean update(T obj, Integer id);
 }

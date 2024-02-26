@@ -89,5 +89,5 @@ public abstract class GenericDAO<T> implements IGenericDAO<T> {
      * @param obj L'objet T
      * @return un boolean indiquant la réussite de l'opération
      */
-    public abstract Boolean update(T obj);
+    public abstract Boolean update(T obj, Integer id);
 }

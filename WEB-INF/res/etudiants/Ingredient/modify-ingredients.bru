@@ -1,0 +1,18 @@
+meta {
+  name: modify-ingredients
+  type: http
+  seq: 8
+}
+
+put {
+  url: http://localhost:8080/sae_rest_h_dorny_moutte/ingredients/5
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+      "name": "Herbe",
+      "prix": 35
+    }
+}

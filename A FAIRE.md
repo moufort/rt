@@ -12,6 +12,4 @@ CE QU'IL RESTE A FAIRE :
 
 - Compléter BRUNO
 
-- Corriger probléme avec les dates
-
 - (PARTIE 4 Sécu apres les vacances en cours)
