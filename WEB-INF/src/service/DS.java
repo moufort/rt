@@ -18,10 +18,13 @@ public class DS {
 
     private static DS instance;
     private static ServletContext context;
+
+    private static int totalConnexion;
     
     private static final String PSQL_PROPERTIES = "psql.properties";
 
     private DS() {
+        totalConnexion = 0;
         try {
             Class.forName("org.postgresql.Driver");
             loadProperties();
@@ -47,7 +50,9 @@ public class DS {
     }
 
     private Connection connexion() {
+        totalConnexion++;
         try {
+            System.out.println("TOTAL CONNEXION : " + totalConnexion);
             return DriverManager.getConnection(this.url, this.nom, this.mdp);
         } catch (SQLException e) {
             e.printStackTrace();

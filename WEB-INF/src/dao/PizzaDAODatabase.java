@@ -61,6 +61,8 @@ public class PizzaDAODatabase extends GenericDAO<PizzaDTO>{
             ps.setString(2, item.getPates());
             ps.setInt(3, item.getPrix());
 
+            if ( ps.executeUpdate() != 1) return false;
+
             PizzaDTO newItem = findByName(item.getNom());
 
             // Ajouter une liste avec tous les ingredients de la pizza
@@ -70,9 +72,12 @@ public class PizzaDAODatabase extends GenericDAO<PizzaDTO>{
                     ps2.setInt(2, newItem.getId());
                     ps2.addBatch();
             }
-            ps2.executeBatch();
+            boolean isGood = true;
+            for (Integer reussite : ps.executeBatch()) {
+                if(reussite != 1) isGood = false;
+            }
 
-            return ps.executeUpdate() == 1;
+            return isGood;
         } catch (SQLException e) {
             e.printStackTrace();
         }

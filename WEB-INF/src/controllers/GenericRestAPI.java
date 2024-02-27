@@ -40,7 +40,7 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
         } else if (method.equals("DELETE")) {
             doDelete(req, resp);
         } else if (method.equals("PATCH")) {
-            doPatch(req, resp);
+            doPut(req, resp);
         } else if (method.equals("PUT")) {
             doPut(req, resp);
         } else {
@@ -152,29 +152,29 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
         }
     }
 
-    protected void doPatch(HttpServletRequest req, HttpServletResponse resp)
-            throws ServletException, IOException {
-                // System.out.println(req.getPathInfo());
-        this.apiPathRequest = new APIPathRequest(this.entity ,req.getPathInfo());
+    // protected void doPatch(HttpServletRequest req, HttpServletResponse resp)
+    //         throws ServletException, IOException {
+    //             // System.out.println(req.getPathInfo());
+    //     this.apiPathRequest = new APIPathRequest(this.entity ,req.getPathInfo());
 
-        try {
-            this.apiPathRequest.parse();
-            String data;
-            try (BufferedReader reader = new BufferedReader(new InputStreamReader(req.getInputStream()))) {
-                data = reader.readLine();
-            }
-            T obj = parseData(data);
-            if (db.update(obj, this.apiPathRequest.getID())) {
-                resp.setStatus(200);
-            } else {
-                resp.sendError(400);
-            }
-            new JsonServletAnalyser(db.findByID(this.apiPathRequest.getID()), resp).send();
-        } catch (APITPathResquestParseException e) {
-            resp.sendError(400);
-            return;
-        }
-    }
+    //     try {
+    //         this.apiPathRequest.parse();
+    //         String data;
+    //         try (BufferedReader reader = new BufferedReader(new InputStreamReader(req.getInputStream()))) {
+    //             data = reader.readLine();
+    //         }
+    //         T obj = parseData(data);
+    //         if (db.update(obj, this.apiPathRequest.getID())) {
+    //             resp.setStatus(200);
+    //         } else {
+    //             resp.sendError(400);
+    //         }
+    //         new JsonServletAnalyser(db.findByID(this.apiPathRequest.getID()), resp).send();
+    //     } catch (APITPathResquestParseException e) {
+    //         resp.sendError(400);
+    //         return;
+    //     }
+    // }
 
     public String getEntity() {
         return this.entity;
