@@ -51,7 +51,7 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
-                System.out.println("path : " + req.getPathInfo());
+                // System.out.println("path : " + req.getPathInfo());
         this.apiPathRequest = new APIPathRequest(this.entity ,req.getPathInfo());
         
         try {
@@ -110,7 +110,7 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
     @Override
     protected void doDelete(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
-                System.out.println(req.getPathInfo());
+                // System.out.println(req.getPathInfo());
         this.apiPathRequest = new APIPathRequest(this.entity ,req.getPathInfo());
 
         try {
@@ -154,7 +154,7 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
 
     protected void doPatch(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
-                System.out.println(req.getPathInfo());
+                // System.out.println(req.getPathInfo());
         this.apiPathRequest = new APIPathRequest(this.entity ,req.getPathInfo());
 
         try {
