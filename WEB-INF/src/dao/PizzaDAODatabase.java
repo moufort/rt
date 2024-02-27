@@ -52,6 +52,7 @@ public class PizzaDAODatabase extends GenericDAO<PizzaDTO>{
      */
     @Override
     public Boolean save(PizzaDTO item) {
+        System.out.println(item.toString());
         try (Connection con = DS.getConnection()) {
 
             PreparedStatement ps = con
@@ -59,8 +60,6 @@ public class PizzaDAODatabase extends GenericDAO<PizzaDTO>{
             ps.setString(1, item.getNom());
             ps.setString(2, item.getPates());
             ps.setInt(3, item.getPrix());
-
-            if(ps.executeUpdate() != 1) return false;
 
             PizzaDTO newItem = findByName(item.getNom());
 
@@ -73,7 +72,7 @@ public class PizzaDAODatabase extends GenericDAO<PizzaDTO>{
             }
             ps2.executeBatch();
 
-            return ps2.executeUpdate() == 1;
+            return ps.executeUpdate() == 1;
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -90,14 +89,21 @@ public class PizzaDAODatabase extends GenericDAO<PizzaDTO>{
     public Boolean update(PizzaDTO item, Integer id) {
         try (Connection con = DS.getConnection()) {
 
+            // donner l'id de la pizza a la pizza modifié, qui est actuellement null
             item.setId(id);
+            // recuperer l'ancienne pizza a modifié
             PizzaDTO oldItem = findByID(item.getId());
 
+            System.out.println("ITEM GET NOM : " + item.getNom());
+            System.out.println("DONC : " + item.getNom() == null);
+            System.out.println("FIN FIN FIN");
+
+            // verifier si des champs sont nuls (dans le cas d'un PATCH par ex) et remplacer par ancienne info
             if(item.getNom().equals(null)) item.setNom(oldItem.getNom());
             if(item.getPates().equals(null)) item.setPates(oldItem.getPates());
             if(item.getIngredients().equals(null)) item.setIngredients(oldItem.getIngredients());
             
-
+            // changer la pizza
             PreparedStatement ps = con
                     .prepareStatement("UPDATE" + super.getTableName() + " SET piz_name = ? , piz_crust = ? ,piz_price = ? WHERE piz_id = ?");
             ps.setString(1, item.getNom());
@@ -105,8 +111,10 @@ public class PizzaDAODatabase extends GenericDAO<PizzaDTO>{
             ps.setDouble(3, calculerPrixPizza(item.getIngredients()));
             ps.setInt(4, item.getId());
 
+            // supprimer tous les ingredients de la pizza
             deleteIngredient(item.getIngredients(), id);
 
+            // remplacer tous les ingredient de la pizza
             PreparedStatement ps2 = con.prepareStatement("INSERT INTO utilise VALUES (?, ?)");
             for (IngredientDTO ingredientDTO : item.getIngredients()) {
                     ps2.setInt(1, ingredientDTO.getId());

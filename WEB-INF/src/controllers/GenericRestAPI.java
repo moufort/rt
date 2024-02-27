@@ -30,7 +30,9 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
     @Override
     protected void service(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
+        req.setCharacterEncoding("UTF-8");
         String method = req.getMethod();
+       
         if (method.equals("GET")) {
             doGet(req, resp);
         } else if (method.equals("POST")) {

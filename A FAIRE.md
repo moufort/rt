@@ -1,6 +1,6 @@
 CE QU'IL RESTE A FAIRE :
 
-- FAIRE LE PATCH
+- FAIRE TEST SUR BRUNO
 
 - Ajouter le 3éme niveau du chemin de l'url (Genre : /pizzas/1/1)
 
@@ -9,7 +9,5 @@ CE QU'IL RESTE A FAIRE :
 - Doc
 
 - Markdown explicatif (rapport)
-
-- Compléter BRUNO
 
 - (PARTIE 4 Sécu apres les vacances en cours)

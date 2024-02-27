@@ -10,9 +10,9 @@ public class PizzaDTO {
     private int id;
     @JsonProperty("nom")
     private String nom;
-    @JsonProperty("pâte")
+    @JsonProperty("pate")
     private String pates;
-    @JsonProperty("prixfinal")
+    @JsonProperty("prix")
     private int prix;
     @JsonProperty("ingredients")
     private List<IngredientDTO> ingredients;

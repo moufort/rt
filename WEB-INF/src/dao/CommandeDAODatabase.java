@@ -104,23 +104,28 @@ public class CommandeDAODatabase extends GenericDAO<CommandeDTO>{
     public Boolean update(CommandeDTO item, Integer id) {
         try (Connection con = DS.getConnection()) {
 
+            // donner l'id de la commande a la commande modifié, qui est actuellement null
             item.setId(id);
+            // recuperer l'ancienne commande a modifié
             CommandeDTO oldItem = findByID(item.getId());
 
+            // verifier si des champs sont nuls (dans le cas d'un PATCH par ex) et remplacer par ancienne infos
             if(item.getUserNom().equals(null)) item.setUserNom(oldItem.getUserNom());
             if(item.getFinalPrix() == null) item.setFinalPrix(oldItem.getFinalPrix());
             if(item.getDate() == null) item.setDate(oldItem.getDate());
             if(item.getCommandePizza().equals(null)) item.setCommandePizza(oldItem.getCommandePizza());
 
-
+            // changer la commande
             PreparedStatement ps = con.prepareStatement("UPDATE commande SET com_name = ? , com_date = ? ,com_price = ? WHERE com_id = ?");
             ps.setString(1, item.getUserNom());
             ps.setDate(2, new java.sql.Date(item.getDate().getTime()));
             ps.setDouble(3, calculerPrixCommande(item.getCommandePizza()));
             ps.setInt(4, item.getId());
 
+            // supprimer toutes les pizzas de la commande
             deletePizza(item.getCommandePizza(), id);
 
+            // remplacer toutes les pizzas de la commande
             PreparedStatement ps2 = con.prepareStatement("INSERT INTO contient VALUES (?, ?)");
             for (PizzaDTO pizzaDTO : item.getCommandePizza()) {
                     ps2.setInt(1, pizzaDTO.getId());

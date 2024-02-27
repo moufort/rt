@@ -38,8 +38,9 @@ public abstract class GenericDAO<T> implements IGenericDAO<T> {
      * @return List<T> Liste des objets T
      */
     public List<T> findAll(){
-        List<T> list = new ArrayList<T>();
         try (Connection con = DS.getConnection()) {
+            List<T> list = new ArrayList<T>();
+            
             PreparedStatement ps = con.prepareStatement("SELECT " + getTableName().substring(0, 3) + "_id FROM " + getTableName());
             ResultSet rs = ps.executeQuery();
 
