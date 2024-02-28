@@ -18,17 +18,5 @@ public class CommandeRestAPI extends GenericRestAPI<CommandeDTO> {
         super.db = new CommandeDAODatabase();
         DS.attachContext(this.getServletContext());
         super.init();
-    }
-
-    @Override
-    protected CommandeDTO parseData(String data) {
-        ObjectMapper mapper = new ObjectMapper();
-        try {
-            return mapper.readValue(data, CommandeDTO.class);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-        return null;
-    }
-        
+    }   
 }

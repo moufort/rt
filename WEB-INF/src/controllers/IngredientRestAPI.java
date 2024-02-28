@@ -17,15 +17,4 @@ public class IngredientRestAPI extends GenericRestAPI<IngredientDTO> {
         super.db = new IngredientDAODatabase();
         super.init();
     }
-
-    @Override
-    protected IngredientDTO parseData(String data) {
-        ObjectMapper mapper = new ObjectMapper();
-        try {
-            return mapper.readValue(data, IngredientDTO.class);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-        return null;
-    }
 }

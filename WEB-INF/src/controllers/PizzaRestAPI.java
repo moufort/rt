@@ -25,15 +25,4 @@ public class PizzaRestAPI extends GenericRestAPI<PizzaDTO> {
         super.doPost(req, resp);
 
     }
-
-    @Override
-    protected PizzaDTO parseData(String data) {
-        ObjectMapper mapper = new ObjectMapper();
-        try {
-            return mapper.readValue(data, PizzaDTO.class);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-        return null;
-    }
 }

@@ -4,7 +4,10 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import dao.IGenericDAO;
+import dto.PizzaDTO;
 import exceptions.APITPathResquestParseException;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
@@ -17,7 +20,7 @@ import utils.JsonServletAnalyser;
 public abstract class GenericRestAPI<T> extends HttpServlet {
     protected IGenericDAO<T> db;
     protected APIPathRequest apiPathRequest;
-
+    protected Class<T> type;
     private String entity;
 
     @Override
@@ -180,5 +183,13 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
         return this.entity;
     }
 
-    protected abstract T parseData(String data);
+    public T parseData(String data) {
+        ObjectMapper mapper = new ObjectMapper();
+        try {
+            return mapper.readValue(data, type);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
 }
