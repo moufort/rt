@@ -2,8 +2,6 @@ package controllers;
 
 import java.io.IOException;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 import dao.PizzaDAODatabase;
 import dto.PizzaDTO;
 import jakarta.servlet.ServletException;

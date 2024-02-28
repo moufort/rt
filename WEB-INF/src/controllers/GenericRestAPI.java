@@ -7,7 +7,6 @@ import java.io.InputStreamReader;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import dao.IGenericDAO;
-import dto.PizzaDTO;
 import exceptions.APITPathResquestParseException;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
