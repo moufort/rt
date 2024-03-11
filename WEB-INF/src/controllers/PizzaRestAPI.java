@@ -23,7 +23,7 @@ public class PizzaRestAPI extends GenericRestAPI<PizzaDTO> {
         super.db = new PizzaDAODatabase();
         super.init();
     }
-    
+
     @Override
     protected void doDelete(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
@@ -44,7 +44,7 @@ public class PizzaRestAPI extends GenericRestAPI<PizzaDTO> {
             return;
         } catch (APITPathResquestParseStringThreePositionDetectedException e) {
             if (this.apiPathRequest.haveAllParams()) {
-                if (db.deleteIngredient(this.apiPathRequest.getIdColumnInfo())) {
+                if (((PizzaDAODatabase) super.db).deleteIngredient(this.apiPathRequest.getIdColumnInfo())) {
                     resp.setStatus(200);
                 } else {
                     resp.sendError(405);
