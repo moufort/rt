@@ -1,6 +1,7 @@
 package utils;
 
 import exceptions.APITPathResquestParseException;
+import exceptions.APITPathResquestParseStringThreePositionDetectedException;
 
 public class APIPathRequest {
     private String path;
@@ -10,6 +11,8 @@ public class APIPathRequest {
     private Integer id;
     private String columnInfo;
 
+    private Integer idColumnInfo;
+
     public APIPathRequest(String entity, String path) {
         this.entity = entity;
         this.path = path;
@@ -17,7 +20,7 @@ public class APIPathRequest {
             this.pathArray = path.split("/");
     }
 
-    public Boolean parse() throws APITPathResquestParseException {
+    public Boolean parse() throws APITPathResquestParseException, APITPathResquestParseStringThreePositionDetectedException {
         Boolean result = true;
         if (pathArray == null) 
             return true;
@@ -31,9 +34,20 @@ public class APIPathRequest {
                 result=false;
             }
         }
+        
         if (pathArray.length > 2) {
             this.columnInfo = pathArray[2];
         }
+        try {
+            if (columnInfo != null) {
+                this.idColumnInfo = Integer.parseInt(columnInfo);
+                throw new APITPathResquestParseStringThreePositionDetectedException("Detected: " + path);
+            }
+        } catch (NumberFormatException e) {
+            e.printStackTrace();
+        }
+
+        
         if (result == false) {
             throw new APITPathResquestParseException("Invalid path: " + path);
         }
@@ -70,5 +84,9 @@ public class APIPathRequest {
 
     public Boolean haveAllParams() {
         return this.entity != null && this.id != null && this.columnInfo != null;
+    }
+
+    public Integer getIdColumnInfo() {
+        return this.idColumnInfo;
     }
 }

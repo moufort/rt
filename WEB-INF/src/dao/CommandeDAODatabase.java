@@ -9,13 +9,11 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
-import annotations.TableName;
 import dto.CommandeDTO;
 import dto.PizzaDTO;
 import service.DS;
 
-@TableName("commande")
-public class CommandeDAODatabase extends GenericDAO<CommandeDTO>{
+public class CommandeDAODatabase implements IGenericDAO<CommandeDTO>{
 
     /**
      * Permet de recuperer une commande grâce à son identifiant
@@ -42,6 +40,38 @@ public class CommandeDAODatabase extends GenericDAO<CommandeDTO>{
             if (rs.next()) {
                 return new CommandeDTO(rs.getInt("com_id"), rs.getString("com_user"), rs.getDate("com_date"), rs.getDouble("com_price"), listPizza);
             }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    /**
+     * Donne la liste de tous les objets contenu dans la table pizza
+     * @return List<PizzaDTO> Liste des objets pizzas
+     */
+    public List<CommandeDTO> findAll(){
+        try (Connection con = DS.getConnection()) {
+
+            IGenericDAO<PizzaDTO> db = new PizzaDAODatabase();
+
+            List<CommandeDTO> list = new ArrayList<CommandeDTO>();
+            List<PizzaDTO> listPizza;
+            
+            PreparedStatement ps = con.prepareStatement("SELECT * from commande");
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+
+                listPizza = new ArrayList<PizzaDTO>();
+
+                PreparedStatement ps2 = con.prepareStatement("SELECT * FROM contient WHERE com_id = ?");
+                ps2.setInt(1, rs.getInt("com_id"));
+                ResultSet rs2 = ps2.executeQuery();
+                while(rs2.next()) listPizza.add(db.findByID(rs2.getInt("piz_id")));
+
+                list.add(new CommandeDTO(rs.getInt("com_id"), rs.getString("com_user"), rs.getDate("com_date"), rs.getDouble("com_price"), listPizza));
+            }
+            return list;
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -93,6 +123,22 @@ public class CommandeDAODatabase extends GenericDAO<CommandeDTO>{
         }
     }
 
+    /**
+     * Supprime de la base de donné l'objet commande en paramétre
+     * @param id l'identifiant de la commande
+     * @return un boolean indiquant la réussite de l'opération
+     */
+    @Override
+    public Boolean delete(Integer id) {
+        try (Connection con = DS.getConnection()) {
+            PreparedStatement ps = con.prepareStatement("DELETE FROM commande WHERE com_id = ?");
+            ps.setInt(1, id);
+            return ps.executeUpdate() == 1;
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
 
     /**
      * Permet de modifié une commande de la base de donné
@@ -153,6 +199,17 @@ public class CommandeDAODatabase extends GenericDAO<CommandeDTO>{
             price += pizzaDTO.getPrix();
         }
         return price;
+    }
+
+    public boolean deletePizza(Integer pizzaID){
+        try (Connection con = DS.getConnection()) {
+            PreparedStatement ps = con.prepareStatement("DELETE FROM contient WHERE piz_id = ?");
+            ps.setInt(1, pizzaID);
+            return ps.executeUpdate() == 1;
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return false;
     }
 
     /**

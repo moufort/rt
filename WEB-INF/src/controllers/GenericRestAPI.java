@@ -4,8 +4,11 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import dao.IGenericDAO;
 import exceptions.APITPathResquestParseException;
+import exceptions.APITPathResquestParseStringThreePositionDetectedException;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -17,7 +20,7 @@ import utils.JsonServletAnalyser;
 public abstract class GenericRestAPI<T> extends HttpServlet {
     protected IGenericDAO<T> db;
     protected APIPathRequest apiPathRequest;
-
+    protected Class<T> type;
     private String entity;
 
     @Override
@@ -77,7 +80,7 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
                 new JsonServletAnalyser(obj, resp).filter(filter).send();
             else 
                 new JsonServletAnalyser(obj, resp).send();
-        } catch (APITPathResquestParseException e) {
+        } catch (APITPathResquestParseException | APITPathResquestParseStringThreePositionDetectedException e) {
             resp.sendError(400);
             return;
         }
@@ -101,7 +104,7 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
             }
 
             new JsonServletAnalyser(obj, resp).send();
-        } catch (APITPathResquestParseException e) {
+        } catch (APITPathResquestParseException | APITPathResquestParseStringThreePositionDetectedException e) {
             resp.sendError(400);
             return;
         }
@@ -123,7 +126,7 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
                 return;
             }
             new JsonServletAnalyser(obj, resp).send();
-        } catch (APITPathResquestParseException e) {
+        } catch (APITPathResquestParseException | APITPathResquestParseStringThreePositionDetectedException e) {
             resp.sendError(400);
             return;
         }
@@ -146,7 +149,7 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
                 resp.sendError(400);
             }
             new JsonServletAnalyser(db.findByID(this.apiPathRequest.getID()), resp).send();
-        } catch (APITPathResquestParseException e) {
+        } catch (APITPathResquestParseException | APITPathResquestParseStringThreePositionDetectedException e) {
             resp.sendError(400);
             return;
         }
@@ -157,28 +160,36 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
     //             // System.out.println(req.getPathInfo());
     //     this.apiPathRequest = new APIPathRequest(this.entity ,req.getPathInfo());
 
-    //     try {
-    //         this.apiPathRequest.parse();
-    //         String data;
-    //         try (BufferedReader reader = new BufferedReader(new InputStreamReader(req.getInputStream()))) {
-    //             data = reader.readLine();
-    //         }
-    //         T obj = parseData(data);
-    //         if (db.update(obj, this.apiPathRequest.getID())) {
-    //             resp.setStatus(200);
-    //         } else {
-    //             resp.sendError(400);
-    //         }
-    //         new JsonServletAnalyser(db.findByID(this.apiPathRequest.getID()), resp).send();
-    //     } catch (APITPathResquestParseException e) {
-    //         resp.sendError(400);
-    //         return;
-    //     }
-    // }
+        try {
+            this.apiPathRequest.parse();
+            String data;
+            try (BufferedReader reader = new BufferedReader(new InputStreamReader(req.getInputStream()))) {
+                data = reader.readLine();
+            }
+            T obj = parseData(data);
+            if (db.update(obj, this.apiPathRequest.getID())) {
+                resp.setStatus(200);
+            } else {
+                resp.sendError(400);
+            }
+            new JsonServletAnalyser(db.findByID(this.apiPathRequest.getID()), resp).send();
+        } catch (APITPathResquestParseException | APITPathResquestParseStringThreePositionDetectedException e) {
+            resp.sendError(400);
+            return;
+        }
+    }
 
     public String getEntity() {
         return this.entity;
     }
 
-    protected abstract T parseData(String data);
+    public T parseData(String data) {
+        ObjectMapper mapper = new ObjectMapper();
+        try {
+            return mapper.readValue(data, type);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
 }
