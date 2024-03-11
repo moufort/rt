@@ -8,6 +8,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import dao.IGenericDAO;
 import exceptions.APITPathResquestParseException;
+import exceptions.APITPathResquestParseStringThreePositionDetectedException;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -79,7 +80,7 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
                 new JsonServletAnalyser(obj, resp).filter(filter).send();
             else 
                 new JsonServletAnalyser(obj, resp).send();
-        } catch (APITPathResquestParseException e) {
+        } catch (APITPathResquestParseException | APITPathResquestParseStringThreePositionDetectedException e) {
             resp.sendError(400);
             return;
         }
@@ -103,7 +104,7 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
             }
 
             new JsonServletAnalyser(obj, resp).send();
-        } catch (APITPathResquestParseException e) {
+        } catch (APITPathResquestParseException | APITPathResquestParseStringThreePositionDetectedException e) {
             resp.sendError(400);
             return;
         }
@@ -125,7 +126,7 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
                 return;
             }
             new JsonServletAnalyser(obj, resp).send();
-        } catch (APITPathResquestParseException e) {
+        } catch (APITPathResquestParseException | APITPathResquestParseStringThreePositionDetectedException e) {
             resp.sendError(400);
             return;
         }
@@ -148,7 +149,7 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
                 resp.sendError(400);
             }
             new JsonServletAnalyser(db.findByID(this.apiPathRequest.getID()), resp).send();
-        } catch (APITPathResquestParseException e) {
+        } catch (APITPathResquestParseException | APITPathResquestParseStringThreePositionDetectedException e) {
             resp.sendError(400);
             return;
         }
@@ -172,7 +173,7 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
                 resp.sendError(400);
             }
             new JsonServletAnalyser(db.findByID(this.apiPathRequest.getID()), resp).send();
-        } catch (APITPathResquestParseException e) {
+        } catch (APITPathResquestParseException | APITPathResquestParseStringThreePositionDetectedException e) {
             resp.sendError(400);
             return;
         }
