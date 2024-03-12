@@ -7,12 +7,13 @@ import service.DS;
 import dto.CommandeDTO;
 
 @WebServlet("/commandes/*")
-public class CommandeRestAPI extends GenericRestAPI<CommandeDTO> {
+public class CommandesRestAPI extends GenericRestAPI<CommandeDTO> {
 
     @Override
     public void init() throws ServletException {
         super.db = new CommandeDAODatabase();
         DS.attachContext(this.getServletContext());
+        super.type = CommandeDTO.class;
         super.init();
     }   
 }

@@ -1,8 +1,6 @@
 package controllers;
 
-import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.InputStreamReader;
 
 import dao.PizzaDAODatabase;
 import dto.PizzaDTO;
@@ -16,11 +14,12 @@ import utils.APIPathRequest;
 import utils.JsonServletAnalyser;
 
 @WebServlet("/pizzas/*")
-public class PizzaRestAPI extends GenericRestAPI<PizzaDTO> {
+public class PizzasRestAPI extends GenericRestAPI<PizzaDTO> {
 
     @Override
     public void init() throws ServletException {
         super.db = new PizzaDAODatabase();
+        super.type = PizzaDTO.class;
         super.init();
     }
 
@@ -29,27 +28,25 @@ public class PizzaRestAPI extends GenericRestAPI<PizzaDTO> {
             throws ServletException, IOException {
         this.apiPathRequest = new APIPathRequest(super.getEntity() ,req.getPathInfo());
 
-        try {
-            this.apiPathRequest.parse();
-            PizzaDTO obj = db.findByID(this.apiPathRequest.getID());
-            if (db.delete(this.apiPathRequest.getID())) {
+        if (!this.apiPathRequest.parse())
+            resp.sendError(400);
+
+        PizzaDTO obj = db.findByID(this.apiPathRequest.getID());
+        if (db.delete(this.apiPathRequest.getID())) {
+            resp.setStatus(200);
+        } else {
+            resp.sendError(405);
+            return;
+        }
+        new JsonServletAnalyser(obj, resp).send();
+        resp.setStatus(200);
+        
+        if (this.apiPathRequest.haveAllParams()) {
+            if (((PizzaDAODatabase) super.db).deleteIngredient(this.apiPathRequest.getIdColumnInfo())) {
                 resp.setStatus(200);
             } else {
                 resp.sendError(405);
                 return;
-            }
-            new JsonServletAnalyser(obj, resp).send();
-        } catch (APITPathResquestParseException e) {
-            resp.sendError(400);
-            return;
-        } catch (APITPathResquestParseStringThreePositionDetectedException e) {
-            if (this.apiPathRequest.haveAllParams()) {
-                if (((PizzaDAODatabase) super.db).deleteIngredient(this.apiPathRequest.getIdColumnInfo())) {
-                    resp.setStatus(200);
-                } else {
-                    resp.sendError(405);
-                    return;
-                }
             }
         }
     }

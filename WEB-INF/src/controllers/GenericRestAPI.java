@@ -7,8 +7,6 @@ import java.io.InputStreamReader;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import dao.IGenericDAO;
-import exceptions.APITPathResquestParseException;
-import exceptions.APITPathResquestParseStringThreePositionDetectedException;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -27,6 +25,7 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
     public void init() throws ServletException {
         DS.attachContext(this.getServletContext());
         this.entity = this.getClass().getSimpleName().replace("RestAPI", "").toLowerCase();
+        System.out.println("Entity : " + this.entity);
         super.init();
     }
 
@@ -57,33 +56,31 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
                 // System.out.println("path : " + req.getPathInfo());
         this.apiPathRequest = new APIPathRequest(this.entity ,req.getPathInfo());
         
-        try {
-            this.apiPathRequest.parse();
-            Object obj = null;
-            String filter = null;
-            if (this.apiPathRequest.haveAllParams()) {
-                obj = db.findByID(this.apiPathRequest.getID());
-                filter = this.apiPathRequest.getColumnInfo();      
-            }
-            if (this.apiPathRequest.haveOnlyIDAndEntity()) 
-                obj = db.findByID(this.apiPathRequest.getID());
-            
-            if (this.apiPathRequest.haveOnlyEntity()) 
-                obj = db.findAll();
-            
-            if (obj == null){
-                resp.sendError(404);
-                return;
-            }
-
-            if (filter != null) 
-                new JsonServletAnalyser(obj, resp).filter(filter).send();
-            else 
-                new JsonServletAnalyser(obj, resp).send();
-        } catch (APITPathResquestParseException | APITPathResquestParseStringThreePositionDetectedException e) {
+        if (!this.apiPathRequest.parse())
             resp.sendError(400);
+        Object obj = null;
+        String filter = null;
+        if (this.apiPathRequest.haveAllParams()) {
+            obj = db.findByID(this.apiPathRequest.getID());
+            filter = this.apiPathRequest.getColumnInfo();      
+        }
+        if (this.apiPathRequest.haveOnlyIDAndEntity()) {
+            System.out.println("ID : " + this.apiPathRequest.getID());
+            obj = db.findByID(this.apiPathRequest.getID());
+}
+        if (this.apiPathRequest.haveOnlyEntity()) 
+            obj = db.findAll();
+        
+        if (obj == null){
+            resp.sendError(404);
             return;
         }
+
+        if (filter != null) 
+            new JsonServletAnalyser(obj, resp).filter(filter).send();
+        else 
+            new JsonServletAnalyser(obj, resp).send();
+        resp.setStatus(200);
     }
 
     @Override
@@ -91,10 +88,12 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
             throws ServletException, IOException {
         this.apiPathRequest = new APIPathRequest(this.entity ,req.getPathInfo());
 
-        try (BufferedReader reader = new BufferedReader(new InputStreamReader(req.getInputStream()))) {
-            this.apiPathRequest.parse();
+        BufferedReader reader = new BufferedReader(new InputStreamReader(req.getInputStream()));
+            if (!this.apiPathRequest.parse())
+                resp.sendError(400);
             String data = reader.readLine();
             T obj = parseData(data);
+            System.out.println(obj.toString());
             
             if (db.save(obj)) {
                 resp.setStatus(201);
@@ -102,12 +101,9 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
                 resp.sendError(400);
                 return;
             }
-
             new JsonServletAnalyser(obj, resp).send();
-        } catch (APITPathResquestParseException | APITPathResquestParseStringThreePositionDetectedException e) {
-            resp.sendError(400);
-            return;
-        }
+            resp.setStatus(200);
+
     }
 
     @Override
@@ -116,8 +112,8 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
                 // System.out.println(req.getPathInfo());
         this.apiPathRequest = new APIPathRequest(this.entity ,req.getPathInfo());
 
-        try {
-            this.apiPathRequest.parse();
+        if (!this.apiPathRequest.parse())
+            resp.sendError(400);
             T obj = db.findByID(this.apiPathRequest.getID());
             if (db.delete(this.apiPathRequest.getID())) {
                 resp.setStatus(200);
@@ -126,18 +122,15 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
                 return;
             }
             new JsonServletAnalyser(obj, resp).send();
-        } catch (APITPathResquestParseException | APITPathResquestParseStringThreePositionDetectedException e) {
-            resp.sendError(400);
-            return;
-        }
+            resp.setStatus(200);
     }
 
     @Override
     protected void doPut(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         this.apiPathRequest = new APIPathRequest(this.entity ,req.getPathInfo());
 
-        try {
-            this.apiPathRequest.parse();
+        if (!this.apiPathRequest.parse())
+            resp.sendError(400);
             String data;
             try (BufferedReader reader = new BufferedReader(new InputStreamReader(req.getInputStream()))) {
                 data = reader.readLine();
@@ -149,19 +142,16 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
                 resp.sendError(400);
             }
             new JsonServletAnalyser(db.findByID(this.apiPathRequest.getID()), resp).send();
-        } catch (APITPathResquestParseException | APITPathResquestParseStringThreePositionDetectedException e) {
-            resp.sendError(400);
-            return;
-        }
+            resp.setStatus(200);
     }
 
-    // protected void doPatch(HttpServletRequest req, HttpServletResponse resp)
-    //         throws ServletException, IOException {
-    //             // System.out.println(req.getPathInfo());
-    //     this.apiPathRequest = new APIPathRequest(this.entity ,req.getPathInfo());
+    protected void doPatch(HttpServletRequest req, HttpServletResponse resp)
+             throws ServletException, IOException {
+                 // System.out.println(req.getPathInfo());
+        this.apiPathRequest = new APIPathRequest(this.entity ,req.getPathInfo());
 
-        try {
-            this.apiPathRequest.parse();
+        if (!this.apiPathRequest.parse())
+            resp.sendError(400);
             String data;
             try (BufferedReader reader = new BufferedReader(new InputStreamReader(req.getInputStream()))) {
                 data = reader.readLine();
@@ -173,10 +163,7 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
                 resp.sendError(400);
             }
             new JsonServletAnalyser(db.findByID(this.apiPathRequest.getID()), resp).send();
-        } catch (APITPathResquestParseException | APITPathResquestParseStringThreePositionDetectedException e) {
-            resp.sendError(400);
-            return;
-        }
+            resp.setStatus(200);
     }
 
     public String getEntity() {

@@ -41,4 +41,13 @@ public class IngredientDTO {
     public void setPrix(Double prix) {
         this.prix = prix;
     }
+
+    @Override
+    public String toString() {
+        return "IngredientDTO{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", prix=" + prix +
+                '}';
+    }
 }

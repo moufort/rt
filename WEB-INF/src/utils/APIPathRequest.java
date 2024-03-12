@@ -7,11 +7,9 @@ public class APIPathRequest {
     private String path;
     private String[] pathArray;
 
-    private String entity;
-    private Integer id;
-    private String columnInfo;
-
-    private Integer idColumnInfo;
+    private String entity = null;
+    private Integer id = null;
+    private String columnInfo = null;
 
     public APIPathRequest(String entity, String path) {
         this.entity = entity;
@@ -20,38 +18,23 @@ public class APIPathRequest {
             this.pathArray = path.split("/");
     }
 
-    public Boolean parse() throws APITPathResquestParseException, APITPathResquestParseStringThreePositionDetectedException {
-        Boolean result = true;
+    public Boolean parse() {
         if (pathArray == null) 
             return true;
         if (pathArray.length > 3) 
-            result=false;
+            return false;
         if (pathArray.length > 1) {
             try {
-                this.entity = pathArray[0];
                 this.id = Integer.parseInt(pathArray[1]);
             } catch (NumberFormatException e) {
-                result=false;
+                return false;
             }
         }
-        
         if (pathArray.length > 2) {
+            System.out.println(pathArray[2]);
             this.columnInfo = pathArray[2];
         }
-        try {
-            if (columnInfo != null) {
-                this.idColumnInfo = Integer.parseInt(columnInfo);
-                throw new APITPathResquestParseStringThreePositionDetectedException("Detected: " + path);
-            }
-        } catch (NumberFormatException e) {
-            e.printStackTrace();
-        }
-
-        
-        if (result == false) {
-            throw new APITPathResquestParseException("Invalid path: " + path);
-        }
-        return result;
+        return true;
     }
 
     public String getPath() {
@@ -75,6 +58,7 @@ public class APIPathRequest {
     }
 
     public Boolean haveOnlyIDAndEntity() {
+        System.out.println(this.entity + " " + this.id + " " + this.columnInfo);
         return this.entity != null && this.id != null && this.columnInfo == null;
     }
 
@@ -87,6 +71,6 @@ public class APIPathRequest {
     }
 
     public Integer getIdColumnInfo() {
-        return this.idColumnInfo;
+        return 1;
     }
 }
