@@ -28,16 +28,16 @@ CREATE TABLE IF NOT EXISTS utilise (
     ing_id INTEGER NOT NULL, 
     piz_id INTEGER NOT NULL, 
     PRIMARY KEY (ing_id, piz_id), 
-    FOREIGN KEY (ing_id) REFERENCES ingredients(ing_id) ON DELETE CASCADE, 
-    FOREIGN KEY (piz_id) REFERENCES pizza(piz_id) ON DELETE CASCADE
+    FOREIGN KEY (ing_id) REFERENCES ingredients(ing_id),
+    FOREIGN KEY (piz_id) REFERENCES pizza(piz_id)
 );
 
 CREATE TABLE IF NOT EXISTS contient (
     com_id INTEGER NOT NULL, 
     piz_id INTEGER NOT NULL,
     PRIMARY KEY (com_id, piz_id),
-    FOREIGN KEY (com_id) REFERENCES commande(com_id) ON DELETE CASCADE, 
-    FOREIGN KEY (piz_id) REFERENCES pizza(piz_id) ON DELETE CASCADE
+    FOREIGN KEY (com_id) REFERENCES commande(com_id), 
+    FOREIGN KEY (piz_id) REFERENCES pizza(piz_id)
 );
 
 INSERT INTO ingredients(ing_name, ing_price)  VALUES ('Lardon', 3);

@@ -21,6 +21,9 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
     protected Class<T> type;
     private String entity;
 
+    public GenericRestAPI() {
+    }
+
     @Override
     public void init() throws ServletException {
         DS.attachContext(this.getServletContext());
@@ -171,6 +174,16 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
     }
 
     public T parseData(String data) {
+        ObjectMapper mapper = new ObjectMapper();
+        try {
+            return mapper.readValue(data, type);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    public static Object parseData(String data, Class<?> type) {
         ObjectMapper mapper = new ObjectMapper();
         try {
             return mapper.readValue(data, type);

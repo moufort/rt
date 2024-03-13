@@ -1,8 +1,5 @@
 package utils;
 
-import exceptions.APITPathResquestParseException;
-import exceptions.APITPathResquestParseStringThreePositionDetectedException;
-
 public class APIPathRequest {
     private String path;
     private String[] pathArray;
@@ -70,7 +67,13 @@ public class APIPathRequest {
         return this.entity != null && this.id != null && this.columnInfo != null;
     }
 
-    public Integer getIdColumnInfo() {
-        return 1;
+    public Boolean columnInfoIsInteger() {
+        try {
+            System.out.println(this.columnInfo + "columnInfoIsInteger");
+            Integer.parseInt(this.columnInfo);
+            return true;
+        } catch (NumberFormatException e) {
+            return false;
+        }
     }
 }

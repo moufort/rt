@@ -217,10 +217,12 @@ public class PizzaDAODatabase implements IGenericDAO<PizzaDTO>{
         return price;
     }
 
-    public boolean deleteIngredient(Integer ingredientID){
+    public boolean deleteIngredient(Integer pizzaID, Integer ingredientID){
+        System.out.println("DELETE INGREDIENT : " + ingredientID + " " + pizzaID);
         try (Connection con = DS.getConnection()) {
-            PreparedStatement ps = con.prepareStatement("DELETE FROM utilise WHERE ing_id = ?");
+            PreparedStatement ps = con.prepareStatement("DELETE FROM utilise WHERE ing_id = ? AND piz_id = ?");
             ps.setInt(1, ingredientID);
+            ps.setInt(2, pizzaID);
             return ps.executeUpdate() == 1;
         } catch (SQLException e) {
             e.printStackTrace();
@@ -252,6 +254,18 @@ public class PizzaDAODatabase implements IGenericDAO<PizzaDTO>{
             con.commit();
             if(!isGood) con.rollback();
             return isGood;
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
+
+    public boolean addIngredient(Integer id, int int1) {
+        try (Connection con = DS.getConnection()) {
+            PreparedStatement ps = con.prepareStatement("INSERT INTO utilise VALUES (?, ?)");
+            ps.setInt(1, int1);
+            ps.setInt(2, id);
+            return ps.executeUpdate() == 1;
         } catch (SQLException e) {
             e.printStackTrace();
         }
