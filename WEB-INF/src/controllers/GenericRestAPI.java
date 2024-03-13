@@ -7,6 +7,7 @@ import java.io.InputStreamReader;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import dao.IGenericDAO;
+import dto.GenericDTO;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -15,7 +16,7 @@ import service.DS;
 import utils.APIPathRequest;
 import utils.JsonServletAnalyser;
 
-public abstract class GenericRestAPI<T> extends HttpServlet {
+public abstract class GenericRestAPI<T extends GenericDTO> extends HttpServlet {
     protected IGenericDAO<T> db;
     protected APIPathRequest apiPathRequest;
     protected Class<T> type;
@@ -96,9 +97,9 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
                 resp.sendError(400);
             String data = reader.readLine();
             T obj = parseData(data);
-            System.out.println(obj.toString());
             
             if (db.save(obj)) {
+                obj = db.findByID(obj.getId());
                 resp.setStatus(201);
             } else {
                 resp.sendError(400);

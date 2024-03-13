@@ -4,10 +4,8 @@ import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-public class PizzaDTO {
+public class PizzaDTO extends GenericDTO {
 
-    @JsonProperty("id")
-    private int id;
     @JsonProperty("nom")
     private String nom;
     @JsonProperty("pate")
@@ -18,14 +16,16 @@ public class PizzaDTO {
     private List<IngredientDTO> ingredients;
     
     public PizzaDTO(int id, String nom, String pates, int prix, List<IngredientDTO> ingredients) {
-        this.id = id;
+        super(id);
         this.nom = nom;
         this.pates = pates;
         this.prix = prix;
         this.ingredients = ingredients;
     }
 
-    public PizzaDTO(){}
+    public PizzaDTO(){
+        super();
+    }
 
     public String getNom() {
         return nom;
@@ -60,10 +60,10 @@ public class PizzaDTO {
     }
 
     public int getId() {
-        return id;
+        return super.getId();
     }
 
     public void setId(int id) {
-        this.id = id;
+        super.setId(id);
     }
 }

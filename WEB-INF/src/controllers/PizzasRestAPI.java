@@ -7,8 +7,6 @@ import java.io.InputStreamReader;
 import dao.PizzaDAODatabase;
 import dto.IngredientDTO;
 import dto.PizzaDTO;
-import exceptions.APITPathResquestParseException;
-import exceptions.APITPathResquestParseStringThreePositionDetectedException;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
