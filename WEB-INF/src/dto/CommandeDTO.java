@@ -6,10 +6,8 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-public class CommandeDTO {
+public class CommandeDTO extends GenericDTO{
     
-    @JsonProperty("id")
-    private int id;
     @JsonProperty("nom")
     private String UserNom;
     @JsonProperty("date")
@@ -21,21 +19,23 @@ public class CommandeDTO {
     private List<PizzaDTO> commandePizza;
 
     public CommandeDTO(int id, String UserNom, Date date, Double finalPrix, List<PizzaDTO> commandePizza) {
-        this.id = id;
+        super(id);
         this.UserNom = UserNom;
         this.date = date;
         this.finalPrix = finalPrix;
         this.commandePizza = commandePizza;
     }
 
-    public CommandeDTO() {}
+    public CommandeDTO() {
+        super();
+    }
 
     public int getId() {
-        return id;
+        return super.getId();
     }
 
     public void setId(int id) {
-        this.id = id;
+        super.setId(id);
     }
 
     public String getUserNom() {

@@ -5,7 +5,11 @@ meta {
 }
 
 get {
-  url: http://localhost:8080/sae_rest_h_dorny_moutte/ingredients
+  url: http://localhost:8080/sae_rest_h_dorny_moutte/ingredients/
   body: none
   auth: none
+}
+
+assert {
+  res.status: eq 200
 }

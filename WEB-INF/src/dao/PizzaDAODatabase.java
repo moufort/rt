@@ -93,6 +93,8 @@ public class PizzaDAODatabase implements IGenericDAO<PizzaDTO>{
             ps.setString(2, item.getPates());
             ps.setInt(3, item.getPrix());
 
+            if ( ps.executeUpdate() != 1) return false;
+
             PizzaDTO newItem = findByName(item.getNom());
 
             // Ajouter une liste avec tous les ingredients de la pizza
@@ -102,9 +104,12 @@ public class PizzaDAODatabase implements IGenericDAO<PizzaDTO>{
                     ps2.setInt(2, newItem.getId());
                     ps2.addBatch();
             }
-            ps2.executeBatch();
+            boolean isGood = true;
+            for (Integer reussite : ps.executeBatch()) {
+                if(reussite != 1) isGood = false;
+            }
 
-            return ps.executeUpdate() == 1;
+            return isGood;
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -212,10 +217,12 @@ public class PizzaDAODatabase implements IGenericDAO<PizzaDTO>{
         return price;
     }
 
-    public boolean deleteIngredient(Integer ingredientID){
+    public boolean deleteIngredient(Integer pizzaID, Integer ingredientID){
+        System.out.println("DELETE INGREDIENT : " + ingredientID + " " + pizzaID);
         try (Connection con = DS.getConnection()) {
-            PreparedStatement ps = con.prepareStatement("DELETE FROM utilise WHERE ing_id = ?");
+            PreparedStatement ps = con.prepareStatement("DELETE FROM utilise WHERE ing_id = ? AND piz_id = ?");
             ps.setInt(1, ingredientID);
+            ps.setInt(2, pizzaID);
             return ps.executeUpdate() == 1;
         } catch (SQLException e) {
             e.printStackTrace();
@@ -247,6 +254,18 @@ public class PizzaDAODatabase implements IGenericDAO<PizzaDTO>{
             con.commit();
             if(!isGood) con.rollback();
             return isGood;
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
+
+    public boolean addIngredient(Integer id, int int1) {
+        try (Connection con = DS.getConnection()) {
+            PreparedStatement ps = con.prepareStatement("INSERT INTO utilise VALUES (?, ?)");
+            ps.setInt(1, int1);
+            ps.setInt(2, id);
+            return ps.executeUpdate() == 1;
         } catch (SQLException e) {
             e.printStackTrace();
         }

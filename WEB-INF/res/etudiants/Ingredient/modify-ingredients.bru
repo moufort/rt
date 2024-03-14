@@ -12,7 +12,11 @@ put {
 
 body:json {
   {
-      "name": "Herbe",
+      "name": "de",
       "prix": 35
     }
+}
+
+assert {
+  res.status: eq 200
 }

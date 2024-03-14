@@ -9,3 +9,10 @@ get {
   body: none
   auth: none
 }
+
+assert {
+  res.status: eq 200
+  res.body.id: eq 5
+  res.body.name: eq Bois
+  res.body.prix: eq 35
+}

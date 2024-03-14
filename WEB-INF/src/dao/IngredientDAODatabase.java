@@ -22,6 +22,7 @@ public class IngredientDAODatabase implements IGenericDAO<IngredientDTO>{
             ps.setInt(1, id);
             ResultSet rs = ps.executeQuery();
             if (rs.next()) {
+                System.out.println(new IngredientDTO(rs.getInt("ing_id"), rs.getString("ing_name"), rs.getDouble("ing_price")).toString());
                 return new IngredientDTO(rs.getInt("ing_id"), rs.getString("ing_name"), rs.getDouble("ing_price"));
             }
         } catch (SQLException e) {

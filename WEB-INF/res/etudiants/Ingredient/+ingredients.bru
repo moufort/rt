@@ -16,3 +16,10 @@ body:json {
     "prix": "1"
   }
 }
+
+assert {
+  res.status: eq 201
+  res.body.id: eq null
+  res.body.name: eq test50
+  res.body.prix: eq 1
+}

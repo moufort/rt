@@ -2,28 +2,29 @@ package dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-public class IngredientDTO {
-    @JsonProperty("id")
-    private Integer id;
+public class IngredientDTO extends GenericDTO {
+
     @JsonProperty("name")
     private String name;
     @JsonProperty("prix")
     private Double prix;
 
-    public IngredientDTO() {}
+    public IngredientDTO() {
+        super();
+    }
 
     public IngredientDTO(Integer id, String name, Double prix) {
-        this.id = id;
+        super(id);
         this.name = name;
         this.prix = prix;
     }
 
-    public Integer getId() {
-        return id;
+    public int getId() {
+        return super.getId();
     }
 
-    public void setId(Integer id) {
-        this.id = id;
+    public void setId(int id) {
+        super.setId(id);
     }
 
     public String getName() {
@@ -40,5 +41,14 @@ public class IngredientDTO {
 
     public void setPrix(Double prix) {
         this.prix = prix;
+    }
+
+    @Override
+    public String toString() {
+        return "IngredientDTO{" +
+                "id=" + this.getId() +
+                ", name='" + name + '\'' +
+                ", prix=" + prix +
+                '}';
     }
 }
