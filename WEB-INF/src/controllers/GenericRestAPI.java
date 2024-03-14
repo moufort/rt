@@ -3,12 +3,14 @@ package controllers;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.io.PrintWriter;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import dao.IGenericDAO;
 import exceptions.APITPathResquestParseException;
 import exceptions.APITPathResquestParseStringThreePositionDetectedException;
+import io.jsonwebtoken.Claims;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -16,6 +18,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import service.DS;
 import utils.APIPathRequest;
 import utils.JsonServletAnalyser;
+import utils.JwtManager;
 
 public abstract class GenericRestAPI<T> extends HttpServlet {
     protected IGenericDAO<T> db;
@@ -89,6 +92,10 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
+
+        PrintWriter out = resp.getWriter();
+        if(!verifyToken(req)) out.println("<META HTTP-EQUIV=\"Refresh\" CONTENT=\"0; URL='/users/token'\">");
+
         this.apiPathRequest = new APIPathRequest(this.entity ,req.getPathInfo());
 
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(req.getInputStream()))) {
@@ -113,7 +120,11 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
     @Override
     protected void doDelete(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
-                System.out.println(req.getPathInfo());
+        
+        PrintWriter out = resp.getWriter();
+        if(!verifyToken(req)) out.println("<META HTTP-EQUIV=\"Refresh\" CONTENT=\"0; URL='/users/token'\">");
+        
+        System.out.println(req.getPathInfo());
         this.apiPathRequest = new APIPathRequest(this.entity ,req.getPathInfo());
 
         try {
@@ -134,6 +145,10 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
 
     @Override
     protected void doPut(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+
+        PrintWriter out = resp.getWriter();
+        if(!verifyToken(req)) out.println("<META HTTP-EQUIV=\"Refresh\" CONTENT=\"0; URL='/users/token'\">");
+
         this.apiPathRequest = new APIPathRequest(this.entity ,req.getPathInfo());
 
         try {
@@ -157,7 +172,11 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
 
     protected void doPatch(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
-                System.out.println(req.getPathInfo());
+        
+        PrintWriter out = resp.getWriter();
+        if(!verifyToken(req)) out.println("<META HTTP-EQUIV=\"Refresh\" CONTENT=\"0; URL='/users/token'\">");
+        
+        System.out.println(req.getPathInfo());
         this.apiPathRequest = new APIPathRequest(this.entity ,req.getPathInfo());
 
         try {
@@ -191,5 +210,18 @@ public abstract class GenericRestAPI<T> extends HttpServlet {
             e.printStackTrace();
         }
         return null;
+    }
+
+    private boolean verifyToken(HttpServletRequest req){
+        String token = req.getHeader("Authorization");
+        if( token != null){
+            try {
+                JwtManager.decodeJWT(token);
+            } catch (Exception e) {
+                return false;
+            }
+            return true;
+        }
+        return false;
     }
 }
