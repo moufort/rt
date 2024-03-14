@@ -33,7 +33,7 @@ public class JwtManager {
                 .id(UUID.randomUUID().toString().replace("-", ""))
                 .issuedAt(Date.from(now))
                 .subject("Authentification pour tp333")
-                .issuer(login + "/" + mdp)
+                .issuer(login + ":" + mdp)
                 .expiration(expDate)
                 .signWith(signingKey)
                 .compact();
@@ -77,5 +77,7 @@ public class JwtManager {
         }
 
         System.out.println(claims.toString());
+        System.out.println(claims.getIssuer().split(":")[1]);
+        System.out.println();
     }
 }

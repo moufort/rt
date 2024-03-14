@@ -4,11 +4,15 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import dao.IGenericDAO;
 import dto.GenericDTO;
+import io.jsonwebtoken.Claims;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -43,16 +47,20 @@ public abstract class GenericRestAPI<T extends GenericDTO> extends HttpServlet {
        
         if (method.equals("GET")) {
             doGet(req, resp);
-        } else if (method.equals("POST")) {
-            doPost(req, resp);
-        } else if (method.equals("DELETE")) {
-            doDelete(req, resp);
-        } else if (method.equals("PATCH")) {
-            doPut(req, resp);
-        } else if (method.equals("PUT")) {
-            doPut(req, resp);
         } else {
-            resp.sendError(405);
+            
+            if(!verifyToken(req)) resp.sendError(401);
+            else if (method.equals("POST")) {
+                doPost(req, resp);
+            } else if (method.equals("DELETE")) {
+                doDelete(req, resp);
+            } else if (method.equals("PATCH")) {
+                doPut(req, resp);
+            } else if (method.equals("PUT")) {
+                doPut(req, resp);
+            } else {
+                resp.sendError(405);
+            }
         }
     }
 
@@ -93,9 +101,6 @@ public abstract class GenericRestAPI<T extends GenericDTO> extends HttpServlet {
     protected void doPost(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
 
-        PrintWriter out = resp.getWriter();
-        if(!verifyToken(req)) out.println("<META HTTP-EQUIV=\"Refresh\" CONTENT=\"0; URL='/users/token'\">");
-
         this.apiPathRequest = new APIPathRequest(this.entity ,req.getPathInfo());
 
         BufferedReader reader = new BufferedReader(new InputStreamReader(req.getInputStream()));
@@ -120,9 +125,6 @@ public abstract class GenericRestAPI<T extends GenericDTO> extends HttpServlet {
     protected void doDelete(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
         
-        PrintWriter out = resp.getWriter();
-        if(!verifyToken(req)) out.println("<META HTTP-EQUIV=\"Refresh\" CONTENT=\"0; URL='/users/token'\">");
-        
         System.out.println(req.getPathInfo());
                 // System.out.println(req.getPathInfo());
         this.apiPathRequest = new APIPathRequest(this.entity ,req.getPathInfo());
@@ -142,9 +144,6 @@ public abstract class GenericRestAPI<T extends GenericDTO> extends HttpServlet {
 
     @Override
     protected void doPut(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-
-        PrintWriter out = resp.getWriter();
-        if(!verifyToken(req)) out.println("<META HTTP-EQUIV=\"Refresh\" CONTENT=\"0; URL='/users/token'\">");
 
         this.apiPathRequest = new APIPathRequest(this.entity ,req.getPathInfo());
 
@@ -166,9 +165,6 @@ public abstract class GenericRestAPI<T extends GenericDTO> extends HttpServlet {
 
     protected void doPatch(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
-        
-        PrintWriter out = resp.getWriter();
-        if(!verifyToken(req)) out.println("<META HTTP-EQUIV=\"Refresh\" CONTENT=\"0; URL='/users/token'\">");
         
         System.out.println(req.getPathInfo());
             //  throws ServletException, IOException {
@@ -209,7 +205,18 @@ public abstract class GenericRestAPI<T extends GenericDTO> extends HttpServlet {
         String token = req.getHeader("Authorization");
         if( token != null){
             try {
-                JwtManager.decodeJWT(token);
+                Claims claims = JwtManager.decodeJWT(token);
+
+                try (Connection con = DS.getConnection()) {
+                //Verifier si login et mdp son dans base de donnée
+                PreparedStatement ps = con.prepareStatement("SELECT * FROM users WHERE users_login = ? && users_pwd = ?");
+                ps.setString(1, claims.getIssuer().split(":")[0]);
+                ps.setString(2, claims.getIssuer().split(":")[1]);
+                ResultSet rs = ps.executeQuery();
+                // Si base de donnée connu, alors crée clé
+                if (rs.next()) {
+                    return true;
+                }
             } catch (Exception e) {
                 return false;
             }
