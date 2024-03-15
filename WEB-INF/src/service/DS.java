@@ -35,7 +35,8 @@ public class DS {
 
     private void loadProperties() {
         Properties p = new Properties();
-        try (InputStream inputStream = DS.context.getResourceAsStream("WEB-INF/res/" + PSQL_PROPERTIES);) {
+        System.out.println();
+        try (InputStream inputStream = DS.context.getResourceAsStream("WEB-INF/res/" + PSQL_PROPERTIES)) {
             if (inputStream != null) {
                 p.load(inputStream);
                 this.url = p.getProperty("url");

@@ -17,7 +17,7 @@ import io.jsonwebtoken.security.Keys;
 
 public class JwtManager {
     // pour SHA256 : 256 bits mini
-    private static final String SECRET_KEY = "bachibouzoukbachibouzoukbachibouzoukbachibouzouk";
+    private static final String SECRET_KEY = "jaimelesmarronsparcequecestrondmaisamangercestpastresbon";
 
     public static String createJWT(String login, String mdp) {
 

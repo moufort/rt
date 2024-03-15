@@ -81,7 +81,7 @@ public abstract class GenericRestAPI<T extends GenericDTO> extends HttpServlet {
         if (this.apiPathRequest.haveOnlyIDAndEntity()) {
             System.out.println("ID : " + this.apiPathRequest.getID());
             obj = db.findByID(this.apiPathRequest.getID());
-}
+        }
         if (this.apiPathRequest.haveOnlyEntity()) 
             obj = db.findAll();
         
@@ -205,17 +205,18 @@ public abstract class GenericRestAPI<T extends GenericDTO> extends HttpServlet {
         String token = req.getHeader("Authorization");
         if( token != null){
             try {
-                Claims claims = JwtManager.decodeJWT(token);
+                Claims claims = JwtManager.decodeJWT(token.split(" ")[1]);
 
                 try (Connection con = DS.getConnection()) {
                 //Verifier si login et mdp son dans base de donnée
-                PreparedStatement ps = con.prepareStatement("SELECT * FROM users WHERE users_login = ? && users_pwd = ?");
-                ps.setString(1, claims.getIssuer().split(":")[0]);
-                ps.setString(2, claims.getIssuer().split(":")[1]);
-                ResultSet rs = ps.executeQuery();
-                // Si base de donnée connu, alors crée clé
-                if (rs.next()) {
-                    return true;
+                    PreparedStatement ps = con.prepareStatement("SELECT * FROM users WHERE users_login = ? AND users_pwd = ?");
+                    ps.setString(1, claims.getIssuer().split(":")[0]);
+                    ps.setString(2, claims.getIssuer().split(":")[1]);
+                    ResultSet rs = ps.executeQuery();
+                    // Si base de donnée connu, alors crée clé
+                    if (rs.next()) {
+                        return true;
+                    }
                 }
             } catch (Exception e) {
                 return false;
