@@ -1,0 +1,15 @@
+meta {
+  name: Patch Commandes without identification
+  type: http
+  seq: 11
+}
+
+patch {
+  url: http://localhost:8080/sae_rest_h_dorny_moutte/commandes
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 401
+}

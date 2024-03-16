@@ -7,7 +7,15 @@ meta {
 patch {
   url: http://localhost:8080/sae_rest_h_dorny_moutte/pizzas/2
   body: json
-  auth: none
+  auth: bearer
+}
+
+headers {
+  : 
+}
+
+auth:bearer {
+  token: {{token}}
 }
 
 body:json {

@@ -7,5 +7,9 @@ meta {
 delete {
   url: http://localhost:8080/sae_rest_h_dorny_moutte/pizzas/2
   body: json
-  auth: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
 }

@@ -10,6 +10,10 @@ get {
   auth: none
 }
 
+auth:bearer {
+  token: {{token}}
+}
+
 assert {
   res.status: eq 404
 }

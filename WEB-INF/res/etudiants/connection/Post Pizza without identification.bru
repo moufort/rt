@@ -1,0 +1,15 @@
+meta {
+  name: Post Pizza without identification
+  type: http
+  seq: 5
+}
+
+post {
+  url: http://localhost:8080/sae_rest_h_dorny_moutte/pizzas
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 401
+}
