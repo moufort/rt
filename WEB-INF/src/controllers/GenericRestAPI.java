@@ -201,6 +201,16 @@ public abstract class GenericRestAPI<T extends GenericDTO> extends HttpServlet {
         return null;
     }
 
+    public static Object parseData(String data, Class<? extends GenericDTO> type) {
+        ObjectMapper mapper = new ObjectMapper();
+        try {
+            return mapper.readValue(data, type);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
     private boolean verifyToken(HttpServletRequest req){
         String token = req.getHeader("Authorization");
         if( token != null){
