@@ -1,7 +1,7 @@
 meta {
-  name: >pizzas>{id}
+  name: AFTER DELETE pizza 2
   type: http
-  seq: 7
+  seq: 6
 }
 
 get {
@@ -11,5 +11,5 @@ get {
 }
 
 assert {
-  res.status: eq 200
+  res.status: eq 404
 }

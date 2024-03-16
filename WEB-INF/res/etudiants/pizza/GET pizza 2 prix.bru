@@ -1,7 +1,7 @@
 meta {
-  name: >pizzas>{id}>prixfinal
+  name: GET pizza 2 prix
   type: http
-  seq: 8
+  seq: 3
 }
 
 get {
@@ -12,4 +12,5 @@ get {
 
 assert {
   res.status: eq 200
+  res.body.prix: eq 3
 }

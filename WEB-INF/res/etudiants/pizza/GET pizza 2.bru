@@ -1,0 +1,22 @@
+meta {
+  name: GET pizza 2
+  type: http
+  seq: 2
+}
+
+get {
+  url: http://localhost:8080/sae_rest_h_dorny_moutte/pizzas/2
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: eq 2
+  res.body.nom: eq Ananas
+  res.body.prix: eq 3
+  res.body.pate: eq fines
+  res.body.ingredients[0].id: eq 7
+  res.body.ingredients[0].name: eq Ananas
+  res.body.ingredients[0].prix: eq 1
+}

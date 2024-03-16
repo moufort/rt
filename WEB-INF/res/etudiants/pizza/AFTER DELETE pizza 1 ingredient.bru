@@ -1,0 +1,15 @@
+meta {
+  name: AFTER DELETE pizza 1 ingredient
+  type: http
+  seq: 14
+}
+
+get {
+  url: http://localhost:8080/sae_rest_h_dorny_moutte/pizzas/2
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 404
+}

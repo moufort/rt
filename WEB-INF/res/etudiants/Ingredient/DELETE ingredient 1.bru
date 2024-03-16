@@ -1,0 +1,22 @@
+meta {
+  name: DELETE ingredient 1
+  type: http
+  seq: 6
+}
+
+delete {
+  url: http://localhost:8080/sae_rest_h_dorny_moutte/ingredients/1
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: eq 1
+  res.body.name: eq Lardon
+  res.body.prix: eq 3
+}

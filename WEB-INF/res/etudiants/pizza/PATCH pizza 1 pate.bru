@@ -1,0 +1,28 @@
+meta {
+  name: PATCH pizza 1 pate
+  type: http
+  seq: 9
+}
+
+put {
+  url: http://localhost:8080/sae_rest_h_dorny_moutte/pizzas/1
+  body: json
+  auth: none
+}
+
+body:json {
+  {    
+    "pate": "épaisse"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: eq 1
+  res.body.nom: eq Champignon
+  res.body.pate: eq épaisse
+  res.body.prix: eq 15
+  res.body.ingredients[0].id: eq 3
+  res.body.ingredients[0].name: eq Champignon
+  res.body.ingredients[0].prix: eq 4
+}

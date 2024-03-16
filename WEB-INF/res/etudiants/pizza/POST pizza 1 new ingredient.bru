@@ -1,0 +1,22 @@
+meta {
+  name: POST pizza 1 new ingredient
+  type: http
+  seq: 11
+}
+
+post {
+  url: http://localhost:8080/sae_rest_h_dorny_moutte/pizzas/1
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "name": "test50",
+    "prix": "1"
+  }
+}

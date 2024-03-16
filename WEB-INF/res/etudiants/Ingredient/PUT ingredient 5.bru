@@ -1,10 +1,10 @@
 meta {
-  name: PATCH-ingredients-nom
+  name: PUT ingredient 5
   type: http
-  seq: 10
+  seq: 8
 }
 
-patch {
+put {
   url: http://localhost:8080/sae_rest_h_dorny_moutte/ingredients/5
   body: json
   auth: bearer
@@ -16,7 +16,8 @@ auth:bearer {
 
 body:json {
   {
-      "name": "Bois"
+      "name": "Herbe",
+      "prix": 35
     }
 }
 

@@ -1,0 +1,38 @@
+meta {
+  name: POST new commandes
+  type: http
+  seq: 3
+}
+
+post {
+  url: http://localhost:8080/sae_rest_h_dorny_moutte/commandes
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "nom": "Mathis",
+    "date": "2000000000",
+    "prix_final": 47,
+    "pizza": [
+      {
+        "id": 2,
+        "nom": "Ananas",
+        "pate": "fines",
+        "prix": 3,
+        "ingredients": [
+          {
+            "id": 7,
+            "name": "Ananas",
+            "prix": 1
+          }
+        ]
+      }
+    ]
+  }
+}

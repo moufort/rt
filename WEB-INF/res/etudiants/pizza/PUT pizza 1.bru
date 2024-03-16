@@ -1,0 +1,37 @@
+meta {
+  name: PUT pizza 1
+  type: http
+  seq: 7
+}
+
+put {
+  url: http://localhost:8080/sae_rest_h_dorny_moutte/pizzas/1
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+      "nom": "Champignon",
+      "pate": "fines",
+      "prix": 15,
+      "ingredients": [
+        {
+          "id": 4,
+          "name": "Champignon",
+          "prix": 3
+        }
+      ]
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: eq 1
+  res.body.nom: eq Champignon
+  res.body.pate: eq fines
+  res.body.prix: eq 15
+  res.body.ingredients[0].id: eq 3
+  res.body.ingredients[0].name: eq Champignon
+  res.body.ingredients[0].prix: eq 4
+}

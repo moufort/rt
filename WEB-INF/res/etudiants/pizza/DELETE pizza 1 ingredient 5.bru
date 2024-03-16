@@ -1,0 +1,26 @@
+meta {
+  name: DELETE pizza 1 ingredient 5
+  type: http
+  seq: 13
+}
+
+delete {
+  url: http://localhost:8080/sae_rest_h_dorny_moutte/pizzas/1/5
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: eq 1
+  res.body.nom: eq ChÃ¨vre miel
+  res.body.pate: eq fines
+  res.body.prix: eq 11
+  res.body.ingredients[0].id: eq 6
+  res.body.ingredients[0].name: eq Miel
+  res.body.ingredients[0].prix: eq 5
+}

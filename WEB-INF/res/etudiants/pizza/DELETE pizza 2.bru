@@ -1,0 +1,26 @@
+meta {
+  name: DELETE pizza 2
+  type: http
+  seq: 5
+}
+
+delete {
+  url: http://localhost:8080/sae_rest_h_dorny_moutte/pizzas/2
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: eq 2
+  res.body.nom: eq Ananas
+  res.body.pate: eq fines
+  res.body.prix: eq 3
+  res.body.ingredients[0].id: eq 7
+  res.body.ingredients[0].name: eq Ananas
+  res.body.ingredients[0].prix: eq 1
+}

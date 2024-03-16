@@ -1,7 +1,7 @@
 meta {
-  name: +pizzas
+  name: POST new pizza
   type: http
-  seq: 9
+  seq: 4
 }
 
 post {
@@ -32,4 +32,17 @@ body:json {
       }
     ]
   }
+}
+
+assert {
+  res.status: eq 200
+  res.body.nom: eq test
+  res.body.pate: eq fines
+  res.body.prix: eq 11
+  res.body.ingredients[0].id: eq 5
+  res.body.ingredients[0].name: eq Chèvre
+  res.body.ingredients[0].prix: eq 4
+  res.body.ingredients[1].id: eq 6
+  res.body.ingredients[1].name: eq Miel
+  res.body.ingredients[1].prix: eq 5
 }
