@@ -137,7 +137,7 @@ Codes de status HTTP
 
 <summary>Ajouter un ingrédient</summary>  
 
-> GET /localhost:8080/sae_rest_h_dorny_moutte/ingredients
+> POST /localhost:8080/sae_rest_h_dorny_moutte/ingredients
 
 Requête vers le serveur
 
@@ -168,7 +168,7 @@ Codes de status HTTP
 
 <summary>Supprimer un ingrédient</summary>  
 
-> GET /localhost:8080/sae_rest_h_dorny_moutte/ingredients/1
+> DELETE /localhost:8080/sae_rest_h_dorny_moutte/ingredients/1
 
 Requête vers le serveur
 
@@ -196,11 +196,11 @@ Codes de status HTTP
 
 <summary>Modifier un ingrédient</summary>  
 
-> GET /localhost:8080/sae_rest_h_dorny_moutte/ingredients/1
+> PUT /localhost:8080/sae_rest_h_dorny_moutte/ingredients/1
 
 Requête vers le serveur
 
-> GET /localhost:8080/sae_rest_h_dorny_moutte/ingredients/1
+> PUT /localhost:8080/sae_rest_h_dorny_moutte/ingredients/1
 {    
     "name": "Parmesan",  
     "prix": 8  
@@ -228,11 +228,11 @@ Codes de status HTTP
 
 <summary>Modifier le nom d'un ingredient</summary>  
 
-> GET /localhost:8080/sae_rest_h_dorny_moutte/ingredients/1/name
+> PATCH /localhost:8080/sae_rest_h_dorny_moutte/ingredients/1/name
 
 Requête vers le serveur
 
-> GET /localhost:8080/sae_rest_h_dorny_moutte/ingredients
+> PATCH /localhost:8080/sae_rest_h_dorny_moutte/ingredients
 {    
     "name": "Parmesan", 
 }
@@ -269,7 +269,7 @@ Codes de status HTTP
 |   /pizzas/{id}    |   DELETE    |   json    |       |   Ancienne pizza (l1)    |
 |   /pizzas/{id}    |   PUT    |   json    |   pizza (l2)    |   pizza modifiée (l1)    |
 |   /pizzas/{id}/{detail}    |   PATCH    |   json    |   pizza (l3)    |    pizza modifiéee (l1)   |
-|   /pizzas/{id}/{id}      |    GET   |   json    |       |    un ingredient (l5) ou 404   |
+<!-- |   /pizzas/{id}/{id}      |    GET   |   json    |       |    un ingredient (l5) ou 404   | -->
 |   /pizzas/{id}/      |    POST   |   json    |   un ingredient (l4)    |    une pizza (l1) ou 404   |
 |   /pizzas/{id}/{id}      |    DELETE   |   json    |       |    une pizza (l1) ou 404   |
 
@@ -337,7 +337,7 @@ Lors d'un ajout d'un ingrédient, on ne met pas les informations de la pizza. Sa
     "id": 6
 }
 
-### l5  
+<!-- ### l5  
 
 On peut récupérer un ingredient sur une pizza. Sa représentation JSON (l5) est la suivante :
 
@@ -345,41 +345,54 @@ On peut récupérer un ingredient sur une pizza. Sa représentation JSON (l5) es
     "id": 6,
     "name": "Miel",
     "prix": 5
-}
+} -->
 
 ## Exemples  
 
 <details>
 
-<summary>  Lister tous les ingrédients connus dans la base de données</summary>  
+<summary>  Lister tous les pizzas connus dans la base de données</summary>  
 
-> GET /api/v1/ingredients
+> GET /localhost:8080/sae_rest_h_dorny_moutte/pizzas
 
 Requête vers le serveur
 
-> GET /api/v1/ingredients
-[  
-    {  
-        "id": "f38806a8-7c85-49ef-980c-149dcd81d306",  
-        "name": "mozzarella"  
-    },  
-    {  
-        "id": "d36903e1-0cc0-4bd6-a0ed-e0e9bf7b4037",  
-        "name": "jambon"  
-    }  
-]
+> GET /localhost:8080/sae_rest_h_dorny_moutte/pizzas
 
 Réponse du serveur
 
-> [  
-    {  
-        "id": "f38806a8-7c85-49ef-980c-149dcd81d306",  
-        "name": "mozzarella"  
-    },  
-    {  
-        "id": "d36903e1-0cc0-4bd6-a0ed-e0e9bf7b4037",  
-        "name": "jambon"  
-    }  
+> [
+  {
+    "id": 1,
+    "nom": "ChÃ¨vre miel",
+    "pate": "fines",
+    "prix": 11,
+    "ingredients": [
+      {
+        "id": 5,
+        "name": "ChÃ¨vre",
+        "prix": 4
+      },
+      {
+        "id": 6,
+        "name": "Miel",
+        "prix": 5
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "nom": "Ananas",
+    "pate": "fines",
+    "prix": 3,
+    "ingredients": [
+      {
+        "id": 7,
+        "name": "Ananas",
+        "prix": 1
+      }
+    ]
+  }
 ]
 
 Codes de status HTTP 
@@ -387,247 +400,282 @@ Codes de status HTTP
 |       |       |
 |---    |---   |
 |    **Status**   |    **Description**    |
-|   201 CREATED    |   L'ingrédient a été ajouté    |
-|       |       | 
-|       |       | 
+|   200 OK    |   La requête s'est effectuée correctement    |
 
 
 </details>
 
 <details>
 
-<summary>  Lister tous les ingrédients connus dans la base de données</summary>  
+<summary>Récupérer les détails d'une pizza</summary>  
 
-> GET /api/v1/ingredients
+> GET /localhost:8080/sae_rest_h_dorny_moutte/pizzas/1
 
 Requête vers le serveur
 
-> GET /api/v1/ingredients
-[  
-    {  
-        "id": "f38806a8-7c85-49ef-980c-149dcd81d306",  
-        "name": "mozzarella"  
-    },  
-    {  
-        "id": "d36903e1-0cc0-4bd6-a0ed-e0e9bf7b4037",  
-        "name": "jambon"  
-    }  
-]
+> GET /localhost:8080/sae_rest_h_dorny_moutte/pizzas/1  
 
 Réponse du serveur
 
-> [  
-    {  
-        "id": "f38806a8-7c85-49ef-980c-149dcd81d306",  
-        "name": "mozzarella"  
-    },  
-    {  
-        "id": "d36903e1-0cc0-4bd6-a0ed-e0e9bf7b4037",  
-        "name": "jambon"  
-    }  
-]
+> {
+    "id": 1,
+    "nom": "ChÃ¨vre miel",
+    "pate": "fines",
+    "prix": 11,
+    "ingredients": [
+      {
+        "id": 5,
+        "name": "ChÃ¨vre",
+        "prix": 4
+      },
+      {
+        "id": 6,
+        "name": "Miel",
+        "prix": 5
+      }
+    ]
+  }
 
 Codes de status HTTP 
 
 |       |       |
 |---    |---   |
 |    **Status**   |    **Description**    |
-|   201 CREATED    |   L'ingrédient a été ajouté    |
-|       |       | 
-|       |       | 
+|   200 OK    |   La requête s'est effectuée correctement    |
+|   404 NOT FOUND    |   La pizza n'existe pas    |
 
 
 </details>
 
 <details>
 
-<summary>  Lister tous les ingrédients connus dans la base de données</summary>  
+<summary>Récupérer le nom d'une pizza</summary>  
 
-> GET /api/v1/ingredients
+> GET /localhost:8080/sae_rest_h_dorny_moutte/pizzas/1/nom
 
 Requête vers le serveur
 
-> GET /api/v1/ingredients
-[  
-    {  
-        "id": "f38806a8-7c85-49ef-980c-149dcd81d306",  
-        "name": "mozzarella"  
-    },  
-    {  
-        "id": "d36903e1-0cc0-4bd6-a0ed-e0e9bf7b4037",  
-        "name": "jambon"  
-    }  
-]
+> GET /localhost:8080/sae_rest_h_dorny_moutte/pizzas/1/nom
 
 Réponse du serveur
 
-> [  
-    {  
-        "id": "f38806a8-7c85-49ef-980c-149dcd81d306",  
-        "name": "mozzarella"  
-    },  
-    {  
-        "id": "d36903e1-0cc0-4bd6-a0ed-e0e9bf7b4037",  
-        "name": "jambon"  
-    }  
-]
+> {
+    "nom": "ChÃ¨vre miel"
+  }
 
 Codes de status HTTP 
 
 |       |       |
 |---    |---   |
 |    **Status**   |    **Description**    |
-|   201 CREATED    |   L'ingrédient a été ajouté    |
-|       |       | 
-|       |       | 
+|   200 OK    |   La requête s'est effectuée correctement    |
+|   404 NOT FOUND    |   La pizza n'existe pas    |
 
 
 </details>
 
 <details>
 
-<summary>  Lister tous les ingrédients connus dans la base de données</summary>  
+<summary> Ajout d'une pizza</summary>  
 
-> GET /api/v1/ingredients
+> POST /localhost:8080/sae_rest_h_dorny_moutte/pizzas
 
 Requête vers le serveur
 
-> GET /api/v1/ingredients
-[  
-    {  
-        "id": "f38806a8-7c85-49ef-980c-149dcd81d306",  
-        "name": "mozzarella"  
-    },  
-    {  
-        "id": "d36903e1-0cc0-4bd6-a0ed-e0e9bf7b4037",  
-        "name": "jambon"  
-    }  
-]
+> POST /localhost:8080/sae_rest_h_dorny_moutte/pizzas
+{
+  "nom": "Chèvre Miel",
+  "pate": "fines",
+  "ingredients": [
+    {
+      "id": 5,
+      "name": "Chèvre",
+      "prix": 4
+    },
+    {
+      "id": 6,
+      "name": "Miel",
+      "prix": 5
+    }
+  ]
+}
 
 Réponse du serveur
 
-> [  
-    {  
-        "id": "f38806a8-7c85-49ef-980c-149dcd81d306",  
-        "name": "mozzarella"  
-    },  
-    {  
-        "id": "d36903e1-0cc0-4bd6-a0ed-e0e9bf7b4037",  
-        "name": "jambon"  
-    }  
-]
+> {
+  "id": 3,
+  "nom": "Chèvre Miel",
+  "pate": "fines",
+  "prix": 0,
+  "ingredients": [
+    {
+      "id": 5,
+      "name": "Chèvre",
+      "prix": 4
+    },
+    {
+      "id": 6,
+      "name": "Miel",
+      "prix": 5
+    }
+  ]
+}
 
 Codes de status HTTP 
 
 |       |       |
 |---    |---   |
 |    **Status**   |    **Description**    |
-|   201 CREATED    |   L'ingrédient a été ajouté    |
-|       |       | 
-|       |       | 
+|   201 CREATED    |   La pizza a été ajouté    |
 
 
 </details>
 
 <details>
 
-<summary>  Lister tous les ingrédients connus dans la base de données</summary>  
+<summary> Suppression d'une pizza</summary>  
 
-> GET /api/v1/ingredients
+> DELETE /localhost:8080/sae_rest_h_dorny_moutte/pizzas/1
 
 Requête vers le serveur
 
-> GET /api/v1/ingredients
-[  
-    {  
-        "id": "f38806a8-7c85-49ef-980c-149dcd81d306",  
-        "name": "mozzarella"  
-    },  
-    {  
-        "id": "d36903e1-0cc0-4bd6-a0ed-e0e9bf7b4037",  
-        "name": "jambon"  
-    }  
-]
+> DELETE /localhost:8080/sae_rest_h_dorny_moutte/pizzas/1
 
 Réponse du serveur
 
-> [  
-    {  
-        "id": "f38806a8-7c85-49ef-980c-149dcd81d306",  
-        "name": "mozzarella"  
-    },  
-    {  
-        "id": "d36903e1-0cc0-4bd6-a0ed-e0e9bf7b4037",  
-        "name": "jambon"  
-    }  
-]
+> {
+  "id": 1,
+  "nom": "Chèvre Miel",
+  "pate": "fines",
+  "prix": 11,
+  "ingredients": [
+    {
+      "id": 5,
+      "name": "Chèvre",
+      "prix": 4
+    },
+    {
+      "id": 6,
+      "name": "Miel",
+      "prix": 5
+    }
+  ]
+}
 
 Codes de status HTTP 
 
 |       |       |
 |---    |---   |
 |    **Status**   |    **Description**    |
-|   201 CREATED    |   L'ingrédient a été ajouté    |
-|       |       | 
-|       |       | 
+|   200 OK    |   La requête s'est effectuée correctement    |
+|   404 NOT FOUND    |   La pizza n'existe pas    |
 
 
 </details>
 
 <details>
 
-<summary>  Lister tous les ingrédients connus dans la base de données</summary>  
+<summary>Modification d'une pizza</summary>  
 
-> GET /api/v1/ingredients
+> PUT /localhost:8080/sae_rest_h_dorny_moutte/pizzas/1
 
 Requête vers le serveur
 
-> GET /api/v1/ingredients
-[  
-    {  
-        "id": "f38806a8-7c85-49ef-980c-149dcd81d306",  
-        "name": "mozzarella"  
-    },  
-    {  
-        "id": "d36903e1-0cc0-4bd6-a0ed-e0e9bf7b4037",  
-        "name": "jambon"  
-    }  
-]
+> PUT /localhost:8080/sae_rest_h_dorny_moutte/pizzas/1
+{
+    "nom": "Champignon",
+    "pate": "fines",
+    "prix": 15,
+    "ingredients": [
+      {
+        "id": 4,
+        "name": "Champignon",
+        "prix": 3
+      }
+    ]
+}
 
 Réponse du serveur
 
-> [  
-    {  
-        "id": "f38806a8-7c85-49ef-980c-149dcd81d306",  
-        "name": "mozzarella"  
-    },  
-    {  
-        "id": "d36903e1-0cc0-4bd6-a0ed-e0e9bf7b4037",  
-        "name": "jambon"  
-    }  
-]
+> {
+    "id": 1,
+    "nom": "Champignon",
+    "pate": "fines",
+    "prix": 15,
+    "ingredients": [
+      {
+        "id": 4,
+        "name": "Champignon",
+        "prix": 3
+      }
+    ]
+}
 
 Codes de status HTTP 
 
 |       |       |
 |---    |---   |
 |    **Status**   |    **Description**    |
-|   201 CREATED    |   L'ingrédient a été ajouté    |
-|       |       | 
-|       |       | 
+|   200 OK    |   La requête s'est effectuée correctement    |
+|   404 NOT FOUND    |   La pizza n'existe pas    | 
 
 
 </details>
 
 <details>
 
-<summary>  Lister tous les ingrédients connus dans la base de données</summary>  
+<summary>Modification du nom d'une pizza</summary>  
 
-> GET /api/v1/ingredients
+> PATCH /localhost:8080/sae_rest_h_dorny_moutte/pizzas/1/nom
 
 Requête vers le serveur
 
-> GET /api/v1/ingredients
+> PATCH /localhost:8080/sae_rest_h_dorny_moutte/pizzas/1/nom
+{    
+  "pate": "épaisse"
+}
+
+Réponse du serveur
+
+> {
+  "id": 1,
+  "nom": "Chèvre Miel",
+  "pate": "épaisse",
+  "prix": 11,
+  "ingredients": [
+    {
+      "id": 5,
+      "name": "Chèvre",
+      "prix": 4
+    },
+    {
+      "id": 6,
+      "name": "Miel",
+      "prix": 5
+    }
+  ]
+}
+
+Codes de status HTTP 
+
+|       |       |
+|---    |---   |
+|    **Status**   |    **Description**    |
+|   200 OK    |   La requête s'est effectuée correctement    |
+|   404 NOT FOUND    |   La pizza n'existe pas    |
+
+
+</details>
+
+<!-- <details>
+
+<summary>Récupération d'un ingrédient d'une pizza</summary>  
+
+> GET /localhost:8080/sae_rest_h_dorny_moutte/pizzas
+
+Requête vers le serveur
+
+> GET /localhost:8080/sae_rest_h_dorny_moutte/pizzas
 [  
     {  
         "id": "f38806a8-7c85-49ef-980c-149dcd81d306",  
@@ -657,144 +705,95 @@ Codes de status HTTP
 |       |       |
 |---    |---   |
 |    **Status**   |    **Description**    |
+|   201 CREATED    |   La pizza a été ajouté    |
+|       |       | 
+|       |       | 
+
+
+</details> -->
+
+<details>
+
+<summary> Ajout d'un ingrédient à la pizza</summary>  
+
+> POST /localhost:8080/sae_rest_h_dorny_moutte/pizzas/1
+
+Requête vers le serveur
+
+> POST /localhost:8080/sae_rest_h_dorny_moutte/pizzas/1
+{
+    "id": 1
+}
+
+Réponse du serveur
+
+> {
+  "id": 1,
+  "nom": "Chèvre Miel",
+  "pate": "épaisse",
+  "prix": 11,
+  "ingredients": [
+    {
+      "id": 1,
+      "name": "Tomate",
+      "prix": 1
+    },
+    {
+      "id": 5,
+      "name": "Chèvre",
+      "prix": 4
+    },
+    {
+      "id": 6,
+      "name": "Miel",
+      "prix": 5
+    }
+  ]
+}
+
+Codes de status HTTP 
+
+|       |       |
+|---    |---   |
+|    **Status**   |    **Description**    |
 |   201 CREATED    |   L'ingrédient a été ajouté    |
-|       |       | 
-|       |       | 
 
 
 </details>
 
 <details>
 
-<summary>  Lister tous les ingrédients connus dans la base de données</summary>  
+<summary> Suppression d'un ingrédient de la pizza</summary>  
 
-> GET /api/v1/ingredients
+> DELETE /localhost:8080/sae_rest_h_dorny_moutte/pizzas/1/1
 
 Requête vers le serveur
 
-> GET /api/v1/ingredients
-[  
-    {  
-        "id": "f38806a8-7c85-49ef-980c-149dcd81d306",  
-        "name": "mozzarella"  
-    },  
-    {  
-        "id": "d36903e1-0cc0-4bd6-a0ed-e0e9bf7b4037",  
-        "name": "jambon"  
-    }  
-]
+> DELETE /localhost:8080/sae_rest_h_dorny_moutte/pizzas/1/5
 
 Réponse du serveur
 
-> [  
-    {  
-        "id": "f38806a8-7c85-49ef-980c-149dcd81d306",  
-        "name": "mozzarella"  
-    },  
-    {  
-        "id": "d36903e1-0cc0-4bd6-a0ed-e0e9bf7b4037",  
-        "name": "jambon"  
-    }  
-]
+> {
+  "id": 1,
+  "nom": "Chèvre Miel",
+  "pate": "épaisse",
+  "prix": 11,
+  "ingredients": [  
+    {
+      "id": 6,
+      "name": "Miel",
+      "prix": 5
+    }
+  ]
+}
 
 Codes de status HTTP 
 
 |       |       |
 |---    |---   |
 |    **Status**   |    **Description**    |
-|   201 CREATED    |   L'ingrédient a été ajouté    |
-|       |       | 
-|       |       | 
-
-
-</details>
-
-<details>
-
-<summary>  Lister tous les ingrédients connus dans la base de données</summary>  
-
-> GET /api/v1/ingredients
-
-Requête vers le serveur
-
-> GET /api/v1/ingredients
-[  
-    {  
-        "id": "f38806a8-7c85-49ef-980c-149dcd81d306",  
-        "name": "mozzarella"  
-    },  
-    {  
-        "id": "d36903e1-0cc0-4bd6-a0ed-e0e9bf7b4037",  
-        "name": "jambon"  
-    }  
-]
-
-Réponse du serveur
-
-> [  
-    {  
-        "id": "f38806a8-7c85-49ef-980c-149dcd81d306",  
-        "name": "mozzarella"  
-    },  
-    {  
-        "id": "d36903e1-0cc0-4bd6-a0ed-e0e9bf7b4037",  
-        "name": "jambon"  
-    }  
-]
-
-Codes de status HTTP 
-
-|       |       |
-|---    |---   |
-|    **Status**   |    **Description**    |
-|   201 CREATED    |   L'ingrédient a été ajouté    |
-|       |       | 
-|       |       | 
-
-
-</details>
-
-<details>
-
-<summary>  Lister tous les ingrédients connus dans la base de données</summary>  
-
-> GET /api/v1/ingredients
-
-Requête vers le serveur
-
-> GET /api/v1/ingredients
-[  
-    {  
-        "id": "f38806a8-7c85-49ef-980c-149dcd81d306",  
-        "name": "mozzarella"  
-    },  
-    {  
-        "id": "d36903e1-0cc0-4bd6-a0ed-e0e9bf7b4037",  
-        "name": "jambon"  
-    }  
-]
-
-Réponse du serveur
-
-> [  
-    {  
-        "id": "f38806a8-7c85-49ef-980c-149dcd81d306",  
-        "name": "mozzarella"  
-    },  
-    {  
-        "id": "d36903e1-0cc0-4bd6-a0ed-e0e9bf7b4037",  
-        "name": "jambon"  
-    }  
-]
-
-Codes de status HTTP 
-
-|       |       |
-|---    |---   |
-|    **Status**   |    **Description**    |
-|   201 CREATED    |   L'ingrédient a été ajouté    |
-|       |       | 
-|       |       | 
+|   200 OK    |   La requête s'est effectuée correctement    |
+|   404 NOT FOUND    |   L'ingrédient n'existe pas    |
 
 
 </details>
