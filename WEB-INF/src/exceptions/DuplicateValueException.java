@@ -1,4 +1,4 @@
-package dao;
+package exceptions;
 
 public class DuplicateValueException extends Exception {
     public DuplicateValueException(String message) {

@@ -9,9 +9,9 @@ import java.sql.ResultSet;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import dao.DuplicateValueException;
 import dao.IGenericDAO;
 import dto.GenericDTO;
+import exceptions.DuplicateValueException;
 import io.jsonwebtoken.Claims;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;

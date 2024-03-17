@@ -1,6 +1,7 @@
 package dao;
 
 import dto.IngredientDTO;
+import exceptions.DuplicateValueException;
 import service.DS;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
