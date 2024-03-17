@@ -91,7 +91,8 @@ public class CommandeDAODatabase implements IGenericDAO<CommandeDTO>{
             PreparedStatement ps = con.prepareStatement("INSERT INTO commande (com_user, com_date, com_price) VALUES (?, ?, ?)", Statement.RETURN_GENERATED_KEYS);
             ps.setString(1, item.getUserNom());
             ps.setDate(2, item.getDate());
-            ps.setDouble(3, item.getFinalPrix());
+            if(item.getFinalPrix() > 0) ps.setDouble(3, item.getFinalPrix());
+            else ps.setDouble(3, calculerPrixCommande(item.getCommandePizza()));
             
             if (ps.executeUpdate() == 0) {
                 con.rollback();
@@ -191,8 +192,8 @@ public class CommandeDAODatabase implements IGenericDAO<CommandeDTO>{
      * @param listPizza la liste de pizza de la commande
      * @return Le prix total de la commande
      */
-    private double calculerPrixCommande(List<PizzaDTO> listPizza){
-        double price = 0;
+    private int calculerPrixCommande(List<PizzaDTO> listPizza){
+        int price = 0;
         for (PizzaDTO pizzaDTO : listPizza) {
             price += pizzaDTO.getPrix();
         }

@@ -93,7 +93,8 @@ public class PizzaDAODatabase implements IGenericDAO<PizzaDTO>{
             PreparedStatement ps = con.prepareStatement("INSERT INTO pizza (piz_name, piz_crust, piz_price) VALUES (?, ?, ?)",  Statement.RETURN_GENERATED_KEYS);
             ps.setString(1, item.getNom());
             ps.setString(2, item.getPates());
-            ps.setInt(3, item.getPrix());
+            if(item.getPrix() > 0) ps.setInt(3, item.getPrix());
+            else ps.setInt(3, calculerPrixPizza(item.getIngredients()));
 
             if (ps.executeUpdate() != 1) 
                 return null;
@@ -200,12 +201,12 @@ public class PizzaDAODatabase implements IGenericDAO<PizzaDTO>{
      * @param listIngredient la liste d'ingredient de la pizza
      * @return Le prix total de la pizza
      */
-    private double calculerPrixPizza(List<IngredientDTO> listIngredient){
-        double price = 0;
+    private int calculerPrixPizza(List<IngredientDTO> listIngredient){
+        int price = 0;
         for (IngredientDTO ingredientDTO : listIngredient) {
             price += ingredientDTO.getPrix();
         }
-        return price;
+        return price + 2;
     }
 
     public boolean deleteIngredient(Integer pizzaID, Integer ingredientID){

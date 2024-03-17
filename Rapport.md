@@ -68,7 +68,7 @@ Réponse du serveur
         "name": "jambon",  
         "prix": 4  
     }  
-]
+]  
 
 Codes de status HTTP 
 
@@ -95,7 +95,7 @@ Réponse du serveur
     "id": "1",  
     "name": "mozzarella",  
     "prix": 5  
-}
+}  
 
 Codes de status HTTP 
 
@@ -119,9 +119,9 @@ Requête vers le serveur
 
 Réponse du serveur
 
-> {
+> {  
     "name": "mozzarella"  
-}
+}  
 
 Codes de status HTTP 
 
@@ -141,19 +141,19 @@ Codes de status HTTP
 
 Requête vers le serveur
 
-> POST /localhost:8080/sae_rest_h_dorny_moutte/ingredients
+> POST /localhost:8080/sae_rest_h_dorny_moutte/ingredients  
 {    
     "name": "Parmesan",  
-    "prix": 4
-} 
+    "prix": 4  
+}  
 
 Réponse du serveur
 
 > {    
     "id": 3,  
     "name": "Parmesan",  
-    "prix": 4
-}
+    "prix": 4  
+}  
 
 Codes de status HTTP 
 
@@ -180,7 +180,7 @@ Réponse du serveur
     "id": "1",  
     "name": "mozzarella",  
     "prix": 5  
-}
+}  
 
 Codes de status HTTP 
 
@@ -200,11 +200,11 @@ Codes de status HTTP
 
 Requête vers le serveur
 
-> PUT /localhost:8080/sae_rest_h_dorny_moutte/ingredients/1
+> PUT /localhost:8080/sae_rest_h_dorny_moutte/ingredients/1  
 {    
     "name": "Parmesan",  
     "prix": 8  
-}
+}  
 
 Réponse du serveur
 
@@ -212,7 +212,7 @@ Réponse du serveur
     "id": "1",  
     "name": "Parmesan",  
     "prix": 8  
-}
+}  
 
 Codes de status HTTP 
 
@@ -232,10 +232,10 @@ Codes de status HTTP
 
 Requête vers le serveur
 
-> PATCH /localhost:8080/sae_rest_h_dorny_moutte/ingredients
+> PATCH /localhost:8080/sae_rest_h_dorny_moutte/ingredients  
 {    
-    "name": "Parmesan", 
-}
+    "name": "Parmesan",  
+}  
 
 Réponse du serveur
 
@@ -243,7 +243,7 @@ Réponse du serveur
     "id": "1",  
     "name": "Parmesan",  
     "prix": 5  
-}
+}  
 
 Codes de status HTTP 
 
@@ -269,7 +269,6 @@ Codes de status HTTP
 |   /pizzas/{id}    |   DELETE    |   json    |       |   Ancienne pizza (l1)    |
 |   /pizzas/{id}    |   PUT    |   json    |   pizza (l2)    |   pizza modifiée (l1)    |
 |   /pizzas/{id}/{detail}    |   PATCH    |   json    |   pizza (l3)    |    pizza modifiéee (l1)   |
-<!-- |   /pizzas/{id}/{id}      |    GET   |   json    |       |    un ingredient (l5) ou 404   | -->
 |   /pizzas/{id}/      |    POST   |   json    |   un ingredient (l4)    |    une pizza (l1) ou 404   |
 |   /pizzas/{id}/{id}      |    DELETE   |   json    |       |    une pizza (l1) ou 404   |
 
@@ -279,47 +278,47 @@ Codes de status HTTP
 
 Une pizza comporte un identifiant, un nom, une pate, un prix et des ingredients. Sa représentation JSON (l1) est la suivante :
 
-> {
-    "id": 1,
-    "nom": "Chèvre miel",
-    "pate": "fines",
-    "prix": 11,
-    "ingredients": [
-      {
-        "id": 5,
-        "name": "ChÃ¨vre",
-        "prix": 4
-      },
-      {
-        "id": 6,
-        "name": "Miel",
-        "prix": 5
-      }
-    ]
-  }
+> {  
+    "id": 1,  
+    "nom": "Chèvre miel",  
+    "pate": "fines",  
+    "prix": 11,  
+    "ingredients": [  
+    {  
+        "id": 5,  
+        "name": "ChÃ¨vre",  
+        "prix": 4  
+      },  
+      {    
+        "id": 6,    
+        "name": "Miel",  
+        "prix": 5  
+      }  
+    ]    
+  }  
 
 ### l2
 
 Lors de la création d'une pizza, on ne met pas d'identifiant, qui est générer aléatoirement.
 Lors de la modificaion total d'une pizza, on conserve aussi son ancien identifiant. Sa représentation JSON (l2) est la suivante :
 
-> {
-    "nom": "Chèvre miel",
-    "pate": "fines",
-    "prix": 11,
-    "ingredients": [
-      {
-        "id": 5,
-        "name": "Chèvre",
-        "prix": 4
-      },
-      {
-        "id": 6,
-        "name": "Miel",
-        "prix": 5
-      }
-    ]
-  } 
+> {  
+    "nom": "Chèvre miel",  
+    "pate": "fines",  
+    "prix": 11,  
+    "ingredients": [  
+      {  
+        "id": 5,  
+        "name": "Chèvre",  
+        "prix": 4  
+      },  
+      {  
+        "id": 6,  
+        "name": "Miel",  
+        "prix": 5  
+      }  
+    ]  
+  }   
 
 ### l3  
 
@@ -333,9 +332,9 @@ Lors de la modification d'une partie d'un ingrédient, on ne met uniquement la c
 
 Lors d'un ajout d'un ingrédient, on ne met pas les informations de la pizza. Sa représentation JSON (l4) est la suivante :
 
-> {
-    "id": 6
-}
+> {  
+    "id": 6  
+}  
 
 <!-- ### l5  
 
@@ -361,39 +360,39 @@ Requête vers le serveur
 
 Réponse du serveur
 
-> [
-  {
-    "id": 1,
-    "nom": "ChÃ¨vre miel",
-    "pate": "fines",
-    "prix": 11,
-    "ingredients": [
-      {
-        "id": 5,
-        "name": "ChÃ¨vre",
-        "prix": 4
-      },
-      {
-        "id": 6,
-        "name": "Miel",
-        "prix": 5
-      }
-    ]
-  },
-  {
-    "id": 2,
-    "nom": "Ananas",
-    "pate": "fines",
-    "prix": 3,
-    "ingredients": [
-      {
-        "id": 7,
-        "name": "Ananas",
-        "prix": 1
-      }
-    ]
-  }
-]
+> [  
+  {  
+    "id": 1,  
+    "nom": "ChÃ¨vre miel",  
+    "pate": "fines",  
+    "prix": 11,  
+    "ingredients": [  
+      {  
+        "id": 5,  
+        "name": "ChÃ¨vre",  
+        "prix": 4  
+      },  
+      {  
+        "id": 6,  
+        "name": "Miel",  
+        "prix": 5  
+      }  
+    ]  
+  },  
+  {  
+    "id": 2,  
+    "nom": "Ananas",  
+    "pate": "fines",  
+    "prix": 3,  
+    "ingredients": [  
+      {  
+        "id": 7,  
+        "name": "Ananas",  
+        "prix": 1  
+      }  
+    ]  
+  }  
+]  
 
 Codes de status HTTP 
 
@@ -409,7 +408,7 @@ Codes de status HTTP
 
 <summary>Récupérer les détails d'une pizza</summary>  
 
-> GET /localhost:8080/sae_rest_h_dorny_moutte/pizzas/1
+> GET /localhost:8080/sae_rest_h_dorny_moutte/pizzas/1  
 
 Requête vers le serveur
 
@@ -417,24 +416,24 @@ Requête vers le serveur
 
 Réponse du serveur
 
-> {
-    "id": 1,
-    "nom": "ChÃ¨vre miel",
-    "pate": "fines",
-    "prix": 11,
-    "ingredients": [
-      {
-        "id": 5,
-        "name": "ChÃ¨vre",
-        "prix": 4
-      },
-      {
-        "id": 6,
-        "name": "Miel",
-        "prix": 5
-      }
-    ]
-  }
+> {  
+    "id": 1,  
+    "nom": "ChÃ¨vre miel",  
+    "pate": "fines",  
+    "prix": 11,  
+    "ingredients": [  
+      {  
+        "id": 5,  
+        "name": "ChÃ¨vre",  
+        "prix": 4  
+      },  
+      {  
+        "id": 6,  
+        "name": "Miel",  
+        "prix": 5  
+      }  
+    ]  
+  }  
 
 Codes de status HTTP 
 
@@ -451,17 +450,17 @@ Codes de status HTTP
 
 <summary>Récupérer le nom d'une pizza</summary>  
 
-> GET /localhost:8080/sae_rest_h_dorny_moutte/pizzas/1/nom
+> GET /localhost:8080/sae_rest_h_dorny_moutte/pizzas/1/nom  
 
 Requête vers le serveur
 
-> GET /localhost:8080/sae_rest_h_dorny_moutte/pizzas/1/nom
+> GET /localhost:8080/sae_rest_h_dorny_moutte/pizzas/1/nom  
 
 Réponse du serveur
 
-> {
-    "nom": "ChÃ¨vre miel"
-  }
+> {  
+    "nom": "Chèvre miel"  
+  }  
 
 Codes de status HTTP 
 
@@ -478,48 +477,48 @@ Codes de status HTTP
 
 <summary> Ajout d'une pizza</summary>  
 
-> POST /localhost:8080/sae_rest_h_dorny_moutte/pizzas
+> POST /localhost:8080/sae_rest_h_dorny_moutte/pizzas  
 
-Requête vers le serveur
+Requête vers le serveur  
 
-> POST /localhost:8080/sae_rest_h_dorny_moutte/pizzas
-{
-  "nom": "Chèvre Miel",
-  "pate": "fines",
-  "ingredients": [
-    {
-      "id": 5,
-      "name": "Chèvre",
-      "prix": 4
-    },
-    {
-      "id": 6,
-      "name": "Miel",
-      "prix": 5
-    }
-  ]
-}
+> POST /localhost:8080/sae_rest_h_dorny_moutte/pizzas  
+{  
+  "nom": "Chèvre Miel",  
+  "pate": "fines",  
+  "ingredients": [  
+    {  
+      "id": 5,  
+      "name": "Chèvre",  
+      "prix": 4  
+    },  
+    {  
+      "id": 6,  
+      "name": "Miel",  
+      "prix": 5  
+    }  
+  ]  
+}  
 
 Réponse du serveur
 
-> {
-  "id": 3,
-  "nom": "Chèvre Miel",
-  "pate": "fines",
-  "prix": 0,
-  "ingredients": [
-    {
-      "id": 5,
-      "name": "Chèvre",
-      "prix": 4
-    },
-    {
-      "id": 6,
-      "name": "Miel",
-      "prix": 5
-    }
-  ]
-}
+> {  
+  "id": 3,  
+  "nom": "Chèvre Miel",  
+  "pate": "fines",  
+  "prix": 0,  
+  "ingredients": [  
+    {  
+      "id": 5,  
+      "name": "Chèvre",  
+      "prix": 4  
+    },  
+    {  
+      "id": 6,  
+      "name": "Miel",  
+      "prix": 5  
+    }  
+  ]  
+}  
 
 Codes de status HTTP 
 
@@ -535,32 +534,32 @@ Codes de status HTTP
 
 <summary> Suppression d'une pizza</summary>  
 
-> DELETE /localhost:8080/sae_rest_h_dorny_moutte/pizzas/1
+> DELETE /localhost:8080/sae_rest_h_dorny_moutte/pizzas/1  
 
 Requête vers le serveur
 
-> DELETE /localhost:8080/sae_rest_h_dorny_moutte/pizzas/1
+> DELETE /localhost:8080/sae_rest_h_dorny_moutte/pizzas/1  
 
 Réponse du serveur
 
-> {
-  "id": 1,
-  "nom": "Chèvre Miel",
-  "pate": "fines",
-  "prix": 11,
-  "ingredients": [
-    {
-      "id": 5,
-      "name": "Chèvre",
-      "prix": 4
-    },
-    {
-      "id": 6,
-      "name": "Miel",
-      "prix": 5
-    }
-  ]
-}
+> {  
+  "id": 1,  
+  "nom": "Chèvre Miel",  
+  "pate": "fines",  
+  "prix": 11,  
+  "ingredients": [  
+    {  
+      "id": 5,  
+      "name": "Chèvre",  
+      "prix": 4  
+    },  
+    {  
+      "id": 6,  
+      "name": "Miel",  
+      "prix": 5  
+    }  
+  ]  
+}  
 
 Codes de status HTTP 
 
@@ -577,39 +576,39 @@ Codes de status HTTP
 
 <summary>Modification d'une pizza</summary>  
 
-> PUT /localhost:8080/sae_rest_h_dorny_moutte/pizzas/1
+> PUT /localhost:8080/sae_rest_h_dorny_moutte/pizzas/1  
 
 Requête vers le serveur
 
-> PUT /localhost:8080/sae_rest_h_dorny_moutte/pizzas/1
-{
-    "nom": "Champignon",
-    "pate": "fines",
-    "prix": 15,
-    "ingredients": [
-      {
-        "id": 4,
-        "name": "Champignon",
-        "prix": 3
-      }
-    ]
-}
+> PUT /localhost:8080/sae_rest_h_dorny_moutte/pizzas/1  
+{  
+    "nom": "Champignon",  
+    "pate": "fines",  
+    "prix": 15,  
+    "ingredients": [  
+      {  
+        "id": 4,  
+        "name": "Champignon",  
+        "prix": 3  
+      }  
+    ]  
+}  
 
 Réponse du serveur
 
-> {
-    "id": 1,
-    "nom": "Champignon",
-    "pate": "fines",
-    "prix": 15,
-    "ingredients": [
-      {
-        "id": 4,
-        "name": "Champignon",
-        "prix": 3
-      }
-    ]
-}
+> {  
+    "id": 1,  
+    "nom": "Champignon",  
+    "pate": "fines",  
+    "prix": 15,  
+    "ingredients": [  
+      {  
+        "id": 4,  
+        "name": "Champignon",  
+        "prix": 3  
+      }  
+    ]  
+}  
 
 Codes de status HTTP 
 
@@ -632,29 +631,29 @@ Requête vers le serveur
 
 > PATCH /localhost:8080/sae_rest_h_dorny_moutte/pizzas/1/nom
 {    
-  "pate": "épaisse"
-}
+  "pate": "épaisse"  
+}  
 
 Réponse du serveur
 
-> {
-  "id": 1,
-  "nom": "Chèvre Miel",
-  "pate": "épaisse",
-  "prix": 11,
-  "ingredients": [
-    {
-      "id": 5,
-      "name": "Chèvre",
-      "prix": 4
-    },
-    {
-      "id": 6,
-      "name": "Miel",
-      "prix": 5
-    }
-  ]
-}
+> {  
+  "id": 1,  
+  "nom": "Chèvre Miel",  
+  "pate": "épaisse",  
+  "prix": 11,  
+  "ingredients": [  
+    {  
+      "id": 5,  
+      "name": "Chèvre",  
+      "prix": 4  
+    },  
+    {  
+      "id": 6,  
+      "name": "Miel",  
+      "prix": 5  
+    }  
+  ]  
+}  
 
 Codes de status HTTP 
 
@@ -716,40 +715,40 @@ Codes de status HTTP
 
 <summary> Ajout d'un ingrédient à la pizza</summary>  
 
-> POST /localhost:8080/sae_rest_h_dorny_moutte/pizzas/1
+> POST /localhost:8080/sae_rest_h_dorny_moutte/pizzas/1  
 
 Requête vers le serveur
 
-> POST /localhost:8080/sae_rest_h_dorny_moutte/pizzas/1
-{
-    "id": 1
-}
+> POST /localhost:8080/sae_rest_h_dorny_moutte/pizzas/1  
+{  
+    "id": 1  
+}  
 
 Réponse du serveur
 
-> {
-  "id": 1,
-  "nom": "Chèvre Miel",
-  "pate": "épaisse",
-  "prix": 11,
-  "ingredients": [
-    {
-      "id": 1,
-      "name": "Tomate",
-      "prix": 1
-    },
-    {
-      "id": 5,
-      "name": "Chèvre",
-      "prix": 4
-    },
-    {
-      "id": 6,
-      "name": "Miel",
-      "prix": 5
-    }
-  ]
-}
+> {  
+  "id": 1,  
+  "nom": "Chèvre Miel",  
+  "pate": "épaisse",  
+  "prix": 11,  
+  "ingredients": [  
+    {  
+      "id": 1,  
+      "name": "Tomate",  
+      "prix": 1  
+    },  
+    {  
+      "id": 5,  
+      "name": "Chèvre",  
+      "prix": 4  
+    },  
+    {  
+      "id": 6,  
+      "name": "Miel",  
+      "prix": 5  
+    }  
+  ]  
+}  
 
 Codes de status HTTP 
 
@@ -765,27 +764,27 @@ Codes de status HTTP
 
 <summary> Suppression d'un ingrédient de la pizza</summary>  
 
-> DELETE /localhost:8080/sae_rest_h_dorny_moutte/pizzas/1/1
+> DELETE /localhost:8080/sae_rest_h_dorny_moutte/pizzas/1/1  
 
 Requête vers le serveur
 
-> DELETE /localhost:8080/sae_rest_h_dorny_moutte/pizzas/1/5
+> DELETE /localhost:8080/sae_rest_h_dorny_moutte/pizzas/1/5  
 
 Réponse du serveur
 
-> {
-  "id": 1,
-  "nom": "Chèvre Miel",
-  "pate": "épaisse",
-  "prix": 11,
-  "ingredients": [  
-    {
-      "id": 6,
-      "name": "Miel",
-      "prix": 5
-    }
-  ]
-}
+> {  
+  "id": 1,  
+  "nom": "Chèvre Miel",  
+  "pate": "épaisse",  
+  "prix": 11,  
+  "ingredients": [    
+    {  
+      "id": 6,  
+      "name": "Miel",  
+      "prix": 5  
+    }  
+  ]  
+}  
 
 Codes de status HTTP 
 

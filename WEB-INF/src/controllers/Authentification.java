@@ -35,8 +35,6 @@ public class Authentification extends HttpServlet {
 
             DS.attachContext(this.getServletContext());
 
-            out.println("Entrer");
-
             try (Connection con = DS.getConnection()) {
                 //Verifier si login et mdp son dans base de donnée
                 PreparedStatement ps = con.prepareStatement("SELECT * FROM users WHERE users_login = ? AND users_pwd = ?");
