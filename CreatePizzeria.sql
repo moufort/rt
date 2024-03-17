@@ -7,13 +7,13 @@ DROP TABLE IF EXISTS users;
 
 CREATE TABLE IF NOT EXISTS ingredients (
     ing_id SERIAL PRIMARY KEY,
-    ing_name VARCHAR(64) NOT NULL, 
+    ing_name VARCHAR(64) UNIQUE NOT NULL, 
     ing_price DECIMAL(5,2)
 );
 
 CREATE TABLE IF NOT EXISTS pizza (
     piz_id SERIAL PRIMARY KEY,
-    piz_name VARCHAR(64) NOT NULL,
+    piz_name VARCHAR(64) UNIQUE NOT NULL,
     piz_crust VARCHAR(64),
     piz_price DECIMAL(5,2)
 );

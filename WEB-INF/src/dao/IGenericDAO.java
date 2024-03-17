@@ -7,7 +7,7 @@ public interface IGenericDAO<T> {
 
     public T findByID(Integer id);
 
-    public T save(T obj);
+    public T save(T obj) throws DuplicateValueException;
 
     public Boolean delete(Integer id);
 

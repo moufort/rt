@@ -56,9 +56,10 @@ public class IngredientDAODatabase implements IGenericDAO<IngredientDTO>{
      * Permet d'ajouter un ingredient à la base de donné
      * @param item l'ingredient à ajouter
      * @return un boolean indiquant la réussite de l'opération
+     * @throws DuplicateValueException 
      */
     @Override
-    public IngredientDTO save(IngredientDTO item) {
+    public IngredientDTO save(IngredientDTO item) throws DuplicateValueException {
         try (Connection con = DS.getConnection()) {
             PreparedStatement ps = con.prepareStatement("INSERT INTO ingredients (ing_name, ing_price) VALUES (?, ?)", Statement.RETURN_GENERATED_KEYS);
             ps.setString(1, item.getName());
@@ -72,7 +73,11 @@ public class IngredientDAODatabase implements IGenericDAO<IngredientDTO>{
                 return item;
             }
         } catch (SQLException e) {
-            e.printStackTrace();
+            if (e.getMessage().contains("duplicate key value violates unique constraint \"ingredients_ing_name_key\"")) {
+                throw new DuplicateValueException("Duplicate entry for ingredient name");
+            } else {
+                e.printStackTrace();
+            }
         }
         return null;
     }

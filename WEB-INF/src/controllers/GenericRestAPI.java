@@ -9,6 +9,7 @@ import java.sql.ResultSet;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import dao.DuplicateValueException;
 import dao.IGenericDAO;
 import dto.GenericDTO;
 import io.jsonwebtoken.Claims;
@@ -107,7 +108,12 @@ public abstract class GenericRestAPI<T extends GenericDTO> extends HttpServlet {
                 resp.sendError(400);
             String data = reader.readLine();
             T obj = parseData(data);
-            obj = db.save(obj);
+            try {
+                obj = db.save(obj);
+            } catch (DuplicateValueException e) {
+                resp.sendError(409);
+                return;
+            }
             if (obj == null) {
                 resp.sendError(400);
                 return;

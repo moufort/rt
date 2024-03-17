@@ -82,9 +82,10 @@ public class PizzaDAODatabase implements IGenericDAO<PizzaDTO>{
      * Permet d'ajouter une pizza à la base de donnée
      * @param item la pizza à ajouter
      * @return un boolean indiquant la réussite de l'opération
+     * @throws DuplicateValueException 
      */
     @Override
-    public PizzaDTO save(PizzaDTO item) {
+    public PizzaDTO save(PizzaDTO item) throws DuplicateValueException {
         try (Connection con = DS.getConnection()) {
 
             con.setAutoCommit(false);
@@ -116,7 +117,11 @@ public class PizzaDAODatabase implements IGenericDAO<PizzaDTO>{
             }
             return null;
         } catch (SQLException e) {
-            e.printStackTrace();
+            if (e.getMessage().contains("duplicate key value violates unique constraint \"pizza_piz_name_key\"")) {
+                throw new DuplicateValueException("Duplicate entry for pizza name");
+            } else {
+                e.printStackTrace();
+            }
             return null;
         }
     }
