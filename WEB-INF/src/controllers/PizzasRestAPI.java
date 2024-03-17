@@ -4,6 +4,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 
+import dao.IngredientDAODatabase;
 import dao.PizzaDAODatabase;
 import dto.IngredientDTO;
 import dto.PizzaDTO;
@@ -33,21 +34,15 @@ public class PizzasRestAPI extends GenericRestAPI<PizzaDTO> {
             return;
         }
         if (this.apiPathRequest.columnInfoIsInteger()) {
-            if (((PizzaDAODatabase) super.db).deleteIngredient( this.apiPathRequest.getID(), Integer.parseInt(this.apiPathRequest.getColumnInfo()))) {
-                resp.setStatus(200);
-            } else {
+            if (!((PizzaDAODatabase) super.db).deleteIngredient( this.apiPathRequest.getID(), Integer.parseInt(this.apiPathRequest.getColumnInfo()))) {
                 resp.sendError(405);
                 return;
             }
+            new JsonServletAnalyser(db.findByID(this.apiPathRequest.getID()), resp).send();
+            resp.setStatus(200);
         } else {
             super.doDelete(req, resp);
         }
-        PizzaDTO obj = db.findByID(this.apiPathRequest.getID());
-
-        
-        new JsonServletAnalyser(obj, resp).send();
-        resp.setStatus(200);
-
     }
 
     @Override
@@ -62,20 +57,22 @@ public class PizzasRestAPI extends GenericRestAPI<PizzaDTO> {
             BufferedReader reader = new BufferedReader(new InputStreamReader(req.getInputStream()));
             String data = reader.readLine();
             IngredientDTO obj = (IngredientDTO) GenericRestAPI.parseData(data, IngredientDTO.class);
-            System.out.println(obj.toString());
-            if (((PizzaDAODatabase) super.db).addIngredient( this.apiPathRequest.getID(), obj.getId())) {
-                resp.setStatus(200);
-            } else {
-                resp.sendError(405);
+            if (obj.getId() == 0) {
+                obj = ((IngredientDAODatabase) new IngredientDAODatabase()).findByName(obj.getName());
+                if (obj == null) {
+                    resp.sendError(404, "ingredient not found");
+                    return;
+                }
+            }
+            if (!((PizzaDAODatabase) super.db).addIngredient(obj.getId(), this.apiPathRequest.getID())) {
+                resp.sendError(405, "this ingredient already exist in pizza");
                 return;
             }
+            new JsonServletAnalyser(db.findByID(this.apiPathRequest.getID()), resp).send();
+            resp.setStatus(200);
         } else {
             super.doPost(req, resp);
         }
-        PizzaDTO obj = db.findByID(this.apiPathRequest.getID());
 
-        
-        new JsonServletAnalyser(obj, resp).send();
-        resp.setStatus(200);
     }
 }

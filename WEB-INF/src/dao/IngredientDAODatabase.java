@@ -119,4 +119,18 @@ public class IngredientDAODatabase implements IGenericDAO<IngredientDTO>{
         }
         return false;
     }
+
+    public IngredientDTO findByName(String name) {
+        try (Connection con = DS.getConnection()) {
+            PreparedStatement ps = con.prepareStatement("SELECT * FROM ingredients WHERE ing_name = ?");
+            ps.setString(1, name);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                return new IngredientDTO(rs.getInt("ing_id"), rs.getString("ing_name"), rs.getDouble("ing_price"));
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
 }

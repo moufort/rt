@@ -245,11 +245,11 @@ public class PizzaDAODatabase implements IGenericDAO<PizzaDTO>{
         return false;
     }
 
-    public boolean addIngredient(Integer id, int int1) {
+    public boolean addIngredient(Integer idIng, Integer idPiz) {
         try (Connection con = DS.getConnection()) {
             PreparedStatement ps = con.prepareStatement("INSERT INTO utilise VALUES (?, ?)");
-            ps.setInt(1, int1);
-            ps.setInt(2, id);
+            ps.setInt(1, idIng);
+            ps.setInt(2, idPiz);
             return ps.executeUpdate() == 1;
         } catch (SQLException e) {
             e.printStackTrace();
