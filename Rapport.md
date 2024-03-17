@@ -1,3 +1,18 @@
+# SAÉ REST
+
+DE Quentin Moutté et Nathan Dorny
+
+- [MCD de la base de donnée](Rapport.md#mcd-de-la-base-de-donnée)
+- [Ingrédient](Rapport.md#ingredient)
+- [Pizza](Rapport.md#pizza)
+- [Commande](Rapport.md#commande)
+
+# MCD de la base de donnée :
+
+Voici le MCD de notre base :
+
+![](WEB-INF\res\image.png)
+
 # Ingredient
 
 ## API Ingredients
@@ -848,30 +863,30 @@ Requête vers le serveur
 
 Réponse du serveur
 
-> [
-  {
-    "userNom": "Quentin",
-    "id": 1,
-    "nom": "Quentin",
-    "date": "2004-12-20",
-    "prix_final": 56,
-    "pizza": [
-      {
-        "id": 2,
-        "nom": "Ananas",
-        "pate": "fines",
-        "prix": 3,
-        "ingredients": [
-          {
-            "id": 7,
-            "name": "Ananas",
-            "prix": 1
-          }
-        ]
-      }
-    ]
-  }
-]
+> [  
+  {  
+    "userNom": "Quentin",  
+    "id": 1,  
+    "nom": "Quentin",  
+    "date": "2004-12-20",  
+    "prix_final": 56,  
+    "pizza": [  
+      {  
+        "id": 2,  
+        "nom": "Ananas",  
+        "pate": "fines",  
+        "prix": 3,  
+        "ingredients": [  
+          {  
+            "id": 7,  
+            "name": "Ananas",  
+            "prix": 1  
+          }  
+        ]  
+      }  
+    ]  
+  }  
+]  
 
 Codes de status HTTP 
 
@@ -960,16 +975,16 @@ Codes de status HTTP
 
 Requête vers le serveur  
 
-> POST /localhost:8080/sae_rest_h_dorny_moutte/commandes  
-{
-  "nom": "Mathis",
-  "date": "2000000000",
-  "pizza": [
-    {
-      "id": 2
-    }
-  ]
-}
+> POST /localhost:8080/sae_rest_h_dorny_moutte/commandes    
+{  
+  "nom": "Mathis",  
+  "date": "2000000000",  
+  "pizza": [  
+    {  
+      "id": 2  
+    }  
+  ]  
+}  
 
 Réponse du serveur
 
@@ -1023,186 +1038,6 @@ Codes de status HTTP
 |    **Status**   |    **Description**    |
 |   200 OK    |   La requête s'est effectuée correctement    |
 |   404 NOT FOUND    |   La pizza n'existe pas    |
-
-
-</details>
-
-<details>
-
-<summary>Modification d'une commande</summary>  
-
-> PUT /localhost:8080/sae_rest_h_dorny_moutte/commandes/1  
-
-Requête vers le serveur
-
-> PUT /localhost:8080/sae_rest_h_dorny_moutte/commandes/1  
-{  
-    "nom": "Champignon",  
-    "pate": "fines",  
-    "prix": 15,  
-    "ingredients": [  
-      {  
-        "id": 4,  
-        "name": "Champignon",  
-        "prix": 3  
-      }  
-    ]  
-}  
-
-Réponse du serveur
-
-> {  
-    "id": 1,  
-    "nom": "Champignon",  
-    "pate": "fines",  
-    "prix": 15,  
-    "ingredients": [  
-      {  
-        "id": 4,  
-        "name": "Champignon",  
-        "prix": 3  
-      }  
-    ]  
-}  
-
-Codes de status HTTP 
-
-|       |       |
-|---    |---   |
-|    **Status**   |    **Description**    |
-|   200 OK    |   La requête s'est effectuée correctement    |
-|   404 NOT FOUND    |   La pizza n'existe pas    | 
-
-
-</details>
-
-<details>
-
-<summary>Modification du nom d'utilisateur d'une commande</summary>  
-
-> PATCH /localhost:8080/sae_rest_h_dorny_moutte/commandes/1/nom
-
-Requête vers le serveur
-
-> PATCH /localhost:8080/sae_rest_h_dorny_moutte/commandes/1/nom
-{    
-  "pate": "épaisse"  
-}  
-
-Réponse du serveur
-
-> {  
-  "id": 1,  
-  "nom": "Chèvre Miel",  
-  "pate": "épaisse",  
-  "prix": 11,  
-  "ingredients": [  
-    {  
-      "id": 5,  
-      "name": "Chèvre",  
-      "prix": 4  
-    },  
-    {  
-      "id": 6,  
-      "name": "Miel",  
-      "prix": 5  
-    }  
-  ]  
-}  
-
-Codes de status HTTP 
-
-|       |       |
-|---    |---   |
-|    **Status**   |    **Description**    |
-|   200 OK    |   La requête s'est effectuée correctement    |
-|   404 NOT FOUND    |   La pizza n'existe pas    |
-
-
-</details>
-
-<details>
-
-<summary> Ajout d'une pizza à la commandes</summary>  
-
-> POST /localhost:8080/sae_rest_h_dorny_moutte/commandes/1  
-
-Requête vers le serveur
-
-> POST /localhost:8080/sae_rest_h_dorny_moutte/commandes/1  
-{  
-    "id": 1  
-}  
-
-Réponse du serveur
-
-> {  
-  "id": 1,  
-  "nom": "Chèvre Miel",  
-  "pate": "épaisse",  
-  "prix": 11,  
-  "ingredients": [  
-    {  
-      "id": 1,  
-      "name": "Tomate",  
-      "prix": 1  
-    },  
-    {  
-      "id": 5,  
-      "name": "Chèvre",  
-      "prix": 4  
-    },  
-    {  
-      "id": 6,  
-      "name": "Miel",  
-      "prix": 5  
-    }  
-  ]  
-}  
-
-Codes de status HTTP 
-
-|       |       |
-|---    |---   |
-|    **Status**   |    **Description**    |
-|   201 CREATED    |   L'ingrédient a été ajouté    |
-
-
-</details>
-
-<details>
-
-<summary> Suppression d'une pizza de la commande </summary>  
-
-> DELETE /localhost:8080/sae_rest_h_dorny_moutte/commandes/1/1  
-
-Requête vers le serveur
-
-> DELETE /localhost:8080/sae_rest_h_dorny_moutte/commandes/1/5  
-
-Réponse du serveur
-
-> {  
-  "id": 1,  
-  "nom": "Chèvre Miel",  
-  "pate": "épaisse",  
-  "prix": 11,  
-  "ingredients": [    
-    {  
-      "id": 6,  
-      "name": "Miel",  
-      "prix": 5  
-    }  
-  ]  
-}  
-
-Codes de status HTTP 
-
-|       |       |
-|---    |---   |
-|    **Status**   |    **Description**    |
-|   200 OK    |   La requête s'est effectuée correctement    |
-|   404 NOT FOUND    |   L'ingrédient n'existe pas    |
 
 
 </details>

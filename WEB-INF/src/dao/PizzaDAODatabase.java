@@ -160,10 +160,6 @@ public class PizzaDAODatabase implements IGenericDAO<PizzaDTO>{
             // recuperer l'ancienne pizza a modifié
             PizzaDTO oldItem = findByID(item.getId());
 
-            System.out.println("ITEM GET NOM : " + item.getNom());
-            System.out.println("DONC : " + item.getNom() == null);
-            System.out.println("FIN FIN FIN");
-
             // verifier si des champs sont nuls (dans le cas d'un PATCH par ex) et remplacer par ancienne info
             if(item.getNom().equals(null)) item.setNom(oldItem.getNom());
             if(item.getPates().equals(null)) item.setPates(oldItem.getPates());

@@ -9,3 +9,10 @@ delete {
   body: none
   auth: none
 }
+
+assert {
+  res.status: eq 200
+  res.body.userNom: eq Quentin
+  res.body.id: eq 1
+  res.body.prixFinal: eq 56
+}

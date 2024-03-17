@@ -26,3 +26,8 @@ body:json {
     ]
   }
 }
+
+assert {
+  res.status: eq 201
+  res.body.id: eq 2
+}
