@@ -20,7 +20,9 @@ description
 
 # Exemples
 
-### Lister tous les ingrédients connus dans la base de données
+<details>
+
+<summary>  Lister tous les ingrédients connus dans la base de données</summary>  
 
 > GET /api/v1/ingredients
 
@@ -59,3 +61,6 @@ Codes de status HTTP
 |   201 CREATED    |   L'ingrédient a été ajouté    |
 |       |       | 
 |       |       | 
+
+
+</details>
