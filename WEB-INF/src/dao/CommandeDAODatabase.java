@@ -84,42 +84,40 @@ public class CommandeDAODatabase implements IGenericDAO<CommandeDTO>{
      * @return un boolean indiquant la réussite de l'opération
      */
     @Override
-    public Boolean save(CommandeDTO item) {
+    public CommandeDTO save(CommandeDTO item) {
         try (Connection con = DS.getConnection()) {
             con.setAutoCommit(false);
 
-            PreparedStatement ps2 = con.prepareStatement("INSERT INTO commande (com_user, com_date, com_price) VALUES (?, ?, ?)", Statement.RETURN_GENERATED_KEYS);
-            ps2.setString(1, item.getUserNom());
-            ps2.setDate(2, new java.sql.Date(item.getDate().getTime()));
-            ps2.setDouble(3, item.getFinalPrix());
+            PreparedStatement ps = con.prepareStatement("INSERT INTO commande (com_user, com_date, com_price) VALUES (?, ?, ?)", Statement.RETURN_GENERATED_KEYS);
+            ps.setString(1, item.getUserNom());
+            ps.setDate(2, item.getDate());
+            ps.setDouble(3, item.getFinalPrix());
             
-            int affectedRows = ps2.executeUpdate();
-            if (affectedRows == 0) {
+            if (ps.executeUpdate() == 0) {
                 con.rollback();
-                return false;
+                return null;
             }
 
-            try (ResultSet generatedKeys = ps2.getGeneratedKeys()) {
-                if (generatedKeys.next()) {
-                    int comId = generatedKeys.getInt(1); 
-                    List<PizzaDTO> listIngredient = item.getCommandePizza();
-                    PreparedStatement ps = con.prepareStatement("INSERT INTO contient VALUES (?, ?)");
-                    for (PizzaDTO pizzaDTO : listIngredient) {
-                        ps.setInt(1, comId); 
-                        ps.setInt(2, pizzaDTO.getId());
-                        ps.addBatch();
-                    }
-                    ps.executeBatch();
-                    con.commit();
-                    return true;
-                } else {
-                    con.rollback();
-                    return false;
+            ResultSet generatedKeys = ps.getGeneratedKeys();
+            if (generatedKeys.next()) {
+                item.setId(generatedKeys.getInt(1));
+                PreparedStatement ps2 = con.prepareStatement("INSERT INTO contient VALUES (?, ?)");
+                for (PizzaDTO pizzaDTO : item.getCommandePizza()) {
+                    ps2.setInt(1, item.getId()); 
+                    ps2.setInt(2, pizzaDTO.getId());
+                    ps2.addBatch();
                 }
+                ps.executeBatch();
+                con.commit();
+                
+                return item;
+            } else {
+                con.rollback();
+                return null;
             }
         } catch (SQLException e) {
             e.printStackTrace();
-            return false;
+            return null;
         }
     }
 

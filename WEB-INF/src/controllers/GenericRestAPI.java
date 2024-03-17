@@ -108,9 +108,8 @@ public abstract class GenericRestAPI<T extends GenericDTO> extends HttpServlet {
                 resp.sendError(400);
             String data = reader.readLine();
             T obj = parseData(data);
-            
-            if (db.save(obj)) {
-                obj = db.findByID(obj.getId());
+            obj = db.save(obj);
+            if (obj != null) {
                 resp.setStatus(201);
             } else {
                 resp.sendError(400);

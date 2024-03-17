@@ -6,6 +6,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 public class IngredientDAODatabase implements IGenericDAO<IngredientDTO>{
@@ -57,18 +58,25 @@ public class IngredientDAODatabase implements IGenericDAO<IngredientDTO>{
      * @return un boolean indiquant la réussite de l'opération
      */
     @Override
-    public Boolean save(IngredientDTO item) {
+    public IngredientDTO save(IngredientDTO item) {
         try (Connection con = DS.getConnection()) {
-            PreparedStatement ps = con.prepareStatement("INSERT INTO ingredients (ing_name, ing_price) VALUES (?, ?)");
+            PreparedStatement ps = con.prepareStatement("INSERT INTO ingredients (ing_name, ing_price) VALUES (?, ?)", Statement.RETURN_GENERATED_KEYS);
             ps.setString(1, item.getName());
             ps.setDouble(2, item.getPrix());
-            return ps.executeUpdate() == 1;
+            if (ps.executeUpdate() == 1) {
+                ResultSet generatedKeys = ps.getGeneratedKeys();
+                if (generatedKeys.next()) {
+                    int generatedId = generatedKeys.getInt(1);
+                    item.setId(generatedId);
+                }
+                return item;
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
-        return false;
+        return null;
     }
-
+    
     /**
      * Supprime de la base de donné l'objet ingredient en paramétre
      * @param id l'identifiant de l'ingredient

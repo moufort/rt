@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -83,37 +84,41 @@ public class PizzaDAODatabase implements IGenericDAO<PizzaDTO>{
      * @return un boolean indiquant la réussite de l'opération
      */
     @Override
-    public Boolean save(PizzaDTO item) {
-        System.out.println(item.toString());
+    public PizzaDTO save(PizzaDTO item) {
         try (Connection con = DS.getConnection()) {
 
-            PreparedStatement ps = con
-                    .prepareStatement("INSERT INTO pizza (piz_name, piz_crust, piz_price) VALUES (?, ?, ?)");
+            con.setAutoCommit(false);
+            PreparedStatement ps = con.prepareStatement("INSERT INTO pizza (piz_name, piz_crust, piz_price) VALUES (?, ?, ?)",  Statement.RETURN_GENERATED_KEYS);
             ps.setString(1, item.getNom());
             ps.setString(2, item.getPates());
             ps.setInt(3, item.getPrix());
 
-            if ( ps.executeUpdate() != 1) return false;
-
-            PizzaDTO newItem = findByName(item.getNom());
-
-            // Ajouter une liste avec tous les ingredients de la pizza
-            PreparedStatement ps2 = con.prepareStatement("INSERT INTO utilise VALUES (?, ?)");
-            for (IngredientDTO ingredientDTO : item.getIngredients()) {
-                    ps2.setInt(1, ingredientDTO.getId());
-                    ps2.setInt(2, newItem.getId());
-                    ps2.addBatch();
+            if (ps.executeUpdate() != 1) 
+                return null;
+            
+            ResultSet generatedKeys = ps.getGeneratedKeys();
+            if (generatedKeys.next()) {
+                item.setId(generatedKeys.getInt(1));
+                PreparedStatement ps2 = con.prepareStatement("INSERT INTO utilise VALUES (?, ?)");
+                for (IngredientDTO ingredientDTO : item.getIngredients()) {
+                        ps2.setInt(1, ingredientDTO.getId());
+                        ps2.setInt(2, item.getId());
+                        ps2.addBatch();
+                }
+                for (Integer reussite : ps.executeBatch()) {
+                    if(reussite != 1) {
+                        con.rollback();
+                        return null;
+                    }
+                }
+                con.commit();
+                return item;
             }
-            boolean isGood = true;
-            for (Integer reussite : ps.executeBatch()) {
-                if(reussite != 1) isGood = false;
-            }
-
-            return isGood;
+            return null;
         } catch (SQLException e) {
             e.printStackTrace();
+            return null;
         }
-        return false;
     }
 
     /**
@@ -182,26 +187,6 @@ public class PizzaDAODatabase implements IGenericDAO<PizzaDTO>{
             e.printStackTrace();
         }
         return false;
-    }
-
-    /**
-     * Permet de recuperer une pizza grâce à son nom
-     * @param name le nom de la pizza
-     * @return La pizza recherché, ou null si la pizza est introuvable ou inexistant
-     */
-    private PizzaDTO findByName(String name) {
-        try (Connection con = DS.getConnection()) {
-            PreparedStatement ps = con.prepareStatement("SELECT * FROM pizza WHERE piz_name = ?");
-            ps.setString(1, name);
-            ResultSet rs = ps.executeQuery();
-
-            if (rs.next()) {
-                return findByID(rs.getInt("piz_id"));
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-        return null;
     }
 
     /**
