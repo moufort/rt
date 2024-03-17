@@ -28,7 +28,7 @@ Un ingrédient comporte un identifiant, un nom, et un prix. Sa représentation J
 ### l2
 
 Lors de la création de l'ingrédient, on ne met pas d'identifiant, qui est générer aléatoirement.
-Lors de la modificaion total d'un ingrédient, on conserve aussi son ancien identifiant. Sa représentation JSON (l2) est la suivante :
+Lors de la modificaion d'un ingrédient, on conserve aussi son ancien identifiant. Sa représentation JSON (l2) est la suivante :
 
 > {  
     "nom": "mozzarella" ,
@@ -286,7 +286,7 @@ Une pizza comporte un identifiant, un nom, une pate, un prix et des ingredients.
     "ingredients": [  
     {  
         "id": 5,  
-        "name": "ChÃ¨vre",  
+        "name": "Chèvre",  
         "prix": 4  
       },  
       {    
@@ -300,7 +300,8 @@ Une pizza comporte un identifiant, un nom, une pate, un prix et des ingredients.
 ### l2
 
 Lors de la création d'une pizza, on ne met pas d'identifiant, qui est générer aléatoirement.
-Lors de la modificaion total d'une pizza, on conserve aussi son ancien identifiant. Sa représentation JSON (l2) est la suivante :
+Le prix est optionnelle, car il peut être calculer.
+Lors de la modificaion d'une pizza, on conserve aussi son ancien identifiant. Sa représentation JSON (l2) est la suivante :
 
 > {  
     "nom": "Chèvre miel",  
@@ -330,21 +331,11 @@ Lors de la modification d'une partie d'un ingrédient, on ne met uniquement la c
 
 ### l4  
 
-Lors d'un ajout d'un ingrédient, on ne met pas les informations de la pizza. Sa représentation JSON (l4) est la suivante :
+Lors d'un ajout d'un ingrédient, on ne met pas les informations de la pizza, juste l'identifiant suff. Sa représentation JSON (l4) est la suivante :
 
 > {  
     "id": 6  
 }  
-
-<!-- ### l5  
-
-On peut récupérer un ingredient sur une pizza. Sa représentation JSON (l5) est la suivante :
-
-> {
-    "id": 6,
-    "name": "Miel",
-    "prix": 5
-} -->
 
 ## Exemples  
 
@@ -363,13 +354,13 @@ Réponse du serveur
 > [  
   {  
     "id": 1,  
-    "nom": "ChÃ¨vre miel",  
+    "nom": "Chèvre miel",  
     "pate": "fines",  
     "prix": 11,  
     "ingredients": [  
       {  
         "id": 5,  
-        "name": "ChÃ¨vre",  
+        "name": "Chèvre",  
         "prix": 4  
       },  
       {  
@@ -418,13 +409,13 @@ Réponse du serveur
 
 > {  
     "id": 1,  
-    "nom": "ChÃ¨vre miel",  
+    "nom": "Chèvre miel",  
     "pate": "fines",  
     "prix": 11,  
     "ingredients": [  
       {  
         "id": 5,  
-        "name": "ChÃ¨vre",  
+        "name": "Chèvre",  
         "prix": 4  
       },  
       {  
@@ -666,51 +657,6 @@ Codes de status HTTP
 
 </details>
 
-<!-- <details>
-
-<summary>Récupération d'un ingrédient d'une pizza</summary>  
-
-> GET /localhost:8080/sae_rest_h_dorny_moutte/pizzas
-
-Requête vers le serveur
-
-> GET /localhost:8080/sae_rest_h_dorny_moutte/pizzas
-[  
-    {  
-        "id": "f38806a8-7c85-49ef-980c-149dcd81d306",  
-        "name": "mozzarella"  
-    },  
-    {  
-        "id": "d36903e1-0cc0-4bd6-a0ed-e0e9bf7b4037",  
-        "name": "jambon"  
-    }  
-]
-
-Réponse du serveur
-
-> [  
-    {  
-        "id": "f38806a8-7c85-49ef-980c-149dcd81d306",  
-        "name": "mozzarella"  
-    },  
-    {  
-        "id": "d36903e1-0cc0-4bd6-a0ed-e0e9bf7b4037",  
-        "name": "jambon"  
-    }  
-]
-
-Codes de status HTTP 
-
-|       |       |
-|---    |---   |
-|    **Status**   |    **Description**    |
-|   201 CREATED    |   La pizza a été ajouté    |
-|       |       | 
-|       |       | 
-
-
-</details> -->
-
 <details>
 
 <summary> Ajout d'un ingrédient à la pizza</summary>  
@@ -817,4 +763,446 @@ Codes de status HTTP
 
 ## Corps des requêtes
 
+### l1
+
+Une commande comporte un identifiant, un nom d'utilisateur, une date, un prix et des pizzas. Sa représentation JSON (l1) est la suivante :
+
+> {
+    "userNom": "Quentin",
+    "id": 1,
+    "nom": "Quentin",
+    "date": "2004-12-20",
+    "prix_final": 56,
+    "pizza": [
+      {
+        "id": 2,
+        "nom": "Ananas",
+        "pate": "fines",
+        "prix": 3,
+        "ingredients": [
+          {
+            "id": 7,
+            "name": "Ananas",
+            "prix": 1
+          }
+        ]
+      }
+    ]
+  }
+
+### l2
+
+Lors de la création d'une commande, on ne met pas d'identifiant, qui est générer aléatoirement.
+Le prix est optionnelle, car il peut être calculer.
+Lors de la modificaion d'une commande, on conserve aussi son ancien identifiant. Sa représentation JSON (l2) est la suivante :
+
+> {
+    "userNom": "Quentin",
+    "nom": "Quentin",
+    "date": "2004-12-20",
+    "prix_final": 56,
+    "pizza": [
+      {
+        "id": 2,
+        "nom": "Ananas",
+        "pate": "fines",
+        "prix": 3,
+        "ingredients": [
+          {
+            "id": 7,
+            "name": "Ananas",
+            "prix": 1
+          }
+        ]
+      }
+    ]
+  } 
+
+### l3  
+
+Lors de la modification d'une partie d'un ingrédient, on ne met uniquement la colonne qui doit être modifié. Sa représentation JSON (l3) est la suivante :
+
+> {    
+    "userNoms": "Nathan"  
+}  
+
+### l4  
+
+Lors d'un ajout d'une pizza, on ne met pas les informations de la pizza, juste l'identifiant suffi. Sa représentation JSON (l4) est la suivante :
+
+> {  
+    "id": 6  
+}  
+
 ## Exemples
+
+<details>
+
+<summary>  Lister tous les commandes connus dans la base de données</summary>  
+
+> GET /localhost:8080/sae_rest_h_dorny_moutte/commandes
+
+Requête vers le serveur
+
+> GET /localhost:8080/sae_rest_h_dorny_moutte/commandes
+
+Réponse du serveur
+
+> [
+  {
+    "userNom": "Quentin",
+    "id": 1,
+    "nom": "Quentin",
+    "date": "2004-12-20",
+    "prix_final": 56,
+    "pizza": [
+      {
+        "id": 2,
+        "nom": "Ananas",
+        "pate": "fines",
+        "prix": 3,
+        "ingredients": [
+          {
+            "id": 7,
+            "name": "Ananas",
+            "prix": 1
+          }
+        ]
+      }
+    ]
+  }
+]
+
+Codes de status HTTP 
+
+|       |       |
+|---    |---   |
+|    **Status**   |    **Description**    |
+|   200 OK    |   La requête s'est effectuée correctement    |
+
+
+</details>
+
+<details>
+
+<summary>Récupérer les détails d'une commande</summary>  
+
+> GET /localhost:8080/sae_rest_h_dorny_moutte/commandes/1  
+
+Requête vers le serveur
+
+> GET /localhost:8080/sae_rest_h_dorny_moutte/commandes/1  
+
+Réponse du serveur
+
+> {  
+    "id": 1,  
+    "nom": "Chèvre miel",  
+    "pate": "fines",  
+    "prix": 11,  
+    "ingredients": [  
+      {  
+        "id": 5,  
+        "name": "Chèvre",  
+        "prix": 4  
+      },  
+      {  
+        "id": 6,  
+        "name": "Miel",  
+        "prix": 5  
+      }  
+    ]  
+  }  
+
+Codes de status HTTP 
+
+|       |       |
+|---    |---   |
+|    **Status**   |    **Description**    |
+|   200 OK    |   La requête s'est effectuée correctement    |
+|   404 NOT FOUND    |   La commande n'existe pas    |
+
+
+</details>
+
+<details>
+
+<summary>Récupérer le nom d'utilisateur d'une commandes</summary>  
+
+> GET /localhost:8080/sae_rest_h_dorny_moutte/commandes/1/userNom  
+
+Requête vers le serveur
+
+> GET /localhost:8080/sae_rest_h_dorny_moutte/commandes/1/userNom  
+
+Réponse du serveur
+
+> {  
+    "userNom": "Quentin"  
+  }  
+
+Codes de status HTTP 
+
+|       |       |
+|---    |---   |
+|    **Status**   |    **Description**    |
+|   200 OK    |   La requête s'est effectuée correctement    |
+|   404 NOT FOUND    |   La commande n'existe pas    |
+
+
+</details>
+
+<details>
+
+<summary> Ajout d'une commande </summary>  
+
+> POST /localhost:8080/sae_rest_h_dorny_moutte/commandes  
+
+Requête vers le serveur  
+
+> POST /localhost:8080/sae_rest_h_dorny_moutte/commandes  
+{
+  "nom": "Mathis",
+  "date": "2000000000",
+  "pizza": [
+    {
+      "id": 2
+    }
+  ]
+}
+
+Réponse du serveur
+
+> 
+
+Codes de status HTTP 
+
+|       |       |
+|---    |---   |
+|    **Status**   |    **Description**    |
+|   201 CREATED    |   La pizza a été ajouté    |
+
+
+</details>
+
+<details>
+
+<summary> Suppression d'une commande</summary>  
+
+> DELETE /localhost:8080/sae_rest_h_dorny_moutte/commandes/1  
+
+Requête vers le serveur
+
+> DELETE /localhost:8080/sae_rest_h_dorny_moutte/commandes/1  
+
+Réponse du serveur
+
+> {  
+  "id": 1,  
+  "nom": "Chèvre Miel",  
+  "pate": "fines",  
+  "prix": 11,  
+  "ingredients": [  
+    {  
+      "id": 5,  
+      "name": "Chèvre",  
+      "prix": 4  
+    },  
+    {  
+      "id": 6,  
+      "name": "Miel",  
+      "prix": 5  
+    }  
+  ]  
+}  
+
+Codes de status HTTP 
+
+|       |       |
+|---    |---   |
+|    **Status**   |    **Description**    |
+|   200 OK    |   La requête s'est effectuée correctement    |
+|   404 NOT FOUND    |   La pizza n'existe pas    |
+
+
+</details>
+
+<details>
+
+<summary>Modification d'une commande</summary>  
+
+> PUT /localhost:8080/sae_rest_h_dorny_moutte/commandes/1  
+
+Requête vers le serveur
+
+> PUT /localhost:8080/sae_rest_h_dorny_moutte/commandes/1  
+{  
+    "nom": "Champignon",  
+    "pate": "fines",  
+    "prix": 15,  
+    "ingredients": [  
+      {  
+        "id": 4,  
+        "name": "Champignon",  
+        "prix": 3  
+      }  
+    ]  
+}  
+
+Réponse du serveur
+
+> {  
+    "id": 1,  
+    "nom": "Champignon",  
+    "pate": "fines",  
+    "prix": 15,  
+    "ingredients": [  
+      {  
+        "id": 4,  
+        "name": "Champignon",  
+        "prix": 3  
+      }  
+    ]  
+}  
+
+Codes de status HTTP 
+
+|       |       |
+|---    |---   |
+|    **Status**   |    **Description**    |
+|   200 OK    |   La requête s'est effectuée correctement    |
+|   404 NOT FOUND    |   La pizza n'existe pas    | 
+
+
+</details>
+
+<details>
+
+<summary>Modification du nom d'utilisateur d'une commande</summary>  
+
+> PATCH /localhost:8080/sae_rest_h_dorny_moutte/commandes/1/nom
+
+Requête vers le serveur
+
+> PATCH /localhost:8080/sae_rest_h_dorny_moutte/commandes/1/nom
+{    
+  "pate": "épaisse"  
+}  
+
+Réponse du serveur
+
+> {  
+  "id": 1,  
+  "nom": "Chèvre Miel",  
+  "pate": "épaisse",  
+  "prix": 11,  
+  "ingredients": [  
+    {  
+      "id": 5,  
+      "name": "Chèvre",  
+      "prix": 4  
+    },  
+    {  
+      "id": 6,  
+      "name": "Miel",  
+      "prix": 5  
+    }  
+  ]  
+}  
+
+Codes de status HTTP 
+
+|       |       |
+|---    |---   |
+|    **Status**   |    **Description**    |
+|   200 OK    |   La requête s'est effectuée correctement    |
+|   404 NOT FOUND    |   La pizza n'existe pas    |
+
+
+</details>
+
+<details>
+
+<summary> Ajout d'une pizza à la commandes</summary>  
+
+> POST /localhost:8080/sae_rest_h_dorny_moutte/commandes/1  
+
+Requête vers le serveur
+
+> POST /localhost:8080/sae_rest_h_dorny_moutte/commandes/1  
+{  
+    "id": 1  
+}  
+
+Réponse du serveur
+
+> {  
+  "id": 1,  
+  "nom": "Chèvre Miel",  
+  "pate": "épaisse",  
+  "prix": 11,  
+  "ingredients": [  
+    {  
+      "id": 1,  
+      "name": "Tomate",  
+      "prix": 1  
+    },  
+    {  
+      "id": 5,  
+      "name": "Chèvre",  
+      "prix": 4  
+    },  
+    {  
+      "id": 6,  
+      "name": "Miel",  
+      "prix": 5  
+    }  
+  ]  
+}  
+
+Codes de status HTTP 
+
+|       |       |
+|---    |---   |
+|    **Status**   |    **Description**    |
+|   201 CREATED    |   L'ingrédient a été ajouté    |
+
+
+</details>
+
+<details>
+
+<summary> Suppression d'une pizza de la commande </summary>  
+
+> DELETE /localhost:8080/sae_rest_h_dorny_moutte/commandes/1/1  
+
+Requête vers le serveur
+
+> DELETE /localhost:8080/sae_rest_h_dorny_moutte/commandes/1/5  
+
+Réponse du serveur
+
+> {  
+  "id": 1,  
+  "nom": "Chèvre Miel",  
+  "pate": "épaisse",  
+  "prix": 11,  
+  "ingredients": [    
+    {  
+      "id": 6,  
+      "name": "Miel",  
+      "prix": 5  
+    }  
+  ]  
+}  
+
+Codes de status HTTP 
+
+|       |       |
+|---    |---   |
+|    **Status**   |    **Description**    |
+|   200 OK    |   La requête s'est effectuée correctement    |
+|   404 NOT FOUND    |   L'ingrédient n'existe pas    |
+
+
+</details>
